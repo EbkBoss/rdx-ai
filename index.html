@@ -1186,6 +1186,8 @@ footer{margin-top:86px;border-top:1px solid var(--line);padding:36px 0 60px}
 .rea-ban-bottom{margin:26px auto 30px;color:#a394c4;border-color:rgba(196,181,253,.25);text-transform:none;
   letter-spacing:.04em;font-weight:600}
 </style>
+<link rel="stylesheet" href="assets/nextgen.css">
+<script src="assets/nextgen.js" defer></script>
 </head>
 <body>
 <!-- THE CLIENT-SIDE WALL (2026-11-14).
@@ -1203,6 +1205,7 @@ Every product, build and byte here is the owner's work. Automated access is refu
 <canvas id="nvke" aria-hidden="true"></canvas>
 <div id="aurora" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
+<canvas id="season-snow" aria-hidden="true"></canvas>
 <div class="wrap">
 <nav>
   <a class="logo" href="#top"><img class="logo-mark" src="assets/ghvst-logo-192.png" alt="Ghvst University serpent emblem"> Ghvst University</a>
@@ -1222,6 +1225,7 @@ Every product, build and byte here is the owner's work. Automated access is refu
     <a href="#contact">Contact</a>
     <a class="navcta" href="#store">Get the build</a>
     <button class="navcta amb" id="ambient-toggle" type="button" aria-pressed="true">Ambient: On</button>
+    <button class="navcta amb" id="snow-toggle" type="button" aria-pressed="true">Snow: On</button>
   </div>
   <div class="navstrip" aria-label="Sections">
     <a href="#doors">Products</a>
@@ -1257,6 +1261,49 @@ Every product, build and byte here is the owner's work. Automated access is refu
     <span class="chip">Testers can talk to the builder directly</span>
   </div>
 </header>
+
+<!-- EXPERIENCE:BEGIN -->
+<section class="experience-shell" id="proof-now" aria-labelledby="proof-now-title">
+  <div class="experience-head">
+    <div><div class="experience-kicker">PROOF, NOT PROMISES</div><h2 id="proof-now-title">Current builds. Real devices. Measured delivery.</h2>
+      <p>See the product before you choose it. These are the actual browser, phone and agent surfaces, with current release labels and acceptance evidence. No stock screenshots, no invented feature list.</p></div>
+    <span class="experience-badge">VERIFIED LIVE</span>
+  </div>
+  <div class="proof-filters" role="group" aria-label="Filter proof by platform">
+    <button class="proof-filter" type="button" data-filter="all" aria-pressed="true">All proof</button>
+    <button class="proof-filter" type="button" data-filter="windows" aria-pressed="false">Windows</button>
+    <button class="proof-filter" type="button" data-filter="android" aria-pressed="false">Android</button>
+  </div>
+  <div class="proof-gallery">
+    <button class="proof-shot" type="button" data-category="windows" data-caption="Ghvst Browser PC v1.4.27 - native PiP, background playback and the self-contained Windows package.">
+      <img src="proof/ghvst-pc-1.4.27.png" alt="Ghvst Browser PC v1.4.27 running on Windows" loading="lazy" decoding="async">
+      <span class="proof-copy"><span class="proof-meta"><span class="proof-version">v1.4.27 · WINDOWS</span><span class="proof-verified">428/428 CHECKS</span></span>
+        <strong>Browser that keeps the video alive.</strong><span>Native picture-in-picture, uninterrupted background playback and a self-contained desktop package.</span><span class="proof-open">Open desktop proof ↗</span></span>
+    </button>
+    <button class="proof-shot" type="button" data-category="android" data-caption="Ghvst Browser Android v1.4.24 - the real slide-out sidebar with Background Play ON.">
+      <img src="proof/ghvst-android-1.4.24.png" alt="Ghvst Browser Android v1.4.24 slide-out sidebar with Background Play enabled" loading="lazy" decoding="async">
+      <span class="proof-copy"><span class="proof-meta"><span class="proof-version">v1.4.24 · ANDROID</span><span class="proof-verified">PHYSICAL PHONE</span></span>
+        <strong>Compact chrome. Everything within reach.</strong><span>Slide-out navigation, visible downloads, real extension controls and background playback on a real phone.</span><span class="proof-open">Open phone proof ↗</span></span>
+    </button>
+    <button class="proof-shot" type="button" data-category="android" data-caption="GHVST Capture v2.5.18 - a real on-device agent link with no cloud or account required.">
+      <img src="proof/capture-selftest.png" alt="GHVST Capture v2.5.18 offline agent-link self-test on Android" loading="lazy" decoding="async">
+      <span class="proof-copy"><span class="proof-meta"><span class="proof-version">v2.5.18 · CAPTURE</span><span class="proof-verified">53/53 TESTS</span></span>
+        <strong>Offline is a feature, not a fallback.</strong><span>Real on-device agent-link proof: no cloud account, no remote worker, no mystery about where the work happens.</span><span class="proof-open">Open Capture proof ↗</span></span>
+    </button>
+    <button class="proof-shot" type="button" data-category="android" data-caption="GHVST DevKit v2.4.35 - a real authenticated MCP handshake and agent link on the phone.">
+      <img src="proof/devkit-on-device.png" alt="GHVST DevKit v2.4.35 files, editor, terminal and agent on Android" loading="lazy" decoding="async">
+      <span class="proof-copy"><span class="proof-meta"><span class="proof-version">v2.4.35 · DEVKIT</span><span class="proof-verified">86/86 + 267/267</span></span>
+        <strong>A workstation that fits in your pocket.</strong><span>Files, editor, terminal, agent and a real authenticated MCP server - all on the device.</span><span class="proof-open">Open DevKit proof ↗</span></span>
+    </button>
+  </div>
+  <div class="experience-foot"><span>31 live PayPal checkouts</span><span>10/10 product/issuer update paths</span><span>Licence-key-only updates</span><span>DRAFT delivery, never a free binary</span></div>
+</section>
+<dialog id="proof-lightbox" aria-labelledby="lightbox-caption">
+  <div class="lightbox-bar"><span id="lightbox-caption">Product proof</span><button class="lightbox-close" type="button" aria-label="Close proof viewer">ESC ×</button></div>
+  <img id="lightbox-image" src="proof/ghvst-pc-1.4.27.png" alt="Expanded product proof">
+</dialog>
+<!-- EXPERIENCE:END -->
+
 
 <!-- FLAGSHIP:BEGIN -->
 <section class="band" id="flagship">
@@ -2157,6 +2204,20 @@ Every product, build and byte here is the owner's work. Automated access is refu
       <figcaption class="cap">
         <b>Sovereign Messenger - model catalogue evidence</b>
         <span>Sovereign Messenger model picker. Existing public proof, declared without rewriting.</span>
+      </figcaption>
+    </figure>
+    <figure class="shot reveal" style="margin:0">
+      <img src="proof/ghvst-pc-1.4.27.png" alt="Ghvst Browser PC 1.4.27 running on Windows" loading="lazy" decoding="async" width="1039" height="690">
+      <figcaption class="cap">
+        <b>Ghvst Browser PC 1.4.27 - current desktop proof</b>
+        <span>The current PC browser window with the 1.4.27 title visible. Native PiP, background playback and the self-contained Windows package were verified in this release.</span>
+      </figcaption>
+    </figure>
+    <figure class="shot reveal" style="margin:0">
+      <img src="proof/ghvst-android-1.4.24.png" alt="Ghvst Browser Android slide-out sidebar with Background Play enabled" loading="lazy" decoding="async" width="1080" height="2340">
+      <figcaption class="cap">
+        <b>Ghvst Browser Android - sidebar and background playback</b>
+        <span>The real Android slide-out sidebar with Background Play ON, extension controls and quick links, captured on the physical phone.</span>
       </figcaption>
     </figure>
 <!-- RDX:PROOF:END -->

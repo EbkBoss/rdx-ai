@@ -1,0 +1,43 @@
+/* GHVST NEXT-GEN EXPERIENCE (2026-11-28). Native, dependency-free, accessible. */
+#season-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:.72}
+.hero{position:relative;transform-style:preserve-3d;transform:perspective(1400px) rotateX(var(--hero-rx,0deg)) rotateY(var(--hero-ry,0deg));transition:transform .22s ease-out,border-color .3s ease,box-shadow .3s ease;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(600px circle at var(--shine-x,72%) var(--shine-y,18%),rgba(196,181,253,.10),transparent 58%);mix-blend-mode:screen}
+.hero h1,.hero .tagline,.hero .ctas{position:relative;transform:translateZ(28px)}
+.hero .lead,.hero .eyebrow,.hero .stats,.hero .trust{position:relative;transform:translateZ(14px)}
+.flagship-card{transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg));transition:transform .22s ease-out,border-color .25s ease,box-shadow .25s ease}
+.flagship-card:hover{border-color:rgba(196,181,253,.40);box-shadow:0 26px 70px rgba(0,0,0,.38),0 0 30px rgba(124,58,237,.08)}
+.flagship-card img{transform:translateZ(12px)}
+.experience-shell{position:relative;margin-top:34px;padding:26px;border:1px solid rgba(196,181,253,.20);border-radius:26px;background:linear-gradient(145deg,rgba(23,15,38,.94),rgba(8,5,15,.96));box-shadow:0 28px 90px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.055);overflow:hidden}
+.experience-shell::before{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(700px circle at 85% 0%,rgba(103,232,249,.08),transparent 56%),radial-gradient(540px circle at 5% 100%,rgba(124,58,237,.12),transparent 60%)}
+.experience-head{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.experience-kicker{color:#67e8f9;font:800 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+.experience-head h2{margin:7px 0 8px;font-size:clamp(26px,4vw,42px);letter-spacing:-.035em}
+.experience-head p{max-width:690px;color:#b9aee0;font-size:14px;line-height:1.7;margin:0}
+.experience-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(110,231,183,.28);border-radius:999px;padding:7px 11px;color:#6ee7b7;background:rgba(110,231,183,.055);font:800 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.experience-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.proof-filters{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.proof-filter{cursor:pointer;border:1px solid rgba(196,181,253,.20);border-radius:999px;background:rgba(255,255,255,.025);color:#c4b5fd;padding:8px 13px;font:700 12px/1.2 "Segoe UI",system-ui,sans-serif;transition:background .2s,border-color .2s,color .2s}
+.proof-filter:hover,.proof-filter[aria-pressed="true"]{background:rgba(196,181,253,.12);border-color:rgba(196,181,253,.46);color:#fff}
+.proof-gallery{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proof-shot{cursor:zoom-in;display:flex;flex-direction:column;min-width:0;padding:0;text-align:left;color:inherit;border:1px solid rgba(196,181,253,.18);border-radius:19px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.28);transform:perspective(1100px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg));transition:transform .2s ease,border-color .2s,box-shadow .2s}
+.proof-shot:hover{border-color:rgba(103,232,249,.40);box-shadow:0 20px 58px rgba(0,0,0,.34),0 0 26px rgba(103,232,249,.055)}
+.proof-shot:focus-visible,.proof-filter:focus-visible,#snow-toggle:focus-visible,.lightbox-close:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+.proof-shot[hidden]{display:none}
+.proof-shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#08050f;border-bottom:1px solid rgba(196,181,253,.12)}
+.proof-shot .proof-copy{padding:15px 16px 16px}
+.proof-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.proof-version{color:#67e8f9;font:800 10px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.proof-verified{color:#6ee7b7;font:800 9px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.proof-copy strong{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}
+.proof-copy span{display:block;color:#a394c4;font-size:12.5px;line-height:1.55}
+.proof-open{display:inline-block;margin-top:10px;color:#c4b5fd;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+.experience-foot{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:#8f80b4;font-size:11.5px;line-height:1.6}
+.experience-foot span::before{content:"◆";color:#67e8f9;margin-right:7px;font-size:8px}
+#proof-lightbox{width:min(1180px,94vw);max-height:92vh;padding:0;border:1px solid rgba(196,181,253,.28);border-radius:22px;background:#090611;color:#f4efff;box-shadow:0 34px 120px rgba(0,0,0,.72);overflow:hidden}
+#proof-lightbox::backdrop{background:rgba(3,1,8,.86);backdrop-filter:blur(8px)}
+.lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid rgba(196,181,253,.16)}
+#lightbox-caption{font-size:13px;color:#d9cfed;line-height:1.5}
+.lightbox-close{cursor:pointer;flex:0 0 auto;border:1px solid rgba(196,181,253,.26);border-radius:9px;background:rgba(255,255,255,.045);color:#fff;padding:7px 11px;font:800 12px/1 ui-monospace,Consolas,monospace}
+#lightbox-image{display:block;width:100%;max-height:76vh;object-fit:contain;background:#05030a}
+@media(max-width:780px){.experience-shell{padding:19px;border-radius:20px}.proof-gallery{grid-template-columns:1fr}.experience-head{flex-direction:column}.experience-badge{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){#season-snow{display:none}.hero,.flagship-card,.proof-shot{transform:none!important;transition:none!important}.hero::after{display:none}}
