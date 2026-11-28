@@ -1,6 +1,6 @@
 {
   "source": "catalog.json",
-  "catalogSha256": "4CD57DFAE4CBBB3C486FF6AC4BFC575E4FE80B52C771ECFEBAA077E19E95308D",
+  "catalogSha256": "F46C2E05CCA1123B4D77345CB8160FF367AF4C96DC3CF260CE16C32C52C5581E",
   "products": [
     {
       "id": "GhvstTerminalAndroid",
@@ -48,11 +48,6 @@
       "page": "products/suite.html"
     },
     {
-      "id": "GhvstTeam",
-      "slug": "team",
-      "page": "products/team.html"
-    },
-    {
       "id": "GhvstBrowserPC",
       "slug": "ghvst-pc",
       "page": "products/ghvst-pc.html"
@@ -63,10 +58,10 @@
       "page": "products/mvrk.html"
     }
   ],
-  "paidOptions": 31,
+  "paidOptions": 29,
   "proof": {
     "commerceAssertions": 75,
-    "issuerSandboxAssertions": 80
+    "issuerSandboxAssertions": 83
   },
   "bundles": {
     "GhvstAllApps": {
@@ -126,49 +121,6 @@
         }
       ],
       "seatCount": 1
-    },
-    "GhvstTeam": {
-      "deliveryModel": "separate_product_licenses",
-      "maxDevicesPerLicence": 1,
-      "includedProducts": [
-        {
-          "id": "GhvstTerminalAndroid",
-          "name": "GHVST - the AI operator for your phone"
-        },
-        {
-          "id": "GhvstBrowserAndroid",
-          "name": "Ghvst Browser for Android"
-        },
-        {
-          "id": "SovereignMessenger",
-          "name": "Sovereign Messenger (Ghvst Sovereign Gang)"
-        },
-        {
-          "id": "RoxVault",
-          "name": "RoxVault - Roblox Account Manager"
-        },
-        {
-          "id": "GhvstCapture",
-          "name": "GHVST Capture - screen + camera evidence engine with offline AI"
-        },
-        {
-          "id": "GhvstDevKit",
-          "name": "GHVST DevKit - the on-device development workstation"
-        },
-        {
-          "id": "rdx-workspace",
-          "name": "GHVST Workspace - the AI engineering cockpit for Windows"
-        },
-        {
-          "id": "GhvstBrowserPC",
-          "name": "Ghvst Browser - PC"
-        },
-        {
-          "id": "MVRKStudio",
-          "name": "MVRK Studio"
-        }
-      ],
-      "seatCount": 5
     }
   }
 }
