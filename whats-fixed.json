@@ -1,7 +1,40 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "releases": [
+    {
+      "product": "GhvstCapture",
+      "name": "GHVST Capture",
+      "version": "2.5.27",
+      "date": "2026-11-28",
+      "status": "shipped",
+      "headline": "Modern Capture workspace with searchable chats and one-tap composer",
+      "fixed": [
+        "Added the animated sapphire sidebar, searchable chats, an organized workspace and a one-tap composer.",
+        "Kept Capture as a separate licence-required product with its own downloads; no Capture Suite or shared bundle licence.",
+        "Sealed licence-required buyer APKs for arm64-v8a, armeabi-v7a and x86_64 with canonical named subscriptions and no embedded credentials."
+      ],
+      "proof": [
+        "53 JVM tests passed with zero failures, errors or skips; all three ABIs passed certificate, v2 signing, zipalign, pricing and secret-scan gates. Physical buyer-device sidebar acceptance remains UNVERIFIED."
+      ],
+      "files": [
+        {
+          "name": "Ghvst_Capture_2.5.27_arm64-v8a.apk",
+          "bytes": 38259676,
+          "sha256": "ADB55E7DAAF900C094CD91F85030E2FE2CB5E523ADA6347153868BBDF2903DAA"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.27_armeabi-v7a.apk",
+          "bytes": 28610016,
+          "sha256": "F2725B14A22B0EC06AFC48ED4622457D4557CB86D381238C53F6CFBE55822C5C"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.27_x86_64.apk",
+          "bytes": 42473800,
+          "sha256": "AE515978F7C7DA54A64B7962402F9ADE494DA1EEB1EED97E0CAA3603B2796397"
+        }
+      ]
+    },
     {
       "product": "GhvstCapture",
       "name": "GHVST Capture",
@@ -32,6 +65,29 @@
           "name": "Ghvst_Capture_2.5.18_x86_64.apk",
           "bytes": 42159828,
           "sha256": "D4A0C36B2F52D177F4F48959CAFC8A883466B25E3E6F52461CB6F59613CB985B"
+        }
+      ]
+    },
+    {
+      "product": "GhvstDevKit",
+      "name": "GHVST DevKit",
+      "version": "2.4.39",
+      "date": "2026-11-28",
+      "status": "shipped",
+      "headline": "Modern DevKit workspace with searchable chats and organized tools",
+      "fixed": [
+        "Added the animated sapphire and ruby sidebar, searchable chats, organized model, terminal and settings navigation, and a one-tap composer.",
+        "Kept DevKit as a separate licence-required product with its own download; no Capture Suite or shared bundle licence.",
+        "Sealed the true buyer flavour with DIRECTOR_BUILD=false, ENFORCE_LICENSE=true, canonical named subscriptions and no embedded private credentials."
+      ],
+      "proof": [
+        "91 JVM tests passed with zero failures, errors or skips; certificate, v2 signing, zipalign, pricing and strict secret-scan gates passed. Physical buyer-device sidebar acceptance remains UNVERIFIED."
+      ],
+      "files": [
+        {
+          "name": "Ghvst_DevKit_2.4.39.apk",
+          "bytes": 65964437,
+          "sha256": "C828CF8142CBD0E5CAA79F1C36ACED6701F791775C782A8C16C5BEE06F5D052B"
         }
       ]
     },

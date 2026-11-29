@@ -1,6 +1,6 @@
 {
   "source": "catalog.json",
-  "catalogSha256": "F46C2E05CCA1123B4D77345CB8160FF367AF4C96DC3CF260CE16C32C52C5581E",
+  "catalogSha256": "74159AE00EC1BBFAA4396E8947E9DD543B4151FD1988DC81A0B1058B9678B94A",
   "products": [
     {
       "id": "GhvstTerminalAndroid",
@@ -38,16 +38,6 @@
       "page": "products/sovereign.html"
     },
     {
-      "id": "GhvstAllApps",
-      "slug": "ghvst-allapps",
-      "page": "products/ghvst-allapps.html"
-    },
-    {
-      "id": "GhvstCaptureSuite",
-      "slug": "suite",
-      "page": "products/suite.html"
-    },
-    {
       "id": "GhvstBrowserPC",
       "slug": "ghvst-pc",
       "page": "products/ghvst-pc.html"
@@ -58,69 +48,10 @@
       "page": "products/mvrk.html"
     }
   ],
-  "paidOptions": 29,
+  "paidOptions": 25,
   "proof": {
     "commerceAssertions": 75,
-    "issuerSandboxAssertions": 83
+    "issuerSandboxAssertions": 66
   },
-  "bundles": {
-    "GhvstAllApps": {
-      "deliveryModel": "separate_product_licenses",
-      "maxDevicesPerLicence": 1,
-      "includedProducts": [
-        {
-          "id": "GhvstTerminalAndroid",
-          "name": "GHVST - the AI operator for your phone"
-        },
-        {
-          "id": "GhvstBrowserAndroid",
-          "name": "Ghvst Browser for Android"
-        },
-        {
-          "id": "SovereignMessenger",
-          "name": "Sovereign Messenger (Ghvst Sovereign Gang)"
-        },
-        {
-          "id": "RoxVault",
-          "name": "RoxVault - Roblox Account Manager"
-        },
-        {
-          "id": "GhvstCapture",
-          "name": "GHVST Capture - screen + camera evidence engine with offline AI"
-        },
-        {
-          "id": "GhvstDevKit",
-          "name": "GHVST DevKit - the on-device development workstation"
-        },
-        {
-          "id": "rdx-workspace",
-          "name": "GHVST Workspace - the AI engineering cockpit for Windows"
-        },
-        {
-          "id": "GhvstBrowserPC",
-          "name": "Ghvst Browser - PC"
-        },
-        {
-          "id": "MVRKStudio",
-          "name": "MVRK Studio"
-        }
-      ],
-      "seatCount": 1
-    },
-    "GhvstCaptureSuite": {
-      "deliveryModel": "separate_product_licenses",
-      "maxDevicesPerLicence": 1,
-      "includedProducts": [
-        {
-          "id": "GhvstCapture",
-          "name": "GHVST Capture - screen + camera evidence engine with offline AI"
-        },
-        {
-          "id": "GhvstDevKit",
-          "name": "GHVST DevKit - the on-device development workstation"
-        }
-      ],
-      "seatCount": 1
-    }
-  }
+  "bundles": {}
 }

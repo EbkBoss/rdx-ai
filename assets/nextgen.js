@@ -74,16 +74,72 @@
     });
   }
 
-  /* Seasonal atmosphere. Bounded 30 fps, deterministic, paused off-tab and reduced-motion aware. */
+  /* Buyer/tester curtain: a real issuer check, with no key persistence. */
+  var curtainDialog = document.getElementById('curtain-unlock');
+  var curtainKey = document.getElementById('curtain-licence');
+  var curtainVerify = document.getElementById('curtain-verify');
+  var curtainStatus = document.getElementById('curtain-unlock-status');
+  document.querySelectorAll('[data-curtain-unlock]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (!curtainDialog) return;
+      curtainStatus.textContent = '';
+      if (typeof curtainDialog.showModal === 'function') curtainDialog.showModal();
+      if (curtainKey) curtainKey.focus();
+    });
+  });
+  if (curtainDialog) {
+    document.getElementById('curtain-unlock-close').addEventListener('click', function () { curtainDialog.close(); });
+    curtainDialog.addEventListener('click', function (event) { if (event.target === curtainDialog) curtainDialog.close(); });
+  }
+  function revealCollection() {
+    document.body.classList.add('curtain-unlocked');
+    document.querySelectorAll('[data-curtain-unlock]').forEach(function (button) {
+      button.textContent = 'REVEALED';
+      button.disabled = true;
+    });
+    if (curtainKey) curtainKey.value = '';
+    if (curtainDialog) curtainDialog.close();
+  }
+  if (curtainVerify) curtainVerify.addEventListener('click', function () {
+    var key = curtainKey ? curtainKey.value.trim() : '';
+    if (!key || key.indexOf('GVST1.') !== 0) {
+      curtainStatus.textContent = 'Paste the buyer or tester licence key first.';
+      return;
+    }
+    curtainVerify.disabled = true;
+    curtainStatus.textContent = 'Verifying your licence…';
+    window.GHVST_GUARD.findIssuer().then(function (base) {
+      if (!base) throw new Error('The licence service is unreachable. Try again shortly.');
+      return fetch(base + '/update', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ license: key })
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (body) {
+          if (response.status === 200 && body && body.ok) {
+            curtainStatus.textContent = 'Licence verified. Collection revealed.';
+            revealCollection();
+            return;
+          }
+          curtainStatus.textContent = (body && (body.reason || body.error)) || 'That licence could not be verified.';
+        });
+      });
+    }).catch(function (error) {
+      curtainStatus.textContent = error && error.message ? error.message : 'Verification failed. Check your connection.';
+    }).then(function () { curtainVerify.disabled = false; });
+  });
+
+  /* Seasonal atmosphere. Bounded 30 fps, deterministic, always on in season, paused off-tab. */
   var canvas = document.getElementById('season-snow');
-  var toggle = document.getElementById('snow-toggle');
-  if (!canvas || !toggle) return;
+  if (!canvas) return;
   var context = canvas.getContext('2d');
-  var enabled = !reduced && (function () {
-    try { return localStorage.getItem('ghvst.snow') !== 'off'; } catch (e) { return true; }
-  })();
+  var enabled = Date.now() < new Date('2027-01-07T00:00:00').getTime();
   var flakes = [];
   var width = 0, height = 0, lastFrame = 0, raf = 0, seed = 20261128;
+  var parallaxX = 0, parallaxY = 0;
+  window.addEventListener('pointermove', function (event) {
+    parallaxX = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+    parallaxY = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+  }, { passive: true });
   function random() {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -107,6 +163,7 @@
         speed: 10 + random() * 22,
         drift: -9 + random() * 18,
         phase: random() * 6.283,
+        depth: 0.25 + random() * 0.95,
         alpha: 0.25 + random() * 0.48
       });
     }
@@ -127,22 +184,17 @@
       if (flake.x > width + 10) flake.x = -10;
       context.beginPath();
       context.fillStyle = 'rgba(226,238,255,' + flake.alpha.toFixed(3) + ')';
-      context.arc(flake.x, flake.y, flake.r, 0, 6.283);
+      context.arc(flake.x + parallaxX * flake.depth * 26,
+                  flake.y + parallaxY * flake.depth * 18,
+                  flake.r * (0.7 + flake.depth * 0.45), 0, 6.283);
       context.fill();
     }
     raf = requestAnimationFrame(draw);
   }
   function sync() {
-    toggle.setAttribute('aria-pressed', String(enabled));
-    toggle.textContent = enabled ? 'Snow: On' : 'Snow: Off';
     canvas.style.display = enabled ? 'block' : 'none';
     if (enabled && !raf) raf = requestAnimationFrame(draw);
   }
-  toggle.addEventListener('click', function () {
-    enabled = !enabled;
-    try { localStorage.setItem('ghvst.snow', enabled ? 'on' : 'off'); } catch (e) { /* optional preference only */ }
-    sync();
-  });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && enabled && !raf) raf = requestAnimationFrame(draw);
   });

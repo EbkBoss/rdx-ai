@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T20:53:05+00:00",
+  "generated_at": "2026-11-29T06:43:44+00:00",
   "issuer": "https://license.ghvst.dev",
   "issuer_live": "",
   "paypal_handle": "",
@@ -10,30 +10,7 @@
       "name": "GHVST - the AI operator for your phone",
       "note": "The flagship operator product: a real agent that ACTS on the phone (device scan, files, open apps, tap and type, calls, SMS, speaker voice, web, code) with an offline signed licence. Tier picks the capability set, plan picks the term and the price. Every tier is a subscription: PRO, VIP and TITAN sell monthly and annual terms; PHANTOM and MYTHIC sell annual terms. Renewing adds time to the current expiry.",
       "app": "GHVST_TERMINAL",
-      "plans": [
-        {
-          "name": "monthly",
-          "label": "Monthly",
-          "price": 15.0,
-          "days": 30,
-          "term": "1 month",
-          "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/YT7PRZVY7EGSC",
-          "monthly_equivalent": 15.0,
-          "default": true
-        },
-        {
-          "name": "annual",
-          "label": "Annual",
-          "price": 150.0,
-          "days": 365,
-          "term": "12 months",
-          "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/HB3LM3LQXVLSU",
-          "monthly_equivalent": 12.328767123287673,
-          "default": false
-        }
-      ],
+      "plans": [],
       "tiers": [
         {
           "id": "pro",
@@ -245,39 +222,6 @@
       "seats": {}
     },
     {
-      "id": "GhvstAllApps",
-      "slug": "ghvst-allapps",
-      "name": "GHOST Apps Licence - every Ghvst app",
-      "note": "One paid family order produces nine separate product-bound licences - one for each included application. Every key activates on one device; there is no shared master key. GHVST uses the PRO tier and GHVST Workspace uses Standard in this family bundle.",
-      "app": "ALL",
-      "plans": [
-        {
-          "name": "monthly",
-          "label": "Monthly",
-          "price": 29.0,
-          "days": 30,
-          "term": "1 month",
-          "note": "nine product licences - 30-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/7XJF5B2FARRG6",
-          "monthly_equivalent": 29.0,
-          "default": true
-        },
-        {
-          "name": "annual",
-          "label": "Annual",
-          "price": 249.0,
-          "days": 365,
-          "term": "12 months",
-          "note": "nine product licences - 365-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/UW7LV8BZL2FMA",
-          "monthly_equivalent": 20.465753424657535,
-          "default": false
-        }
-      ],
-      "tiers": [],
-      "seats": {}
-    },
-    {
       "id": "GhvstCapture",
       "slug": "capture",
       "name": "GHVST Capture - screen + camera evidence engine with offline AI",
@@ -344,68 +288,12 @@
       "seats": {}
     },
     {
-      "id": "GhvstCaptureSuite",
-      "slug": "suite",
-      "name": "GHVST Capture Suite - Capture + DevKit together",
-      "note": "One paid suite order produces two separate product-bound licences - one for Capture and one for DevKit. Each key activates on one device. The suite costs less than buying both products separately, and no shared master key exists.",
-      "app": "GHVST_SUITE",
-      "plans": [
-        {
-          "name": "monthly",
-          "label": "Monthly",
-          "price": 39.0,
-          "days": 30,
-          "term": "1 month",
-          "note": "Capture + DevKit, two product licences - 30-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/B4YZLRPMAPMNW",
-          "monthly_equivalent": 39.0,
-          "default": true
-        },
-        {
-          "name": "annual",
-          "label": "Annual",
-          "price": 299.0,
-          "days": 365,
-          "term": "12 months",
-          "note": "Capture + DevKit, two product licences - 365-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/TTZS4L3BCBXBA",
-          "monthly_equivalent": 24.575342465753426,
-          "default": false
-        }
-      ],
-      "tiers": [],
-      "seats": {}
-    },
-    {
       "id": "rdx-workspace",
       "slug": "rdx-workspace",
       "name": "GHVST Workspace - the AI engineering cockpit for Windows",
       "note": "The Windows engineering cockpit: a real OS-sandboxed agent, local GGUF support, a local semantic index, the MCP fleet, and an OFFLINE signed licence with no account, no server and no phone-home. One product id, four subscription tiers. The TIER is the capability set and goes into the signed payload; the PLAN is the paid term and the price. Standard is one machine. MYTHIC is the highest individual tier and includes every release during the paid subscription term. Pro is three machines with priority support. Enterprise is a site licence on the customer's own infrastructure. Prices here are the ONLY source of truth - the app's price sheet is GENERATED from this file.",
       "app": "RDX_DESKTOP",
-      "plans": [
-        {
-          "name": "monthly",
-          "label": "Monthly",
-          "price": 29.0,
-          "days": 30,
-          "term": "1 month",
-          "note": "30 days - the low-cost way in - 30-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/8YXFNZYC7TYEG",
-          "monthly_equivalent": 29.0,
-          "default": true
-        },
-        {
-          "name": "annual",
-          "label": "Annual",
-          "price": 199.0,
-          "days": 365,
-          "term": "12 months",
-          "note": "one payment, one year of every release - 365-day licence, renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/FRLV3WPVMJF3S",
-          "monthly_equivalent": 16.356164383561644,
-          "default": false
-        }
-      ],
+      "plans": [],
       "tiers": [
         {
           "id": "standard",
