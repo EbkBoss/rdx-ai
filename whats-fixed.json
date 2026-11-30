@@ -5,6 +5,81 @@
     {
       "product": "GhvstCapture",
       "name": "GHVST Capture",
+      "version": "2.5.28",
+      "date": "2026-11-29",
+      "status": "shipped",
+      "headline": "Capture 2.5.28 buyer release with verified paid delivery",
+      "fixed": [
+        "Sealed all three licence-required buyer ABIs with canonical monthly and annual subscriptions and no embedded credentials.",
+        "Promoted the tested release through the same key-only signed-ticket delivery used by the other buyer products."
+      ],
+      "proof": [
+        "57 buyer JVM tests passed; certificate, v2 signing, zipalign and secret scans passed. Physical buyer-device acceptance remains UNVERIFIED."
+      ],
+      "files": [
+        {
+          "name": "Ghvst_Capture_2.5.28_arm64-v8a.apk",
+          "bytes": 38259744,
+          "sha256": "969E76630C8824DB707B6CFA15A2720AFA8E3F55265A7E8AA0180605880FCBFC"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.28_armeabi-v7a.apk",
+          "bytes": 28610084,
+          "sha256": "7E5D22C91E0854542DBDD4073F8B6649D78A041E40FDE3EC657213E9425326C0"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.28_x86_64.apk",
+          "bytes": 42473868,
+          "sha256": "2E47D61D6FA4721605A3891603C20AAFF146BDB4E3114C0F720BF9F79DC13F9E"
+        }
+      ]
+    },
+    {
+      "product": "RoxVault",
+      "name": "RoxVault",
+      "version": "1.4.1",
+      "date": "2026-11-29",
+      "status": "shipped",
+      "headline": "RoxVault buyer package is now delivered automatically",
+      "fixed": [
+        "Moved the licence-gated extension and its installation guide behind the same paid signed-ticket delivery as the other products."
+      ],
+      "proof": [
+        "The sealed buyer ZIP hash and CRC were re-verified; no owner-build package is used."
+      ],
+      "files": [
+        {
+          "name": "RoxVault-1.4.1.zip",
+          "bytes": 145858,
+          "sha256": "C5D2F0944704C75CC918625259C177D6644E7FE8D9A24C03B5BE794CD67F7563"
+        }
+      ]
+    },
+    {
+      "product": "MVRKStudio",
+      "name": "MVRK Studio",
+      "version": "1.1.0",
+      "date": "2026-11-29",
+      "status": "shipped",
+      "headline": "MVRK Studio is now delivered automatically with scripts kept separate",
+      "fixed": [
+        "Packaged the Windows Studio release without store scripts, test fixtures, user sessions or Roblox Studio.",
+        "The package and install guide state explicitly that game scripts are sold separately."
+      ],
+      "proof": [
+        "ZIP read-back, CRC and per-file SHA-256 checks passed; no separately sold script path is present."
+      ],
+      "files": [
+        {
+          "name": "MVRK_Studio_1.1.0_win-x64.zip",
+          "bytes": 5422447,
+          "sha256": "79B4D7C092D04E71F1FE8603D70576E0D6B4CE53D91C19A3D1531C464AE9F197"
+        }
+      ]
+    },
+    {
+      "product": "GhvstCapture",
+      "name": "GHVST Capture",
       "version": "2.5.27",
       "date": "2026-11-28",
       "status": "shipped",
@@ -131,14 +206,14 @@
       ],
       "files": [
         {
-          "name": "RDX.Desktop.exe",
-          "bytes": 535552,
-          "sha256": "6729884AE453F5B83BF9AA25DD993C55F24BEF3F15CBDE576FAD86CD2D251E3E"
+          "name": "Rdx.Desktop.exe",
+          "bytes": 582144,
+          "sha256": "067BE2934718E7D58303424EF02A7263A798A8F260ABD220A136ECDE0AB14877"
         },
         {
-          "name": "RDX.Desktop.dll",
-          "bytes": 7680000,
-          "sha256": "509FD4BEEF68D96FE839C4F24EC7D74D170D9E13B3EA4FEA8E5945B2E8D15F02"
+          "name": "Rdx.Desktop.dll",
+          "bytes": 7487488,
+          "sha256": "000FD96B4C9F4B9506E17A6B9B41F508FF804C5F7F53756F6CCBFA2F72F7B251"
         }
       ]
     },
