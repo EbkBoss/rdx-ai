@@ -241,7 +241,7 @@
       "status": "shipped",
       "headline": "DevKit builds a working mod menu for any game in one call",
       "fixed": [
-        "building a mod menu still needed the model to supply screen coordinates by hand, and screenshot/tap needed Shizuku, so DevKit was not self-sufficient on the phone"
+        "building a mod menu still needed the model to supply screen coordinates by hand, and screenshot/tap needed a privileged device bridge, so DevKit was not self-sufficient on the phone"
       ],
       "proof": [
         "mod_build scaffolds, writes the config, checks, packages and reports the APK path + SHA-256 in one call; screen_points returns real pressable nodes as 0..1 coordinates and reports surfaceOnly honestly; screenshot and tap run through the mod engine with no device shell"
@@ -256,7 +256,7 @@
       "status": "shipped",
       "headline": "DevKit builds a working mod menu for any game in one call",
       "fixed": [
-        "building a mod menu still needed the model to supply screen coordinates by hand, and screenshot/tap needed Shizuku, so DevKit was not self-sufficient on the phone"
+        "building a mod menu still needed the model to supply screen coordinates by hand, and screenshot/tap needed a privileged device bridge, so DevKit was not self-sufficient on the phone"
       ],
       "proof": [
         "mod_build scaffolds, writes the config, checks, packages and reports the APK path + SHA-256 in one call; screen_points returns real pressable nodes as 0..1 coordinates and reports surfaceOnly honestly; screenshot and tap run through the mod engine with no device shell"
@@ -1403,7 +1403,7 @@
         "CATASTROPHIC COMMANDS ARE REFUSED, NOT ASKED. Wiping a filesystem, formatting a disk, writing to a block device, a fork bomb, fastboot -w, flash all, a factory reset: DevKit will not run them and will not offer to, so there is no approval that could enable them.",
         "DESTRUCTIVE COMMANDS ALWAYS ASK, EVEN WITH ALL ACCESS ON. Delete, uninstall, clear an app, change a system setting, pipe a download into a shell, force-stop, a destructive git command. 'ALWAYS' on the approval card trusts THAT rule, not the whole tool - trusting rm still cannot run rm -rf /.",
         "APPROVALS ARE INLINE CARDS in the conversation - ALLOW ONCE / ALWAYS / DENY - showing the exact command, its arguments and the reason. Nothing hidden behind a dialog, nothing hidden by omission.",
-        "THE SHARED TERMINAL: the owner and the agent drive ONE shell - same directory, same exported variables, the real device shell (uid 2000) through Shizuku - with cwd, env and history persisting across sessions.",
+        "THE SHARED TERMINAL: the owner and the agent drive ONE shell - same directory, same exported variables, the real device shell (uid 2000) through the privileged device bridge - with cwd, env and history persisting across sessions.",
         "THE PIPELINE: fetch_binary pulls a file onto the phone, install_from_url pulls an APK and installs it with pm install -r, analyze_image reads a picture with the current vision model, send_file puts a file in Downloads and opens the share sheet. The agent never sends anything on its own.",
         "THE VOICE ASSISTANT runs hands free - microphone, model, spoken answer, microphone again - and switches itself off after three failed recognitions so a broken recogniser can never loop forever.",
         "NO ACCOUNT, NO SERVER, NO TELEMETRY: the licence is verified OFFLINE against a compiled public key and the owner's own NVIDIA NIM key is stored encrypted in the phone's Android Keystore."
@@ -1421,7 +1421,7 @@
           "sha256": "B4D11F38132E776D2D4A727BEB574EDDE0193DF05B0B29B2977CB907E4544CE3"
         }
       ],
-      "note": "Stated plainly: the agent cannot compile an APK on the phone (no JDK or Gradle on the device), analyze_image needs a model that accepts images, the shared Downloads collection needs Android 10+, and Shizuku dies with a phone reboot and re-binds itself. This release stayed a PUBLIC draft was closed on 2026-11-18 - a published release is a free product, so delivery is issuer-side only. Plan names and terms quoted in this entry are the ones in force on the day it shipped; every plan is a subscription now."
+      "note": "Stated plainly: the agent cannot compile an APK on the phone (no JDK or Gradle on the device), analyze_image needs a model that accepts images, and the shared Downloads collection needs Android 10+. This release stayed a PUBLIC draft was closed on 2026-11-18 - a published release is a free product, so delivery is issuer-side only. Plan names and terms quoted in this entry are the ones in force on the day it shipped; every plan is a subscription now."
     }
   ]
 }
