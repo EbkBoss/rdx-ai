@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:30:36+00:00",
+  "generated_at": "2026-12-02T01:13:58+00:00",
   "issuer": "https://license.ghvst.dev",
   "issuer_live": "",
   "paypal_handle": "",
@@ -14,23 +14,23 @@
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 99.0,
+          "price": 29.0,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/N3TELGULEB3CU",
-          "monthly_equivalent": 99.0,
+          "paypal": "https://www.paypal.com/ncp/payment/QEYD4ZVVC3DZQ",
+          "monthly_equivalent": 29.0,
           "default": false
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 899.0,
+          "price": 249.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/FDLTPZMER7T66",
-          "monthly_equivalent": 73.89041095890411,
+          "paypal": "https://www.paypal.com/ncp/payment/5NQ22EJ2RQ66L",
+          "monthly_equivalent": 20.465753424657535,
           "default": true
         }
       ],

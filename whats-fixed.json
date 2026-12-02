@@ -1004,7 +1004,7 @@
       "status": "shipped",
       "headline": "Sealed subscription-only GHVST Terminal buyer APKs",
       "fixed": [
-        "Both retail ABIs are sealed with monthly and annual subscriptions only: no free tier, no lifetime plan, and the complete GHVST annual plan at the canonical $899 price.",
+        "Both retail ABIs are sealed with monthly and annual subscriptions only: no free tier, no lifetime plan, and the complete GHVST annual plan at the canonical $249 price.",
         "The customer credential scan covers three artifacts and 1338 entries, so no provider key is baked into either package.",
         "Delivery stays issuer-side behind a signed paid ticket rather than a public free APK link."
       ],
