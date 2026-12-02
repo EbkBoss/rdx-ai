@@ -1,6 +1,6 @@
 {
   "source": "catalog.json",
-  "catalogSha256": "AE4A59278A35ADBADBEDE5A27932F8D919AFD1C70453ABFB66435C287D4C5B5C",
+  "catalogSha256": "2311C7485306652525EF722287019E06F93C7FD71F324A73E6A16A9DB30F93B9",
   "products": [
     {
       "id": "GhvstTerminalAndroid",
@@ -48,7 +48,7 @@
       "page": "products/mvrk.html"
     }
   ],
-  "paidOptions": 25,
+  "paidOptions": 19,
   "proof": {
     "commerceAssertions": 75,
     "issuerSandboxAssertions": 66

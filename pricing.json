@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:36:22+00:00",
+  "generated_at": "2026-12-02T00:30:36+00:00",
   "issuer": "https://license.ghvst.dev",
   "issuer_live": "",
   "paypal_handle": "",
@@ -8,118 +8,33 @@
       "id": "GhvstTerminalAndroid",
       "slug": "ghvst-terminal",
       "name": "GHVST - the AI operator for your phone",
-      "note": "The flagship operator product: a real agent that ACTS on the phone (device scan, files, open apps, tap and type, calls, SMS, speaker voice, web, code) with an offline signed licence. Tier picks the capability set, plan picks the term and the price. Every tier is a subscription: PRO, VIP and TITAN sell monthly and annual terms; PHANTOM and MYTHIC sell annual terms. Renewing adds time to the current expiry.",
+      "note": "The complete GHVST product: every current capability, every feature released during the paid term, offline signed licence. One product, two subscription terms. No tiers.",
       "app": "GHVST_TERMINAL",
-      "plans": [],
-      "tiers": [
+      "plans": [
         {
-          "id": "pro",
-          "label": "Ghvst PRO",
-          "capabilities": "48-step agent, toolchain auto-provision, APK build and install, fast hosted models",
-          "plans": [
-            {
-              "name": "monthly",
-              "label": "PRO monthly",
-              "price": 15.0,
-              "days": 30,
-              "term": "1 month",
-              "note": "30-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/YT7PRZVY7EGSC"
-            },
-            {
-              "name": "annual",
-              "label": "PRO annual",
-              "price": 150.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/HB3LM3LQXVLSU"
-            }
-          ]
+          "name": "monthly",
+          "label": "Monthly",
+          "price": 99.0,
+          "days": 30,
+          "term": "1 month",
+          "note": "30-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/N3TELGULEB3CU",
+          "monthly_equivalent": 99.0,
+          "default": false
         },
         {
-          "id": "vip",
-          "label": "Ghvst VIP",
-          "capabilities": "96 steps, reasoning models, God's Eye live feeds, full skills and MCP packs, vision repair",
-          "plans": [
-            {
-              "name": "monthly",
-              "label": "VIP monthly",
-              "price": 29.0,
-              "days": 30,
-              "term": "1 month",
-              "note": "30-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/Y3TFFZ75M6FTU"
-            },
-            {
-              "name": "annual",
-              "label": "VIP annual",
-              "price": 290.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/MXMH2RYQK8SR4"
-            }
-          ]
-        },
-        {
-          "id": "titan",
-          "label": "Ghvst TITAN",
-          "capabilities": "160 steps, big models, multi-device console, long-running jobs",
-          "plans": [
-            {
-              "name": "monthly",
-              "label": "TITAN monthly",
-              "price": 79.0,
-              "days": 30,
-              "term": "1 month",
-              "note": "30-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/ASNEPPFLRC65W"
-            },
-            {
-              "name": "annual",
-              "label": "TITAN annual",
-              "price": 790.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/DUX296LGUPKWA"
-            }
-          ]
-        },
-        {
-          "id": "phantom",
-          "label": "Ghvst PHANTOM",
-          "capabilities": "everything in TITAN, with an annual device-bound licence that survives reinstall",
-          "plans": [
-            {
-              "name": "annual",
-              "label": "Annual",
-              "price": 499.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/2VATAUJMWJZNA"
-            }
-          ]
-        },
-        {
-          "id": "mythic",
-          "label": "Ghvst MYTHIC",
-          "capabilities": "everything in PHANTOM: endpoint editor, GGUF scout and every feature released during the annual term",
-          "plans": [
-            {
-              "name": "annual",
-              "label": "Annual",
-              "price": 899.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/FDLTPZMER7T66"
-            }
-          ]
+          "name": "annual",
+          "label": "Annual",
+          "price": 899.0,
+          "days": 365,
+          "term": "12 months",
+          "note": "365-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/FDLTPZMER7T66",
+          "monthly_equivalent": 73.89041095890411,
+          "default": true
         }
       ],
+      "tiers": [],
       "seats": {}
     },
     {

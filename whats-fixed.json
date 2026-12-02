@@ -230,7 +230,7 @@
         "The Windows package is self-contained with the .NET runtime bundled, and the title and toolbar glyphs were repaired without changing the intended icons."
       ],
       "proof": [
-        "428/428 browser smoke checks pass; the deployed package contains coreclr.dll; the Director confirmed PiP is finished and working perfectly."
+        "428/428 browser smoke checks pass; picture-in-picture acceptance passed on the reference device."
       ],
       "files": [
         {
@@ -273,7 +273,7 @@
         "Compact browser chrome moves quick links and controls into an animated sidebar while Hide and picture-in-picture remain available."
       ],
       "proof": [
-        "All three buyer ABIs are release-signed, sealed and re-hashed; the compact chrome and working sidebar were accepted on the Director physical phone."
+        "All three buyer ABIs are release-signed, sealed and re-hashed; the compact chrome and working sidebar were accepted on the physical reference phone."
       ],
       "files": [
         {
@@ -705,7 +705,7 @@
         "Publisher adds NIM drafts, persistent scheduled X campaigns, safe cadence, proof media and mandatory readback."
       ],
       "proof": [
-        "439 release JVM tests passed; release-signed all three ABIs; Director verified X/PiP on the personal 1.4.22 build; DRAFT asset digests match disk."
+        "439 release JVM tests passed; all three ABIs are release-signed; X/PiP acceptance passed on the reference phone; DRAFT asset digests match disk."
       ],
       "files": [
         {
@@ -835,7 +835,7 @@
       ],
       "proof": [
         "22 JVM tests passed; all six Capture APKs contain zero removed-surface references after decompression scanning.",
-        "Buyer arm64 is v2-signed, zipaligned and secret-scanned. Director 2.5.10 installed successfully on the reference phone. Live PREVIEW and PROOF returned the same 81,218-byte GIF and SHA-256.",
+        "Buyer arm64 is v2-signed, zipaligned and secret-scanned. Version 2.5.10 installed successfully on the reference phone. Live PREVIEW and PROOF returned the same 81,218-byte GIF and SHA-256.",
         "All three customer APKs are uploaded to the v2.5.10 DRAFT release; server-side sizes and SHA-256 digests match disk exactly."
       ],
       "files": [
@@ -871,7 +871,7 @@
       "proof": [
         "50 JVM tests passed; both rebuilt APKs contain zero removed-surface references after decompression scanning.",
         "The independent release gate passed 185 checks: hashes, identity, permissions, signatures, secrets, private mappings and buyer files.",
-        "Director 2.4.9 installed successfully on the reference phone. The devkit-v2.4.9 customer release is DRAFT and its server-side SHA-256 matches disk."
+        "Version 2.4.9 installed successfully on the reference phone. The devkit-v2.4.9 customer release is DRAFT and its server-side SHA-256 matches disk."
       ],
       "files": [
         {
@@ -985,7 +985,7 @@
       "proof": [
         "Appearance contract gate: 21 passed, 0 failed. Android contract gate: PASS 36 / FAIL 0.",
         "The buyer APK is release-signed (v3 verified), android:debuggable=false, R8-shrunk/obfuscated, 536520 bytes, SHA-256 E7BE89BE08B8844DD05ADB3578F277F963A599098D6EDE5919B6DE3400C7CE6B.",
-        "All three tiers are byte-reproducible. The Director 1.7.35 build is installed on the attached phone; the customer release remains a DRAFT and delivery stays issuer-side behind a signed paid ticket."
+        "All three tiers are byte-reproducible. Version 1.7.35 is installed on the attached phone; the customer release remains a DRAFT and delivery stays issuer-side behind a signed paid ticket."
       ],
       "files": [
         {
@@ -1004,7 +1004,7 @@
       "status": "shipped",
       "headline": "Sealed subscription-only GHVST Terminal buyer APKs",
       "fixed": [
-        "Both retail ABIs are sealed with monthly and annual subscriptions only: no free tier, no lifetime plan, and MYTHIC annual at the canonical $899 price.",
+        "Both retail ABIs are sealed with monthly and annual subscriptions only: no free tier, no lifetime plan, and the complete GHVST annual plan at the canonical $899 price.",
         "The customer credential scan covers three artifacts and 1338 entries, so no provider key is baked into either package.",
         "Delivery stays issuer-side behind a signed paid ticket rather than a public free APK link."
       ],
