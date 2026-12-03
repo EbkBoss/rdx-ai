@@ -1,6 +1,6 @@
 {
   "source": "catalog.json",
-  "catalogSha256": "162C444308AF9F15D08E62F897B53B8DDFE226C5263082E207A4F4C6BF34ECA1",
+  "catalogSha256": "F607C960312C76EB912F6FC8237E473368FC2062D7E210063C7BA5C2AA0391F4",
   "products": [
     {
       "id": "GhvstTerminalAndroid",
@@ -49,9 +49,5 @@
     }
   ],
   "paidOptions": 19,
-  "proof": {
-    "commerceAssertions": 75,
-    "issuerSandboxAssertions": 66
-  },
   "bundles": {}
 }
