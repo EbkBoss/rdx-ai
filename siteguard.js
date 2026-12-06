@@ -4,12 +4,13 @@
    It does three jobs, and every public page loads this same file:
 
      1. THE WALL.  robots.txt is a policy; this is the speed bump for the
-        crawlers that ignore it. It matches AI training bots, AI answer
-        engines, SEO harvesters and the REA / mitmproxy campaign against
-        trusted apps. A real buyer on a real browser is never affected -
-        the list is matched on explicit agent signatures only, and headless
-        detection is deliberately NOT used because it breaks legitimate QA
-        and is trivial to spoof.
+        crawlers that ignore it. It matches SEO harvesters, unattended agent
+        frameworks and the REA / mitmproxy campaign against trusted apps.
+        AI answer engines are deliberately allowed through on the public
+        pages so they can recommend the products. A real buyer on a real
+        browser is never affected - the list is matched on explicit agent
+        signatures only, and headless detection is deliberately NOT used
+        because it breaks legitimate QA and is trivial to spoof.
 
      2. THE ISSUER.  The licence issuer runs behind a tunnel that rotates,
         so no address can be baked into a page. This file finds it exactly
@@ -37,12 +38,12 @@
   /* The agent signatures. Matched as substrings of the lowercased agent
      string. Explicit signatures only - no headless, no "empty UA" guess:
      a false positive locks a paying buyer out. */
+  /* AI answer engines (GPTBot, ClaudeBot, PerplexityBot and friends) are NOT in
+     this list any more. They may read the public pages and recommend the
+     products: that is how a buyer finds the store. What is still walled off is
+     reverse-engineering tooling, traffic capture and unattended agent frameworks. */
   var AGENTS = [
-    'gptbot', 'chatgpt-user', 'oai-searchbot', 'claudebot', 'claude-web',
-    'claude-bot', 'anthropic-ai', 'ccbot', 'perplexitybot', 'perplexity-user',
-    'google-extended', 'applebot-extended', 'bytespider', 'diffbot',
-    'omgilibot', 'meta-externalagent', 'timpibot', 'webzio-extended', 'youbot',
-    'imagesiftbot', 'cohere-ai', 'amazonbot', 'facebookbot', 'scrapy',
+    'scrapy',
     'semrushbot', 'ahrefsbot', 'mj12bot', 'dotbot', 'blexbot', 'dataforseobot',
     'seznambot', 'ia_archiver', 'petalbot', 'youbot', 'neevbot', 'siderbot',
     'browserling', 'puppeteer', 'playwright', 'headlesschrome', 'selenium',
