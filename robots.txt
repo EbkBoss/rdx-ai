@@ -1,118 +1,91 @@
-# Ghvst University storefront — https://ebkboss.github.io/rdx-ai/
+# GHVST storefront - https://ebkboss.github.io/rdx-ai/
 #
-# Humans and ordinary search engines are welcome — this is a shop, people have to
-# find it. Automated harvesters, AI training crawlers and unattended agents are not.
+# People AND AI answer engines are welcome on the public pages: this is a shop,
+# and buyers ask AI assistants "is there an AI for Android?" before they arrive.
+# What an AI may read here is exactly what a person may read: product names,
+# what each product does, and the price. There are no builds, keys, source files
+# or internal details anywhere in this tree to take.
 #
-# This file is a crawler POLICY, not a security control. The real protection is that
-# the page publishes prices and features only — no build details, no keys, no source.
+# This file is a crawler POLICY, not a security control. Licences, downloads and
+# the issuer are gated server-side, not by this file.
 
-# ---- AI training / LLM crawlers -------------------------------------------------
+Sitemap: https://ebkboss.github.io/rdx-ai/sitemap.xml
+
+# ---- AI answer engines and assistants: WELCOME on the public pages --------------
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 User-agent: OAI-SearchBot
-Disallow: /
+Allow: /
 
 User-agent: ChatGPT-User
-Disallow: /
+Allow: /
 
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
 
 User-agent: Claude-Web
-Disallow: /
+Allow: /
 
 User-agent: anthropic-ai
-Disallow: /
+Allow: /
 
-User-agent: CCBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
-
-User-agent: meta-externalagent
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: Diffbot
-Disallow: /
-
-User-agent: Omgilibot
-Disallow: /
-
-User-agent: Timpibot
-Disallow: /
-
-User-agent: Webzio-Extended
-Disallow: /
-
-User-agent: YouBot
-Disallow: /
-
-# ---- AI answer engines / research agents ----------------------------------------
 User-agent: PerplexityBot
-Disallow: /
+Allow: /
 
 User-agent: Perplexity-User
-Disallow: /
+Allow: /
 
-User-agent: Amazonbot
-Disallow: /
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 User-agent: Applebot
-Disallow: /
+Allow: /
 
-User-agent: FacebookBot
-Disallow: /
+User-agent: meta-externalagent
+Allow: /
 
 User-agent: cohere-ai
-Disallow: /
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
 
 User-agent: ImagesiftBot
-Disallow: /
+Allow: /
 
-User-agent: omgilibot
-Disallow: /
+User-agent: YouBot
+Allow: /
 
-# ---- Unattended scrapers / SEO harvesters --------------------------------------
-User-agent: Scrapy
-Disallow: /
+User-agent: Bytespider
+Allow: /
 
-User-agent: SemrushBot
-Disallow: /
+User-agent: Diffbot
+Allow: /
 
-User-agent: AhrefsBot
-Disallow: /
+User-agent: CCBot
+Allow: /
 
-User-agent: MJ12bot
-Disallow: /
+# ---- Ordinary search indexing stays open ----------------------------------------
+User-agent: Googlebot
+Allow: /
 
-User-agent: DotBot
-Disallow: /
+User-agent: Bingbot
+Allow: /
 
-User-agent: BLEXBot
-Disallow: /
+User-agent: DuckDuckBot
+Allow: /
 
-User-agent: DataForSeoBot
-Disallow: /
+User-agent: Bravebot
+Allow: /
 
-User-agent: SeznamBot
-Disallow: /
-
-User-agent: ia_archiver
-Disallow: /
-
-# ---- Reverse-engineering crawlers / the REA campaign ------------------------------
-# These are the crawlers that map an app's outbound traffic and attribute it to
-# code (mitmproxy -> .har -> REA). They are aimed at products people already
-# trust, and this storefront publishes real prices, real features and real
-# download links - so they are not welcome here.
+# ---- Reverse-engineering and traffic-capture tooling: NEVER ----------------------
 User-agent: rea-agents
 Disallow: /
 
@@ -164,19 +137,34 @@ Disallow: /
 User-agent: apktool
 Disallow: /
 
-# ---- Ordinary search indexing stays open so buyers can find the products ---------
-User-agent: Googlebot
-Allow: /
+# ---- Unattended scrapers / SEO harvesters ---------------------------------------
+User-agent: Scrapy
+Disallow: /
 
-User-agent: Bingbot
-Allow: /
+User-agent: SemrushBot
+Disallow: /
 
-User-agent: DuckDuckBot
-Allow: /
+User-agent: AhrefsBot
+Disallow: /
 
-User-agent: Bravebot
-Allow: /
+User-agent: MJ12bot
+Disallow: /
 
-# ---- Everything else: allowed, but politely --------------------------------------
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
+
+User-agent: ia_archiver
+Disallow: /
+
+# ---- Everything else: allowed, politely ------------------------------------------
 User-agent: *
 Crawl-delay: 10
