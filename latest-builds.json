@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-07T12:08:43Z",
+  "source": "release_assets.json + catalog.json (release_truth.py)",
+  "products": [
+    {
+      "product": "GHVST",
+      "version": "v0.9.71",
+      "files": [
+        {
+          "name": "GhvstTerminal-0.9.71-retail-arm64-v8a.apk",
+          "bytes": 1932910873,
+          "sha256": "222ecaf3db2d3b86646e2f36ad8995aff70583058c370627cbff7d951f1d9385",
+          "abi": "arm64-v8a",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.71/GhvstTerminal-0.9.71-retail-arm64-v8a.apk"
+        },
+        {
+          "name": "GhvstTerminal-0.9.71-retail-x86_64.apk",
+          "bytes": 1937370746,
+          "sha256": "218168ef67902c1f6475a01c9b58664d2a4aec757503ec0871e7c0532d3d4638",
+          "abi": "x86_64",
+          "recommended": false,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.71/GhvstTerminal-0.9.71-retail-x86_64.apk"
+        }
+      ]
+    },
+    {
+      "product": "GHVST Capture",
+      "version": "v2.5.28",
+      "files": [
+        {
+          "name": "Ghvst_Capture_2.5.28_arm64-v8a.apk",
+          "bytes": 38259744,
+          "sha256": "969e76630c8824db707b6cfa15a2720afa8e3f55265a7e8aa0180605880fcbfc",
+          "abi": "arm64-v8a",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_arm64-v8a.apk"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.28_armeabi-v7a.apk",
+          "bytes": 28610084,
+          "sha256": "7e5d22c91e0854542dbdd4073f8b6649d78a041e40fde3ec657213e9425326c0",
+          "abi": "armeabi-v7a",
+          "recommended": false,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_armeabi-v7a.apk"
+        },
+        {
+          "name": "Ghvst_Capture_2.5.28_x86_64.apk",
+          "bytes": 42473868,
+          "sha256": "2e47d61d6fa4721605a3891603c20aaff146bdb4e3114c0f720bf9f79dc13f9e",
+          "abi": "x86_64",
+          "recommended": false,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_x86_64.apk"
+        }
+      ]
+    },
+    {
+      "product": "GHVST DevKit",
+      "version": "v2.4.39",
+      "files": [
+        {
+          "name": "Ghvst_DevKit_2.4.39.apk",
+          "bytes": 65964437,
+          "sha256": "c828cf8142cbd0e5caa79f1c36aced6701f791775c782a8c16c5bee06f5d052b",
+          "abi": "universal",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.39/Ghvst_DevKit_2.4.39.apk"
+        }
+      ]
+    },
+    {
+      "product": "GHVST Workspace",
+      "version": "v2.6.65",
+      "files": [
+        {
+          "name": "GHVST_Workspace_2.6.65_win-x64.zip",
+          "bytes": 221767935,
+          "sha256": "5A927D9989672C5E07F77C0DDCAE12F0A87D639A60CD461515A41B568E475156",
+          "abi": "Windows x64",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.6.65/GHVST_Workspace_2.6.65_win-x64.zip"
+        }
+      ]
+    },
+    {
+      "product": "Ghvst Browser PC",
+      "version": "v1.4.30",
+      "files": [
+        {
+          "name": "Ghvst_Browser_PC_1.4.30_win-x64.zip",
+          "bytes": 154778059,
+          "sha256": "9CAF6176C541DD9DA78262433E79F4EE9FF59389A28C3B427E253BF049A7893E",
+          "abi": "Windows x64",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.30/Ghvst_Browser_PC_1.4.30_win-x64.zip"
+        }
+      ]
+    },
+    {
+      "product": "Ghvst Browser for Android",
+      "version": "v1.4.24",
+      "files": [
+        {
+          "name": "Ghvst_Browser_Android_1.4.24_arm64-v8a.apk",
+          "bytes": 32361887,
+          "sha256": "0f984cf85af3ac5a2353d373b05f7305c2998e84835b27e10754865d6d1dfafc",
+          "abi": "arm64-v8a",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.24/Ghvst_Browser_Android_1.4.24_arm64-v8a.apk"
+        },
+        {
+          "name": "Ghvst_Browser_Android_1.4.24_armeabi-v7a.apk",
+          "bytes": 22712218,
+          "sha256": "fccb6a6f1d44f49fdf5b2a36435bf0758f48696deb7f86d2af696ef407a5680e",
+          "abi": "armeabi-v7a",
+          "recommended": false,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.24/Ghvst_Browser_Android_1.4.24_armeabi-v7a.apk"
+        },
+        {
+          "name": "Ghvst_Browser_Android_1.4.24_x86_64.apk",
+          "bytes": 36576006,
+          "sha256": "e8891c80b20544bf565ea181eb869908db32ad9b8ac79dc1a7fe8dbc0a027784",
+          "abi": "x86_64",
+          "recommended": false,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.24/Ghvst_Browser_Android_1.4.24_x86_64.apk"
+        }
+      ]
+    },
+    {
+      "product": "MVRK Studio",
+      "version": "v1.1.0",
+      "files": [
+        {
+          "name": "MVRK_Studio_1.1.0_win-x64.zip",
+          "bytes": 5422447,
+          "sha256": "79B4D7C092D04E71F1FE8603D70576E0D6B4CE53D91C19A3D1531C464AE9F197",
+          "abi": "Windows x64",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.1.0/MVRK_Studio_1.1.0_win-x64.zip"
+        }
+      ]
+    },
+    {
+      "product": "RoxVault",
+      "version": "v1.4.1",
+      "files": [
+        {
+          "name": "RoxVault-1.4.1.zip",
+          "bytes": 145858,
+          "sha256": "C5D2F0944704C75CC918625259C177D6644E7FE8D9A24C03B5BE794CD67F7563",
+          "abi": "Windows extension",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.1/RoxVault-1.4.1.zip"
+        }
+      ]
+    },
+    {
+      "product": "Sovereign Messenger",
+      "version": "v1.7.52",
+      "files": [
+        {
+          "name": "Ghvst_Sovereign_Messenger_1.7.52_core.apk",
+          "bytes": 327116481,
+          "sha256": "374ea963fc5be34026aac48fcb8c4c9c88c335128d0ecb8b4eee0ab1c875808a",
+          "abi": "universal",
+          "recommended": true,
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.7.52/Ghvst_Sovereign_Messenger_1.7.52_core.apk"
+        }
+      ]
+    }
+  ]
+}
