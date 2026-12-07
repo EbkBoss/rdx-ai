@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T12:08:43Z",
+  "generatedAt": "2026-12-07T14:53:39Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -56,15 +56,15 @@
     },
     {
       "product": "GHVST DevKit",
-      "version": "v2.4.39",
+      "version": "v2.4.54",
       "files": [
         {
-          "name": "Ghvst_DevKit_2.4.39.apk",
-          "bytes": 65964437,
-          "sha256": "c828cf8142cbd0e5caa79f1c36aced6701f791775c782a8c16c5bee06f5d052b",
+          "name": "Ghvst_DevKit_2.4.54.apk",
+          "bytes": 65979425,
+          "sha256": "c7fa0b7b0ff9342b52b8ff82f6c6dcec4494786ea7db67e75e3d0eeda39b100e",
           "abi": "universal",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.39/Ghvst_DevKit_2.4.39.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.54/Ghvst_DevKit_2.4.54.apk"
         }
       ]
     },
