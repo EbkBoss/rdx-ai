@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:38:59Z",
+  "generatedAt": "2026-12-08T06:49:42Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -84,15 +84,15 @@
     },
     {
       "product": "Ghvst Browser PC",
-      "version": "v1.4.30",
+      "version": "v1.4.33",
       "files": [
         {
-          "name": "Ghvst_Browser_PC_1.4.30_win-x64.zip",
-          "bytes": 154778059,
-          "sha256": "9CAF6176C541DD9DA78262433E79F4EE9FF59389A28C3B427E253BF049A7893E",
+          "name": "Ghvst_Browser_PC_1.4.33_win-x64.zip",
+          "bytes": 116461776,
+          "sha256": "5BCCE5794491D8E71C1CB062A0CB10C0916C5CEA56419276D20FD8D6E6E8E99C",
           "abi": "Windows x64",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.30/Ghvst_Browser_PC_1.4.30_win-x64.zip"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.33/Ghvst_Browser_PC_1.4.33_win-x64.zip"
         }
       ]
     },
