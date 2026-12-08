@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:53:39Z",
+  "generatedAt": "2026-12-08T06:38:59Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -26,45 +26,45 @@
     },
     {
       "product": "GHVST Capture",
-      "version": "v2.5.28",
+      "version": "v2.5.37",
       "files": [
         {
-          "name": "Ghvst_Capture_2.5.28_arm64-v8a.apk",
-          "bytes": 38259744,
-          "sha256": "969e76630c8824db707b6cfa15a2720afa8e3f55265a7e8aa0180605880fcbfc",
+          "name": "Ghvst_Capture_2.5.37_arm64-v8a.apk",
+          "bytes": 38508140,
+          "sha256": "66597af7970d1bc735e9adf89e429128f30bed1e920335867d586e69d81f408b",
           "abi": "arm64-v8a",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_arm64-v8a.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_arm64-v8a.apk"
         },
         {
-          "name": "Ghvst_Capture_2.5.28_armeabi-v7a.apk",
-          "bytes": 28610084,
-          "sha256": "7e5d22c91e0854542dbdd4073f8b6649d78a041e40fde3ec657213e9425326c0",
+          "name": "Ghvst_Capture_2.5.37_armeabi-v7a.apk",
+          "bytes": 28858480,
+          "sha256": "362d4d6d80b983daa5e6471303e937697232a9431f257ba38f1caef4bd34eabd",
           "abi": "armeabi-v7a",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_armeabi-v7a.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_armeabi-v7a.apk"
         },
         {
-          "name": "Ghvst_Capture_2.5.28_x86_64.apk",
-          "bytes": 42473868,
-          "sha256": "2e47d61d6fa4721605a3891603c20aaff146bdb4e3114c0f720bf9f79dc13f9e",
+          "name": "Ghvst_Capture_2.5.37_x86_64.apk",
+          "bytes": 42722264,
+          "sha256": "58ff6ddc08ca0c801a3e9120406dece0af36e191d6992d1364cb8d7c8a3a2a28",
           "abi": "x86_64",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.28/Ghvst_Capture_2.5.28_x86_64.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_x86_64.apk"
         }
       ]
     },
     {
       "product": "GHVST DevKit",
-      "version": "v2.4.54",
+      "version": "v2.4.60",
       "files": [
         {
-          "name": "Ghvst_DevKit_2.4.54.apk",
-          "bytes": 65979425,
-          "sha256": "c7fa0b7b0ff9342b52b8ff82f6c6dcec4494786ea7db67e75e3d0eeda39b100e",
+          "name": "Ghvst_DevKit_2.4.60.apk",
+          "bytes": 66082253,
+          "sha256": "3bd538bf18382e63cb80ca91127c956776ef7a795d35465af87d94dea99602d2",
           "abi": "universal",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.54/Ghvst_DevKit_2.4.54.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.60/Ghvst_DevKit_2.4.60.apk"
         }
       ]
     },
