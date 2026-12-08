@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:58:55Z",
+  "generatedAt": "2026-12-08T15:13:19Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -84,15 +84,15 @@
     },
     {
       "product": "Ghvst Browser PC",
-      "version": "v1.4.33",
+      "version": "v1.4.34",
       "files": [
         {
-          "name": "Ghvst_Browser_PC_1.4.33_win-x64.zip",
-          "bytes": 116461776,
-          "sha256": "5BCCE5794491D8E71C1CB062A0CB10C0916C5CEA56419276D20FD8D6E6E8E99C",
+          "name": "Ghvst_Browser_PC_1.4.34_win-x64.zip",
+          "bytes": 116463424,
+          "sha256": "F2B047BD1964F29EEE7286D94D80440082D99A00234C06F3034F0DD14682A0B6",
           "abi": "Windows x64",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.33/Ghvst_Browser_PC_1.4.33_win-x64.zip"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.34/Ghvst_Browser_PC_1.4.34_win-x64.zip"
         }
       ]
     },
@@ -102,24 +102,24 @@
       "files": [
         {
           "name": "Ghvst_Browser_Android_1.4.46_arm64-v8a.apk",
-          "bytes": 100280519,
-          "sha256": "15573ec052d1621f5d9915790b8399ce64c0449e238188f43f620902d1c4f4d8",
+          "bytes": 100280528,
+          "sha256": "0232ccce0ae5435767655814512d52257b9626f745677a5276b9b9a5b1d47bd3",
           "abi": "arm64-v8a",
           "recommended": true,
           "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.46/Ghvst_Browser_Android_1.4.46_arm64-v8a.apk"
         },
         {
           "name": "Ghvst_Browser_Android_1.4.46_armeabi-v7a.apk",
-          "bytes": 90630871,
-          "sha256": "51e4fbfb2af5f27453bdfb73c75cb5270a256c57ccadbf1f86ca04f993c90836",
+          "bytes": 90630869,
+          "sha256": "0fd9f3edd5b1effc5cc81b0520d9173e1865410323e86524497cf3e1131704b9",
           "abi": "armeabi-v7a",
           "recommended": false,
           "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.46/Ghvst_Browser_Android_1.4.46_armeabi-v7a.apk"
         },
         {
           "name": "Ghvst_Browser_Android_1.4.46_x86_64.apk",
-          "bytes": 104494640,
-          "sha256": "675c6407bd2ce5699d9ba66af8c7198bfcf12fb6d6ac99f0a948792d3ee05c33",
+          "bytes": 104494638,
+          "sha256": "9e0aaa93763ff00ce3ce2a4c0e449b57e2b014793b8aa5be21f07c1bc8de227c",
           "abi": "x86_64",
           "recommended": false,
           "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.46/Ghvst_Browser_Android_1.4.46_x86_64.apk"
