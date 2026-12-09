@@ -43,7 +43,7 @@
       "id": "GhvstBrowserAndroid",
       "slug": "ghvst-android",
       "card": "p-ghvst-android",
-      "name": "Ghvst Browser for Android",
+      "name": "Vybzer for Android",
       "note": "",
       "app": "GHVST_BROWSER",
       "glyph": "◈",
@@ -160,7 +160,7 @@
       "id": "GhvstCapture",
       "slug": "capture",
       "card": "p-capture",
-      "name": "GHVST Capture - screen + camera evidence engine with offline AI",
+      "name": "Cvpt - screen + camera evidence engine with offline AI",
       "note": "PROFESSIONAL CAPTURE RIG + AI. Screen recorder, camera evidence engine, image editor, video editor, offline Jenny neural voice, on-device AI assistant with markdown bulletins and a live model catalogue. Priced above the browser because it is a different job: evidence, not browsing.",
       "app": "GHVST_CAPTURE",
       "glyph": "◉",
@@ -199,7 +199,7 @@
       "id": "GhvstDevKit",
       "slug": "devkit",
       "card": "p-devkit",
-      "name": "GHVST DevKit - the on-device development workstation",
+      "name": "Dvkt - the on-device development workstation",
       "note": "A REAL TERMINAL ON THE PHONE. App-private rootfs, toybox applet suite, installable packs, files + editor + terminal + package manager + agent bridge, survives reboot and alarms. It runs the whole developer workflow on a cheap Android phone with no laptop.",
       "app": "GHVST_DEVKIT",
       "glyph": "⌘",
@@ -330,7 +330,7 @@
       "id": "GhvstBrowserPC",
       "slug": "ghvst-pc",
       "card": "p-ghvst-pc",
-      "name": "Ghvst Browser - PC",
+      "name": "Vybzer for PC",
       "note": "The Windows build of Ghvst Browser: the WebView2 engine, extension loading, the Accounts control centre and RoxVault inside it. One payment, one year, renews when you want it.",
       "app": "GHVST_BROWSER_PC",
       "glyph": "◇",
@@ -386,5 +386,5 @@
     }
   ],
   "issuer": "https://license.ghvst.dev",
-  "generated_at": "2026-12-09T16:44:30+00:00"
+  "generated_at": "2026-12-09T21:33:03+00:00"
 }
