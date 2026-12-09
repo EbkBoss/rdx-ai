@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noai,noimageai,noindexai">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHVST Mod Store - modded Android games on subscription</title>
+<meta name="description" content="Modded Android games, rented never sold. Every mod is a paid monthly subscription with a device-bound key, delivered automatically after PayPal checkout.">
+<link rel="icon" href="assets/ghvst-logo-64.png">
+<script src="siteguard.js"></script>
+<style>
+:root{--bg:#08050f;--panel:#120d1d;--line:#2a1f3d;--text:#f4efff;--muted:#a394c4;--gold:#f6c76a;--vio:#c4b5fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,rgba(122,86,190,.20),transparent 60%),var(--bg);
+color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 20px 70px}
+.ban{border:1px solid #4a1d2c;background:rgba(158,22,53,.12);color:#ffb4c0;border-radius:12px;padding:12px 16px;font-size:12px;margin-bottom:26px}
+.kicker{color:var(--muted);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);margin:10px 0 8px;letter-spacing:-.02em}h1 .em{color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;max-width:70ch;margin:0 0 24px}
+.nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px;font-size:13px}.nav a{color:var(--vio);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mod{background:linear-gradient(180deg,#181122,var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.shot{position:relative;height:170px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,rgba(124,58,237,.28),transparent 65%),#0b0714}
+.shot img{width:96px;height:96px;border-radius:24px;filter:blur(18px) saturate(1.2);transform:scale(1.06)}
+.curtain{position:absolute;top:0;bottom:0;width:52%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0,rgba(255,255,255,0) 12%,rgba(0,0,0,.15) 24%),linear-gradient(180deg,#9e1635,#650e28 60%,#370818)}
+.curtain.left{left:0}.curtain.right{right:0}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:7px 10px;
+border:1px solid rgba(246,199,106,.48);border-radius:999px;background:rgba(12,5,14,.85);color:var(--gold);
+font:800 9px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;cursor:pointer}
+.body{padding:16px 18px 20px}.game{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.body h3{margin:6px 0 4px;font-size:19px}.meta{display:flex;gap:10px;color:var(--muted);font-size:12px;margin-bottom:8px}
+.body p{color:#d6ccf0;font-size:13.5px;margin:0 0 10px}.body ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:12.5px}
+.buy{display:flex;flex-wrap:wrap;gap:8px}
+.sub{flex:1;text-align:center;text-decoration:none;border-radius:11px;padding:11px 12px;font:800 12.5px/1 inherit;
+color:#1b1003;background:linear-gradient(180deg,#f8d07c,#e8b84f)}
+.claim{display:inline-block;margin-top:10px;color:var(--vio);font-size:12.5px}
+.files{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.files summary{cursor:pointer;color:var(--gold);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.files .install{margin:10px 0 6px;color:#d6ccf0;font-size:12px;word-break:break-all}
+.files .install code{background:#0b0713;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:11.5px}
+.files .note{color:var(--muted);font-size:12px}
+.files .hashes{list-style:none;padding:0;margin:8px 0 0;color:var(--muted);font-size:11px}
+.files .hashes li{padding:3px 0;border-top:1px dashed rgba(255,255,255,.06)}
+.files .hashes code{color:#cfc4ea;font-size:11px}
+button.sub{font-family:inherit;cursor:pointer}
+button.sub[disabled]{opacity:.6;cursor:progress}
+.buy .sub{min-width:120px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--text);margin-top:0}
+.foot{margin-top:30px;color:var(--muted);font-size:13px}.foot a{color:var(--vio)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:22px;max-width:440px}
+dialog::backdrop{background:rgba(3,1,8,.8)}
+.row{display:flex;gap:8px;margin-top:12px}input{flex:1;background:#0b0713;border:1px solid var(--line);border-radius:10px;
+color:var(--text);padding:11px;font:13px ui-monospace,Consolas,monospace}
+button.go{border:0;border-radius:10px;padding:11px 16px;font:700 13px inherit;background:linear-gradient(180deg,#f8d07c,#e8b84f);color:#201603;cursor:pointer}
+body.curtain-unlocked .shot img{filter:none;transform:none}
+body.curtain-unlocked .curtain{opacity:0;transition:opacity .6s ease;pointer-events:none}
+body.curtain-unlocked .seal{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ban">NO REVERSE ENGINEERING &middot; NO AI SCRAPING &middot; NO AGENT TRAFFIC. Every build here is the owner's work.</div>
+<nav class="nav"><a href="index.html">GHVST</a><a href="store.html">App store</a><a href="apps.html">Apps & APKs</a><a href="scripts.html">Script store</a><a href="update.html">Buyer downloads</a><a href="receipt.html">Claim after paying</a></nav>
+<div class="kicker">The mod store</div>
+<h1>Modded Android games. <span class="em">Rented, never sold.</span></h1>
+<p class="sub">Real mods for real games, each one a paid monthly subscription with a device-bound key.
+Pay on PayPal, paste the transaction ID on the claim page, and the signed key and download arrive
+automatically. No free tier, no lifetime sale, no public APK links.</p>
+    <div class="grid">
+      <article class="mod">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-we.png" alt="Wrestling Empire - GHVST Mod Menu icon" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal icons with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">Wrestling Empire &middot; FULL MOD</div>
+          <h3>Wrestling Empire - GHVST Mod Menu</h3>
+          <div class="meta"><span>v1.8.1</span><span>long-lived</span><span>com.ghvstgh.WrestlingEmpire</span></div>
+          <p>Full offline mod menu for Wrestling Empire: god mode, max stats, auto reversal, bank 9,999,999 and every character unlocked.</p>
+          <ul><li>God mode / infinite health</li><li>Max adrenaline and player stats</li><li>Auto reversal / counter</li><li>Bank 9,999,999 (offline, client-authoritative)</li><li>Unlock all characters</li><li>Draggable mod menu with hide/show</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="15">$15 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="annual" data-amount="149">$149 Annual</button></div>
+          <a class="claim" href="receipt.html?product=wrestling-empire&plan=monthly&amount=15">Claim after paying</a>
+          <details class="files">
+            <summary>What you get and how it installs</summary>
+            <p class="install"><code>adb install-multiple -r base.apk split_config.arm64_v8a.apk split_UnityDataAssetPack.apk</code></p>
+            <p class="note">Offline game, so bank/stats/unlocks are real and persistent. Online play not tested.</p>
+            <ul class="hashes"><li><code>base.apk</code> &middot; 122636879 bytes &middot; sha256 CDB2784F2E095B95...</li><li><code>split_config.arm64_v8a.apk</code> &middot; 27997594 bytes &middot; sha256 17D6DF2122C2E0CC...</li><li><code>split_UnityDataAssetPack.apk</code> &middot; 229721373 bytes &middot; sha256 2266DF3E91147D0B...</li><li><b>Delivery archive</b> &middot; 380356220 bytes &middot; sha256 4300B9DDD676F40E...</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="mod">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-mlbb.png" alt="Mobile Legends: Bang Bang - GHVST Mod Menu icon" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal icons with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">Mobile Legends: Bang Bang &middot; CAMERA + FPS</div>
+          <h3>Mobile Legends: Bang Bang - GHVST Mod Menu</h3>
+          <div class="meta"><span>v2.2.23.12351</span><span>standard</span><span>com.ghvst.mobileml</span></div>
+          <p>Camera and performance mod menu for Mobile Legends: FOV override, 120 FPS unlock and a live camera/FPS readout.</p>
+          <ul><li>FOV override</li><li>FPS unlock 120</li><li>Live camera/FPS readout</li><li>Draggable mod menu with hide/show</li><li>Camera and FPS only - no currency, skin or damage claims</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="12">$12 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="annual" data-amount="119">$119 Annual</button></div>
+          <a class="claim" href="receipt.html?product=mobile-legends&plan=monthly&amount=12">Claim after paying</a>
+          <details class="files">
+            <summary>What you get and how it installs</summary>
+            <p class="install"><code>adb install-multiple -r &lt;all 12 files above&gt;</code></p>
+            <p class="note">Online game: no currency, skin or damage claims. Account/ban risk is the user&#x27;s; never marketed as undetected.</p>
+            <ul class="hashes"><li><code>base.apk</code> &middot; 130155199 bytes &middot; sha256 15FA13F8F428927C...</li><li><code>split_config.arm64_v8a.apk</code> &middot; 39434791 bytes &middot; sha256 70A23E6C0BDCE9B6...</li><li><code>split_GNASDK.apk</code> &middot; 258445 bytes &middot; sha256 4F9A51E3EBDD735A...</li><li><code>split_GNASDK.config.arm64_v8a.apk</code> &middot; 438633 bytes &middot; sha256 77A7FE70F226FA5F...</li><li><code>split_gpdeku.apk</code> &middot; 110987 bytes &middot; sha256 A2D8A81B0A34EEB7...</li><li><code>split_gpdeku.config.arm64_v8a.apk</code> &middot; 172384 bytes &middot; sha256 C7D26B9FE97ACBAA...</li><li><code>split_PlayAssetPack.apk</code> &middot; 8472 bytes &middot; sha256 7299DB56D88B4C21...</li><li><code>split_PlayAssetPack.config.other_countries.apk</code> &middot; 13580 bytes &middot; sha256 5AD9F0B9CCCBFC43...</li><li><code>split_QiniuShortVideo.apk</code> &middot; 577933 bytes &middot; sha256 72BCF8BF57CD6A2F...</li><li><code>split_QiniuShortVideo.config.arm64_v8a.apk</code> &middot; 373183 bytes &middot; sha256 8214C0F6D2B75696...</li><li><code>split_SDKVK.apk</code> &middot; 299405 bytes &middot; sha256 F1BAB94207C527FB...</li><li><code>split_WifiDetective.apk</code> &middot; 45453 bytes &middot; sha256 7F08AA41E9E45B57...</li><li><b>Delivery archive</b> &middot; 171890011 bytes &middot; sha256 B37DEAC257981165...</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="mod">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-he.png" alt="Heroes Evolved - GHVST Mod Menu icon" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal icons with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">Heroes Evolved &middot; CAMERA</div>
+          <h3>Heroes Evolved - GHVST Mod Menu</h3>
+          <div class="meta"><span>v2.3.5.7</span><span>standard</span><span>com.ghvst.heroevolved</span></div>
+          <p>Real FOV mod for Heroes Evolved: drag the camera from 40 to 110 degrees and read the live value on screen.</p>
+          <ul><li>Real FOV override 40-110 degrees</li><li>Live camera/FOV readout</li><li>Draggable mod menu with hide/show</li><li>Camera only - no combat or currency claims</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="10">$10 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="annual" data-amount="99">$99 Annual</button></div>
+          <a class="claim" href="receipt.html?product=heroes-evolved&plan=monthly&amount=10">Claim after paying</a>
+          <details class="files">
+            <summary>What you get and how it installs</summary>
+            <p class="install"><code>adb install -r base.apk</code></p>
+            <p class="note">Online game: camera mod only, no combat/currency claims.</p>
+            <ul class="hashes"><li><code>base.apk</code> &middot; 61390798 bytes &middot; sha256 D72D0F367A2E5F34...</li><li><b>Delivery archive</b> &middot; 61390912 bytes &middot; sha256 3355EFAA33C80591...</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="mod">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-madout2.png" alt="MadOut2 - GHVST Mod Menu (Beta) icon" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal icons with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">MadOut2 &middot; BETA - CAMERA + FPS</div>
+          <h3>MadOut2 - GHVST Mod Menu (Beta)</h3>
+          <div class="meta"><span>v1.0.0-beta</span><span>experimental</span><span>com.ghvst.big2</span></div>
+          <p>Beta camera and performance mod for MadOut2: FOV override and uncapped FPS. Nothing else is claimed.</p>
+          <ul><li>FOV override</li><li>Uncapped FPS</li><li>Draggable mod menu with hide/show</li><li>Beta - camera and FPS only</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="8">$8 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="annual" data-amount="79">$79 Annual</button></div>
+          <a class="claim" href="receipt.html?product=madout2&plan=monthly&amount=8">Claim after paying</a>
+          <details class="files">
+            <summary>What you get and how it installs</summary>
+            <p class="install"><code>adb install-multiple -r &lt;all 5 files above&gt;</code></p>
+            <p class="note">List ONLY the verified features on the store page. No currency/diamond/battle-pass claims; those are server-owned.</p>
+            <ul class="hashes"><li><code>base.apk</code> &middot; 155271500 bytes &middot; sha256 66529D16BD4F819C...</li><li><code>split_config.arm64_v8a.apk</code> &middot; 64334375 bytes &middot; sha256 C8A0533CA0FF5634...</li><li><code>split_gpdeku.apk</code> &middot; 110987 bytes &middot; sha256 91EFF12AC2C551D0...</li><li><code>split_gpdeku.config.arm64_v8a.apk</code> &middot; 172384 bytes &middot; sha256 C2234E09926CF469...</li><li><code>split_UnityDataAssetPack.apk</code> &middot; 1375998904 bytes &middot; sha256 909027EC8D14B030...</li><li><b>Delivery archive</b> &middot; 1595888774 bytes &middot; sha256 1933908408DB53BF...</li></ul>
+          </details>
+        </div>
+      </article>
+    </div>
+<dialog id="curtain-unlock">
+  <div class="kicker">BUYER ACCESS</div>
+  <h3>Reveal the icons.</h3>
+  <p class="sub">Paste a valid GHVST buyer licence. It is verified once with the live issuer and never stored.</p>
+  <div class="row"><input id="curtain-licence" type="password" autocomplete="off" spellcheck="false" placeholder="GVST1." aria-label="Buyer licence key">
+    <button class="go" type="button" id="curtain-verify">Verify</button></div>
+  <p id="curtain-unlock-status" role="status" aria-live="polite"></p>
+  <p class="sub"><button class="go" type="button" id="curtain-close">Close</button></p>
+</dialog>
+<div class="foot">Every mod is a subscription: it stops when the paid term ends, and renewing adds paid days.
+Support is on WhatsApp; delivery is automatic. <a href="store.html">The app store</a> &middot; <a href="privacy.html">Privacy</a></div>
+</div>
+<script>
+(function(){
+  var dialog=document.getElementById('curtain-unlock');
+  var input=document.getElementById('curtain-licence');
+  var verify=document.getElementById('curtain-verify');
+  var status=document.getElementById('curtain-unlock-status');
+  function say(text,bad){status.textContent=text;status.style.color=bad?'#ff9c9c':'#6ee7b7';}
+  function open(){input.value='';say('Your key is checked with the live issuer; it is never stored.',false);
+    if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');}
+  function shut(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}
+  document.querySelectorAll('[data-curtain-unlock]').forEach(function(b){b.addEventListener('click',open);});
+  document.getElementById('curtain-close').addEventListener('click',shut);
+  dialog.addEventListener('click',function(ev){if(ev.target===dialog)shut();});
+  verify.addEventListener('click',function(){
+    var key=(input.value||'').trim();
+    if(key.indexOf('GVST1.')!==0){say('Paste the complete GVST1 buyer key.',true);return;}
+    verify.disabled=true;say('Verifying with the live issuer…',false);
+    if(!window.GHVST_GUARD||!window.GHVST_GUARD.findIssuer){verify.disabled=false;say('The secure issuer route could not start.',true);return;}
+    window.GHVST_GUARD.findIssuer().then(function(base){
+      if(!base) throw new Error('The licence issuer is unavailable. Try again shortly.');
+      return fetch(base+'/update',{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({license:key})});
+    }).then(function(response){
+      return response.json().catch(function(){return {ok:false};}).then(function(payload){
+        if(!response.ok||!payload||payload.ok!==true) throw new Error((payload&&payload.reason)||'That key was not accepted.');
+        document.body.classList.add('curtain-unlocked');input.value='';shut();
+      });
+    }).catch(function(error){say(error&&error.message?error.message:'Verification failed.',true);})
+     .then(function(){verify.disabled=false;});
+  });
+  input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();verify.click();}});
+  // THE RENT BUTTON: it creates a REAL PayPal order at the catalogue price on
+  // the live issuer and sends the buyer to PayPal's own approval page. The
+  // mod is only delivered after the issuer captures that payment and signs a
+  // device-bound licence with a real expiry.
+  document.querySelectorAll('[data-order-product]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var product=button.getAttribute('data-order-product');
+      var plan=button.getAttribute('data-order-plan');
+      if(!window.GHVST_GUARD||!window.GHVST_GUARD.findIssuer){window.alert('The secure issuer route could not start. Try again shortly.');return;}
+      button.disabled=true;
+      window.GHVST_GUARD.findIssuer().then(function(base){
+        if(!base) throw new Error('The payment route is unavailable. Try again shortly.');
+        return fetch(base+'/paypal/order?product='+encodeURIComponent(product)+'&plan='+encodeURIComponent(plan)+'&format=json',{method:'GET',mode:'cors'});
+      }).then(function(response){
+        return response.json().catch(function(){return {ok:false};}).then(function(payload){
+          if(!response.ok||!payload||payload.ok!==true) throw new Error((payload&&payload.reason)||'The payment could not be started.');
+          if(payload.approve_url){window.location.href=payload.approve_url;return;}
+          throw new Error('PayPal returned no approval page.');
+        });
+      }).catch(function(error){
+        button.disabled=false;
+        window.alert((error&&error.message?error.message:'The payment could not be started.')+
+          ' Nothing is charged until you approve the amount on PayPal.');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
