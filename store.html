@@ -29,6 +29,17 @@
         border-radius:18px;padding:22px;margin:0 0 18px}
   .app{color:var(--gold);font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.16em;
        text-transform:uppercase;margin-bottom:8px}
+  /* PLANS AS BLOCKS (2026-12-10). Each plan is one tidy block: name and term on the
+     left, the real price on the right, actions under. The same shape the product
+     detail pages use, which is the layout the owner approved. */
+  .plans{display:grid;gap:10px;margin-top:14px}
+  .plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;
+        border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+        background:rgba(255,255,255,.02)}
+  .plan-main{min-width:0}
+  .plan-name{font-weight:700;font-size:15px}
+  .plan-price{font-size:24px;font-weight:800;color:var(--gold);white-space:nowrap;letter-spacing:-.02em}
+  .plan-acts{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   table.plans{width:100%;border-collapse:collapse;margin:14px 0 0}
   table.plans td{padding:12px 8px;border-top:1px solid rgba(255,255,255,.07);vertical-align:middle}
   table.plans td.pr{font-size:22px;font-weight:700;white-space:nowrap;color:var(--gold)}
@@ -82,6 +93,25 @@
      number you read is the number you pay. Pay with PayPal and paste your transaction ID. Every
      product is individual: one paid order returns one device-bound key for that product. Capture and DevKit are separate products.</p>
 
+  <div class="prod free" id="p-NvstyMod">
+  <div class="app">NVSTY_MOD - FREE</div>
+  <h3>Nvsty Mod</h3>
+  <p class="note">On-the-fly mod store for the phone: browse, install and manage mods, APKs and
+     app clients in one place. Free to download and free to use - no key, no account, no subscription.
+     This is the only free product on this page; every other product below is a paid subscription.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-main"><div class="plan-name">Direct download<span class="badge free">FREE</span></div>
+        <div class="sub">Android 8.0+ &middot; 64.7 MB &middot; version 1.1.6</div></div>
+      <div class="plan-price">FREE</div>
+      <div class="plan-acts">
+        <a class="btn" href="downloads/NvstyMod-1.1.6.apk">Download free</a>
+      </div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:10px">SHA-256 <code>3C59E10554AC8C5AD3D3CAE4C7A1FE8D0E3C2334689EA007BBAAB13915D8C018</code></p>
+</div>
+
   <div class="card">
     <div class="kicker">How activation works</div>
     <ol class="steps">
@@ -98,109 +128,100 @@
 
   <div class="grid">
 <article class="prod" id="p-GhvstBrowserAndroid">
-  <h3>Ghvst Browser for Android</h3>
   <div class="app">GHVST_BROWSER</div>
+  <h3>Vybzer for Android</h3>
   <p class="note"></p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly <span class="badge">DEFAULT</span><div class="sub">30-day licence - renew any time</div></td><td class="pr">$15<div class="sub">1 month <span class="eq">= $15/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/XGZUY2SV9XYNJ" rel="noopener" data-product="GhvstBrowserAndroid" data-plan="monthly">Pay $15</a></td></tr>
-<tr><td class="pl">Annual<div class="sub">365-day licence - renew any time</div></td><td class="pr">$119<div class="sub">12 months <span class="eq">= $9.78/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/U36JU7BR93GCU" rel="noopener" data-product="GhvstBrowserAndroid" data-plan="annual">Pay $119</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly <span class="badge">DEFAULT</span></div><div class="sub">1 month <span class="eq">= $15/mo</span></div></div><div class="plan-price">$15</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/XGZUY2SV9XYNJ" rel="noopener" data-product="GhvstBrowserAndroid" data-plan="monthly">Pay $15</a><a class="btn ghost" href="products/ghvst-android.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual </div><div class="sub">12 months <span class="eq">= $9.78/mo</span></div></div><div class="plan-price">$119</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/U36JU7BR93GCU" rel="noopener" data-product="GhvstBrowserAndroid" data-plan="annual">Pay $119</a><a class="btn ghost" href="products/ghvst-android.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/ghvst-android.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-GhvstTerminalAndroid">
-  <h3>GHVST - the AI operator for your phone</h3>
   <div class="app">GHVST_TERMINAL</div>
+  <h3>GHVST - the AI operator for your phone</h3>
   <p class="note">The complete GHVST product: every current capability, every feature released during the paid term, offline signed licence. One product, two subscription terms. No tiers.</p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly<div class="sub">30-day licence - renew any time</div></td><td class="pr">$29<div class="sub">1 month <span class="eq">= $29/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/QEYD4ZVVC3DZQ" rel="noopener" data-product="GhvstTerminalAndroid" data-plan="monthly">Pay $29</a></td></tr>
-<tr><td class="pl">Annual <span class="badge">DEFAULT</span><div class="sub">365-day licence - renew any time</div></td><td class="pr">$249<div class="sub">12 months <span class="eq">= $20.47/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/5NQ22EJ2RQ66L" rel="noopener" data-product="GhvstTerminalAndroid" data-plan="annual">Pay $249</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly </div><div class="sub">1 month <span class="eq">= $29/mo</span></div></div><div class="plan-price">$29</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/QEYD4ZVVC3DZQ" rel="noopener" data-product="GhvstTerminalAndroid" data-plan="monthly">Pay $29</a><a class="btn ghost" href="products/ghvst-terminal.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual <span class="badge">DEFAULT</span></div><div class="sub">12 months <span class="eq">= $20.47/mo</span></div></div><div class="plan-price">$249</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/5NQ22EJ2RQ66L" rel="noopener" data-product="GhvstTerminalAndroid" data-plan="annual">Pay $249</a><a class="btn ghost" href="products/ghvst-terminal.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/ghvst-terminal.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-SovereignMessenger">
-  <h3>Sovereign Messenger (Ghvst Sovereign Gang)</h3>
   <div class="app">SOVEREIGN_MESSENGER</div>
+  <h3>Sovereign Messenger (Ghvst Sovereign Gang)</h3>
   <p class="note"></p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly <span class="badge">DEFAULT</span><div class="sub">30-day licence - renew any time</div></td><td class="pr">$20<div class="sub">1 month <span class="eq">= $20/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/ERCJURYYVGA6J" rel="noopener" data-product="SovereignMessenger" data-plan="monthly">Pay $20</a></td></tr>
-<tr><td class="pl">Annual<div class="sub">365-day licence - renew any time</div></td><td class="pr">$199<div class="sub">12 months <span class="eq">= $16.36/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/Z2LULUHUAC5ZC" rel="noopener" data-product="SovereignMessenger" data-plan="annual">Pay $199</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly <span class="badge">DEFAULT</span></div><div class="sub">1 month <span class="eq">= $20/mo</span></div></div><div class="plan-price">$20</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/ERCJURYYVGA6J" rel="noopener" data-product="SovereignMessenger" data-plan="monthly">Pay $20</a><a class="btn ghost" href="products/sovereign.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual </div><div class="sub">12 months <span class="eq">= $16.36/mo</span></div></div><div class="plan-price">$199</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/Z2LULUHUAC5ZC" rel="noopener" data-product="SovereignMessenger" data-plan="annual">Pay $199</a><a class="btn ghost" href="products/sovereign.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/sovereign.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-RoxVault">
-  <h3>RoxVault - Roblox Account Manager</h3>
   <div class="app">ROXVAULT</div>
+  <h3>RoxVault - Roblox Account Manager</h3>
   <p class="note"></p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly <span class="badge">DEFAULT</span><div class="sub">30-day licence - renew any time</div></td><td class="pr">$25<div class="sub">1 month <span class="eq">= $25/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/JVFPD3JFRCWUG" rel="noopener" data-product="RoxVault" data-plan="monthly">Pay $25</a></td></tr>
-<tr><td class="pl">Annual<div class="sub">365-day licence - renew any time</div></td><td class="pr">$199<div class="sub">12 months <span class="eq">= $16.36/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/Z39S9YZD6GL4A" rel="noopener" data-product="RoxVault" data-plan="annual">Pay $199</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly <span class="badge">DEFAULT</span></div><div class="sub">1 month <span class="eq">= $25/mo</span></div></div><div class="plan-price">$25</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/JVFPD3JFRCWUG" rel="noopener" data-product="RoxVault" data-plan="monthly">Pay $25</a><a class="btn ghost" href="products/roxvault.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual </div><div class="sub">12 months <span class="eq">= $16.36/mo</span></div></div><div class="plan-price">$199</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/Z39S9YZD6GL4A" rel="noopener" data-product="RoxVault" data-plan="annual">Pay $199</a><a class="btn ghost" href="products/roxvault.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/roxvault.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-GhvstCapture">
-  <h3>GHVST Capture - screen + camera evidence engine with offline AI</h3>
   <div class="app">GHVST_CAPTURE</div>
+  <h3>Cvpt - screen + camera evidence engine with offline AI</h3>
   <p class="note">PROFESSIONAL CAPTURE RIG + AI. Screen recorder, camera evidence engine, image editor, video editor, offline Jenny neural voice, on-device AI assistant with markdown bulletins and a live model catalogue. Priced above the browser because it is a different job: evidence, not browsing.</p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly <span class="badge">DEFAULT</span><div class="sub">30-day licence - renew any time</div></td><td class="pr">$19<div class="sub">1 month <span class="eq">= $19/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/MNPDLYNLHTYJA" rel="noopener" data-product="GhvstCapture" data-plan="monthly">Pay $19</a></td></tr>
-<tr><td class="pl">Annual<div class="sub">365-day licence - renew any time</div></td><td class="pr">$149<div class="sub">12 months <span class="eq">= $12.25/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/TFBBSZ57FTM58" rel="noopener" data-product="GhvstCapture" data-plan="annual">Pay $149</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly <span class="badge">DEFAULT</span></div><div class="sub">1 month <span class="eq">= $19/mo</span></div></div><div class="plan-price">$19</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/MNPDLYNLHTYJA" rel="noopener" data-product="GhvstCapture" data-plan="monthly">Pay $19</a><a class="btn ghost" href="products/capture.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual </div><div class="sub">12 months <span class="eq">= $12.25/mo</span></div></div><div class="plan-price">$149</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/TFBBSZ57FTM58" rel="noopener" data-product="GhvstCapture" data-plan="annual">Pay $149</a><a class="btn ghost" href="products/capture.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/capture.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-GhvstDevKit">
-  <h3>GHVST DevKit - the on-device development workstation</h3>
   <div class="app">GHVST_DEVKIT</div>
+  <h3>Dvkt - the on-device development workstation</h3>
   <p class="note">A REAL TERMINAL ON THE PHONE. App-private rootfs, toybox applet suite, installable packs, files + editor + terminal + package manager + agent bridge, survives reboot and alarms. It runs the whole developer workflow on a cheap Android phone with no laptop.</p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Monthly <span class="badge">DEFAULT</span><div class="sub">30-day licence - renew any time</div></td><td class="pr">$29<div class="sub">1 month <span class="eq">= $29/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/FLQJDSLNDB4P8" rel="noopener" data-product="GhvstDevKit" data-plan="monthly">Pay $29</a></td></tr>
-<tr><td class="pl">Annual<div class="sub">365-day licence - renew any time</div></td><td class="pr">$219<div class="sub">12 months <span class="eq">= $18/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/XRYZ4FPTTXABY" rel="noopener" data-product="GhvstDevKit" data-plan="annual">Pay $219</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Monthly <span class="badge">DEFAULT</span></div><div class="sub">1 month <span class="eq">= $29/mo</span></div></div><div class="plan-price">$29</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/FLQJDSLNDB4P8" rel="noopener" data-product="GhvstDevKit" data-plan="monthly">Pay $29</a><a class="btn ghost" href="products/devkit.html">Details</a></div></div>
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual </div><div class="sub">12 months <span class="eq">= $18/mo</span></div></div><div class="plan-price">$219</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/XRYZ4FPTTXABY" rel="noopener" data-product="GhvstDevKit" data-plan="annual">Pay $219</a><a class="btn ghost" href="products/devkit.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/devkit.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-rdx-workspace">
-  <h3>GHVST Workspace - the AI engineering cockpit for Windows</h3>
   <div class="app">Windows</div>
+  <h3>GHVST Workspace - the AI engineering cockpit for Windows</h3>
   <p class="note">The Windows engineering cockpit: an OS-sandboxed agent, local model support, a local semantic index, and an OFFLINE licence with no account, no server and no phone-home. Four subscription tiers. Standard is one machine. MYTHIC is the highest individual tier and includes every release during the paid subscription term. Pro is three machines with priority support. Enterprise is a site licence on your own infrastructure.</p>
   
-  <table class="plans"><tbody>
+  <div class="plans">
 
-  </tbody></table>
+  </div>
   <div class="tiers"><h4>Tiers</h4><div class="tier"><div class="tier-h">GHVST Workspace Standard</div><div class="tier-c">the full desktop cockpit on 1 machine</div><ul class="tier-p"><li><b>$29</b> - Monthly <span class="sub">(1 month)</span> <a class="btn sm" href="https://www.paypal.com/ncp/payment/8YXFNZYC7TYEG" rel="noopener" data-product="rdx-workspace" data-tier="standard" data-plan="monthly">Pay</a></li><li><b>$199</b> - Annual <span class="sub">(12 months)</span> <a class="btn sm" href="https://www.paypal.com/ncp/payment/FRLV3WPVMJF3S" rel="noopener" data-product="rdx-workspace" data-tier="standard" data-plan="annual">Pay</a></li></ul></div><div class="tier"><div class="tier-h">GHVST Workspace MYTHIC</div><div class="tier-c">everything in Standard for the paid subscription term, plus every release included during that term</div><ul class="tier-p"><li><b>$999</b> - Annual <span class="sub">(12 months)</span> <a class="btn sm" href="https://www.paypal.com/ncp/payment/7DWT76LM4ZKBY" rel="noopener" data-product="rdx-workspace" data-tier="mythic" data-plan="annual">Pay</a></li></ul></div><div class="tier"><div class="tier-h">GHVST Workspace Pro</div><div class="tier-c">Standard plus 3 machines, priority support and every new release for the term</div><ul class="tier-p"><li><b>$1499</b> - Pro annual <span class="sub">(12 months)</span> <a class="btn sm" href="https://www.paypal.com/ncp/payment/5YVRDVF8A644J" rel="noopener" data-product="rdx-workspace" data-tier="pro" data-plan="annual">Pay</a></li></ul></div><div class="tier"><div class="tier-h">GHVST Workspace Enterprise</div><div class="tier-c">site licence on the customer&#x27;s own infrastructure, named support, source escrow on request</div><ul class="tier-p"><li><b>$12000</b> - Enterprise annual <span class="sub">(12 months)</span> <a class="btn sm" href="https://www.paypal.com/ncp/payment/DF46F5VAT7HAJ" rel="noopener" data-product="rdx-workspace" data-tier="enterprise" data-plan="annual">Pay</a></li></ul></div></div>
-  <p><a href="products/rdx-workspace.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-GhvstBrowserPC">
-  <h3>Ghvst Browser - PC</h3>
   <div class="app">GHVST_BROWSER_PC</div>
+  <h3>Vybzer for PC</h3>
   <p class="note">The Windows build of Ghvst Browser: the WebView2 engine, extension loading, the Accounts control centre and RoxVault inside it. One payment, one year, renews when you want it.</p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Annual <span class="badge">DEFAULT</span><div class="sub">365-day licence - renew any time</div></td><td class="pr">$79<div class="sub">12 months <span class="eq">= $6.49/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/K3QPTFJQYFYK2" rel="noopener" data-product="GhvstBrowserPC" data-plan="annual">Pay $79</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual <span class="badge">DEFAULT</span></div><div class="sub">12 months <span class="eq">= $6.49/mo</span></div></div><div class="plan-price">$79</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/K3QPTFJQYFYK2" rel="noopener" data-product="GhvstBrowserPC" data-plan="annual">Pay $79</a><a class="btn ghost" href="products/ghvst-pc.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/ghvst-pc.html">Product details, proof, compatibility and privacy</a></p>
 </article>
 <article class="prod" id="p-MVRKStudio">
-  <h3>MVRK Studio</h3>
   <div class="app">MVRK</div>
+  <h3>MVRK Studio</h3>
   <p class="note">The creation suite: the motion, audio and assembly pipeline behind the animations. One payment, one year, renews when you want it.</p>
   
-  <table class="plans"><tbody>
-<tr><td class="pl">Annual <span class="badge">DEFAULT</span><div class="sub">365-day licence - renew any time</div></td><td class="pr">$59<div class="sub">12 months <span class="eq">= $4.85/mo equivalent</span></div></td><td class="act"><a class="btn" href="https://www.paypal.com/ncp/payment/6G23LVV9URXPQ" rel="noopener" data-product="MVRKStudio" data-plan="annual">Pay $59</a></td></tr>
-  </tbody></table>
+  <div class="plans">
+<div class="plan"><div class="plan-main"><div class="plan-name">Annual <span class="badge">DEFAULT</span></div><div class="sub">12 months <span class="eq">= $4.85/mo</span></div></div><div class="plan-price">$59</div><div class="plan-acts"><a class="btn" href="https://www.paypal.com/ncp/payment/6G23LVV9URXPQ" rel="noopener" data-product="MVRKStudio" data-plan="annual">Pay $59</a><a class="btn ghost" href="products/mvrk.html">Details</a></div></div>
+  </div>
   
-  <p><a href="products/mvrk.html">Product details, proof, compatibility and privacy</a></p>
 </article>
   </div>
 
