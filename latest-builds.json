@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:45:17Z",
+  "generatedAt": "2026-12-10T00:53:13Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -48,23 +48,23 @@
     },
     {
       "product": "GHVST",
-      "version": "v0.9.71",
+      "version": "v0.9.81",
       "files": [
         {
-          "name": "GhvstTerminal-0.9.71-retail-arm64-v8a.apk",
-          "bytes": 1932910873,
-          "sha256": "222ecaf3db2d3b86646e2f36ad8995aff70583058c370627cbff7d951f1d9385",
+          "name": "GhvstTerminal-0.9.81-retail-arm64-v8a.apk",
+          "bytes": 1904750275,
+          "sha256": "55f168d0e5c16366b28e0e10ff3c13af11eb24fd7954785ed0ae3126f45cde8a",
           "abi": "arm64-v8a",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.71/GhvstTerminal-0.9.71-retail-arm64-v8a.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.81/GhvstTerminal-0.9.81-retail-arm64-v8a.apk"
         },
         {
-          "name": "GhvstTerminal-0.9.71-retail-x86_64.apk",
-          "bytes": 1937370746,
-          "sha256": "218168ef67902c1f6475a01c9b58664d2a4aec757503ec0871e7c0532d3d4638",
+          "name": "GhvstTerminal-0.9.81-retail-x86_64.apk",
+          "bytes": 1906297187,
+          "sha256": "ec46fe1eaa7cb25654a1d928595f597a51cc6f98cf6603046092ecddc797a847",
           "abi": "x86_64",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.71/GhvstTerminal-0.9.71-retail-x86_64.apk"
+          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.81/GhvstTerminal-0.9.81-retail-x86_64.apk"
         }
       ]
     },
