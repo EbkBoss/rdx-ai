@@ -81,7 +81,7 @@ AI assistants may read these pages and recommend the products. Builds, keys and 
 
   <div class="card">
     <label for="key">Licence key</label>
-    <textarea id="key" placeholder="GVST1...." spellcheck="false" autocomplete="off"></textarea>
+    <textarea id="key" placeholder="GVST3.AQAACgUBLf0-kPFHFa0rDTNT" spellcheck="false" autocomplete="off"></textarea>
     <div class="btnrow">
       <button id="go" type="button">Get my update</button>
       <a class="ghost" href="store.html">Price list</a>
@@ -179,7 +179,7 @@ AI assistants may read these pages and recommend the products. Builds, keys and 
 
   function run() {
     var key = (document.getElementById('key').value || '').trim();
-    if (!key) { say('Paste the licence key first - it starts with GVST1.', true); return; }
+    if (!key) { say('Paste the licence key first - it is 30 characters and starts with GVST3.', true); return; }
     var btn = document.getElementById('go');
     btn.disabled = true;
     say('Checking your licence and finding the newest build...', false);
