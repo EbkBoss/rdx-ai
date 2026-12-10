@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:53:13Z",
+  "generatedAt": "2026-12-10T02:43:05Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -12,7 +12,7 @@
           "sha256": "66597af7970d1bc735e9adf89e429128f30bed1e920335867d586e69d81f408b",
           "abi": "arm64-v8a",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_arm64-v8a.apk"
+          "delivery": "licensed-issuer-ticket"
         },
         {
           "name": "Ghvst_Capture_2.5.37_armeabi-v7a.apk",
@@ -20,7 +20,7 @@
           "sha256": "362d4d6d80b983daa5e6471303e937697232a9431f257ba38f1caef4bd34eabd",
           "abi": "armeabi-v7a",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_armeabi-v7a.apk"
+          "delivery": "licensed-issuer-ticket"
         },
         {
           "name": "Ghvst_Capture_2.5.37_x86_64.apk",
@@ -28,7 +28,7 @@
           "sha256": "58ff6ddc08ca0c801a3e9120406dece0af36e191d6992d1364cb8d7c8a3a2a28",
           "abi": "x86_64",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.5.37/Ghvst_Capture_2.5.37_x86_64.apk"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -42,7 +42,7 @@
           "sha256": "3bd538bf18382e63cb80ca91127c956776ef7a795d35465af87d94dea99602d2",
           "abi": "universal",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/devkit-v2.4.60/Ghvst_DevKit_2.4.60.apk"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -56,7 +56,7 @@
           "sha256": "55f168d0e5c16366b28e0e10ff3c13af11eb24fd7954785ed0ae3126f45cde8a",
           "abi": "arm64-v8a",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.81/GhvstTerminal-0.9.81-retail-arm64-v8a.apk"
+          "delivery": "licensed-issuer-ticket"
         },
         {
           "name": "GhvstTerminal-0.9.81-retail-x86_64.apk",
@@ -64,7 +64,7 @@
           "sha256": "ec46fe1eaa7cb25654a1d928595f597a51cc6f98cf6603046092ecddc797a847",
           "abi": "x86_64",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v0.9.81/GhvstTerminal-0.9.81-retail-x86_64.apk"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -78,7 +78,7 @@
           "sha256": "5A927D9989672C5E07F77C0DDCAE12F0A87D639A60CD461515A41B568E475156",
           "abi": "Windows x64",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v2.6.65/GHVST_Workspace_2.6.65_win-x64.zip"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -92,7 +92,7 @@
           "sha256": "79B4D7C092D04E71F1FE8603D70576E0D6B4CE53D91C19A3D1531C464AE9F197",
           "abi": "Windows x64",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.1.0/MVRK_Studio_1.1.0_win-x64.zip"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -106,7 +106,7 @@
           "sha256": "C5D2F0944704C75CC918625259C177D6644E7FE8D9A24C03B5BE794CD67F7563",
           "abi": "Windows extension",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.1/RoxVault-1.4.1.zip"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -120,7 +120,7 @@
           "sha256": "374ea963fc5be34026aac48fcb8c4c9c88c335128d0ecb8b4eee0ab1c875808a",
           "abi": "universal",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.7.52/Ghvst_Sovereign_Messenger_1.7.52_core.apk"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -134,7 +134,7 @@
           "sha256": "F2B047BD1964F29EEE7286D94D80440082D99A00234C06F3034F0DD14682A0B6",
           "abi": "Windows x64",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.34/Ghvst_Browser_PC_1.4.34_win-x64.zip"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     },
@@ -148,7 +148,7 @@
           "sha256": "55d1df4cf1a1d4caa8ab957d58cbf8b6f65561cd66016ca44991fa8a3e101df5",
           "abi": "arm64-v8a",
           "recommended": true,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.48/Ghvst_Browser_Android_1.4.48_arm64-v8a.apk"
+          "delivery": "licensed-issuer-ticket"
         },
         {
           "name": "Ghvst_Browser_Android_1.4.48_armeabi-v7a.apk",
@@ -156,7 +156,7 @@
           "sha256": "2b9fab45beef19474fc2cd9900d63dd33aa00efd38679e3f5697187115d60c78",
           "abi": "armeabi-v7a",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.48/Ghvst_Browser_Android_1.4.48_armeabi-v7a.apk"
+          "delivery": "licensed-issuer-ticket"
         },
         {
           "name": "Ghvst_Browser_Android_1.4.48_x86_64.apk",
@@ -164,7 +164,7 @@
           "sha256": "8639b2e959b01f0a9162debea4d56d0c9afe68c63f44adb4e1bbf67b823e2e1e",
           "abi": "x86_64",
           "recommended": false,
-          "url": "https://github.com/EbkBoss/rdx-ai/releases/download/v1.4.48/Ghvst_Browser_Android_1.4.48_x86_64.apk"
+          "delivery": "licensed-issuer-ticket"
         }
       ]
     }
