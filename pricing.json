@@ -1,18 +1,15 @@
 {
+  "generated_at": "2026-12-10T15:43:20+00:00",
+  "issuer": "https://license.ghvst.dev",
+  "issuer_live": "",
+  "paypal_handle": "",
   "products": [
     {
       "id": "GhvstTerminalAndroid",
       "slug": "ghvst-terminal",
-      "card": "p-ghvst-terminal",
       "name": "GHVST - the AI operator for your phone",
       "note": "The complete GHVST product: every current capability, every feature released during the paid term, offline signed licence. One product, two subscription terms. No tiers.",
       "app": "GHVST_TERMINAL",
-      "glyph": "▲",
-      "blurbs": [
-        "A real agent that acts on the phone - files, apps, calls, SMS, web, code",
-        "Five capability tiers, from PRO to MYTHIC",
-        "PHANTOM and MYTHIC are annual subscriptions: 365 days, then renew"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -22,6 +19,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/QEYD4ZVVC3DZQ",
+          "monthly_equivalent": 29.0,
           "default": false
         },
         {
@@ -32,26 +30,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/5NQ22EJ2RQ66L",
+          "monthly_equivalent": 20.465753424657535,
           "default": true
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "GhvstBrowserAndroid",
       "slug": "ghvst-android",
-      "card": "p-ghvst-android",
       "name": "Vybzer for Android",
       "note": "",
       "app": "GHVST_BROWSER",
-      "glyph": "◈",
-      "blurbs": [
-        "Signed release APK - tabs, blockers, downloads, media controls, picture-in-picture",
-        "Licence key verified OFFLINE inside the app",
-        "No account, no telemetry, offline licence verification"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -61,6 +52,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/XGZUY2SV9XYNJ",
+          "monthly_equivalent": 15.0,
           "default": true
         },
         {
@@ -71,26 +63,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/U36JU7BR93GCU",
+          "monthly_equivalent": 9.78082191780822,
           "default": false
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "SovereignMessenger",
       "slug": "sovereign",
-      "card": "p-sovereign",
       "name": "Sovereign Messenger (Ghvst Sovereign Gang)",
       "note": "",
       "app": "SOVEREIGN_MESSENGER",
-      "glyph": "●",
-      "blurbs": [
-        "Your own messenger, your own server, your own rules",
-        "One device-bound licence - renewals add paid days",
-        "Upgrade later, keep the days you already paid for"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -100,6 +85,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/ERCJURYYVGA6J",
+          "monthly_equivalent": 20.0,
           "default": true
         },
         {
@@ -110,26 +96,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/Z2LULUHUAC5ZC",
+          "monthly_equivalent": 16.356164383561644,
           "default": false
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "RoxVault",
       "slug": "roxvault",
-      "card": "p-roxvault",
       "name": "RoxVault - Roblox Account Manager",
       "note": "",
       "app": "ROXVAULT",
-      "glyph": "■",
-      "blurbs": [
-        "Passwords, cookies and accounts stored under your control",
-        "Extension for Edge/Chrome/Brave, plus the native panel inside Ghvst Browser",
-        "500 accounts, the account maker, bulk jobs, backups, live health"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -139,6 +118,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/JVFPD3JFRCWUG",
+          "monthly_equivalent": 25.0,
           "default": true
         },
         {
@@ -149,26 +129,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/Z39S9YZD6GL4A",
+          "monthly_equivalent": 16.356164383561644,
           "default": false
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "GhvstCapture",
       "slug": "capture",
-      "card": "p-capture",
       "name": "Cvpt - screen + camera evidence engine with offline AI",
       "note": "PROFESSIONAL CAPTURE RIG + AI. Screen recorder, camera evidence engine, image editor, video editor, offline Jenny neural voice, on-device AI assistant with markdown bulletins and a live model catalogue. Priced above the browser because it is a different job: evidence, not browsing.",
       "app": "GHVST_CAPTURE",
-      "glyph": "◉",
-      "blurbs": [
-        "Screen recorder + camera evidence engine + image and video editor",
-        "Offline neural voice and an on-device AI assistant",
-        "Evidence rig: capture, annotate, export, keep"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -178,6 +151,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/MNPDLYNLHTYJA",
+          "monthly_equivalent": 19.0,
           "default": true
         },
         {
@@ -188,26 +162,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/TFBBSZ57FTM58",
+          "monthly_equivalent": 12.246575342465754,
           "default": false
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "GhvstDevKit",
       "slug": "devkit",
-      "card": "p-devkit",
       "name": "Dvkt - the on-device development workstation",
       "note": "A REAL TERMINAL ON THE PHONE. App-private rootfs, toybox applet suite, installable packs, files + editor + terminal + package manager + agent bridge, survives reboot and alarms. It runs the whole developer workflow on a cheap Android phone with no laptop.",
       "app": "GHVST_DEVKIT",
-      "glyph": "⌘",
-      "blurbs": [
-        "A real terminal on the phone - app-private rootfs, files, editor, package manager",
-        "Survives reboot and alarms",
-        "The whole developer workflow on a cheap Android phone"
-      ],
       "plans": [
         {
           "name": "monthly",
@@ -217,6 +184,7 @@
           "term": "1 month",
           "note": "30-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/FLQJDSLNDB4P8",
+          "monthly_equivalent": 29.0,
           "default": true
         },
         {
@@ -227,28 +195,24 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/XRYZ4FPTTXABY",
+          "monthly_equivalent": 18.0,
           "default": false
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "rdx-workspace",
       "slug": "rdx-workspace",
-      "card": "p-rdx-workspace",
       "name": "GHVST Workspace - the AI engineering cockpit for Windows",
       "note": "The Windows engineering cockpit: an OS-sandboxed agent, local model support, a local semantic index, and an OFFLINE licence with no account, no server and no phone-home. Four subscription tiers. Standard is one machine. MYTHIC is the highest individual tier and includes every release during the paid subscription term. Pro is three machines with priority support. Enterprise is a site licence on your own infrastructure.",
       "app": "RDX_DESKTOP",
-      "glyph": "●",
-      "blurbs": [],
       "plans": [],
       "tiers": [
         {
           "id": "standard",
           "label": "GHVST Workspace Standard",
-          "short": "Standard",
           "capabilities": "the full desktop cockpit on 1 machine",
           "plans": [
             {
@@ -274,7 +238,6 @@
         {
           "id": "mythic",
           "label": "GHVST Workspace MYTHIC",
-          "short": "MYTHIC",
           "capabilities": "everything in Standard for the paid subscription term, plus every release included during that term",
           "plans": [
             {
@@ -291,7 +254,6 @@
         {
           "id": "pro",
           "label": "GHVST Workspace Pro",
-          "short": "Pro",
           "capabilities": "Standard plus 3 machines, priority support and every new release for the term",
           "plans": [
             {
@@ -308,7 +270,6 @@
         {
           "id": "enterprise",
           "label": "GHVST Workspace Enterprise",
-          "short": "Enterprise",
           "capabilities": "site licence on the customer's own infrastructure, named support, source escrow on request",
           "plans": [
             {
@@ -323,22 +284,14 @@
           ]
         }
       ],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "GhvstBrowserPC",
       "slug": "ghvst-pc",
-      "card": "p-ghvst-pc",
       "name": "Vybzer for PC",
       "note": "The Windows build of Ghvst Browser: the WebView2 engine, extension loading, the Accounts control centre and RoxVault inside it. One payment, one year, renews when you want it.",
       "app": "GHVST_BROWSER_PC",
-      "glyph": "◇",
-      "blurbs": [
-        "The Windows build - WebView2 engine, extension loading, Accounts control centre",
-        "RoxVault inside it, one self-contained package",
-        "Annual licence, one key, 365 days"
-      ],
       "plans": [
         {
           "name": "annual",
@@ -348,26 +301,19 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/K3QPTFJQYFYK2",
+          "monthly_equivalent": 6.493150684931507,
           "default": true
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     },
     {
       "id": "MVRKStudio",
       "slug": "mvrk",
-      "card": "p-mvrk",
       "name": "MVRK Studio",
       "note": "The creation suite: the motion, audio and assembly pipeline behind the animations. One payment, one year, renews when you want it.",
       "app": "MVRK",
-      "glyph": "◆",
-      "blurbs": [
-        "The motion, audio and assembly pipeline behind the animations",
-        "Built for shipping work, not for demos",
-        "Annual licence, one key, 365 days"
-      ],
       "plans": [
         {
           "name": "annual",
@@ -377,14 +323,12 @@
           "term": "12 months",
           "note": "365-day licence - renew any time",
           "paypal": "https://www.paypal.com/ncp/payment/6G23LVV9URXPQ",
+          "monthly_equivalent": 4.8493150684931505,
           "default": true
         }
       ],
       "tiers": [],
-      "seats": {},
-      "bundle": null
+      "seats": {}
     }
-  ],
-  "issuer": "https://license.ghvst.dev",
-  "generated_at": "2026-12-10T15:33:19+00:00"
+  ]
 }
