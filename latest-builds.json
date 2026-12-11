@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T15:35:35Z",
+  "generatedAt": "2026-12-11T02:12:17Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -140,28 +140,28 @@
     },
     {
       "product": "Vybzer for Android",
-      "version": "v1.4.48",
+      "version": "v1.4.56",
       "files": [
         {
-          "name": "Ghvst_Browser_Android_1.4.48_arm64-v8a.apk",
-          "bytes": 100266130,
-          "sha256": "55d1df4cf1a1d4caa8ab957d58cbf8b6f65561cd66016ca44991fa8a3e101df5",
+          "name": "Ghvst_Browser_Android_1.4.56_arm64-v8a.apk",
+          "bytes": 201542411,
+          "sha256": "5d7203b30c14f6511ee9be67e2e8dbb3950ea1104b2fd96fa1588951381e958c",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Browser_Android_1.4.48_armeabi-v7a.apk",
-          "bytes": 90616479,
-          "sha256": "2b9fab45beef19474fc2cd9900d63dd33aa00efd38679e3f5697187115d60c78",
+          "name": "Ghvst_Browser_Android_1.4.56_armeabi-v7a.apk",
+          "bytes": 191892772,
+          "sha256": "d816df81d2f395b401ae8538de222fdbff6aca2a643c5855b5d4fa2dce3f4318",
           "abi": "armeabi-v7a",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Browser_Android_1.4.48_x86_64.apk",
-          "bytes": 104480252,
-          "sha256": "8639b2e959b01f0a9162debea4d56d0c9afe68c63f44adb4e1bbf67b823e2e1e",
+          "name": "Ghvst_Browser_Android_1.4.56_x86_64.apk",
+          "bytes": 205756531,
+          "sha256": "e317a002239ed9a6bd900bbea49c25b6077e528c36d2e1a1dfa2cbffa647a0a4",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
