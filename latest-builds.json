@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-11T17:29:46Z",
+  "generatedAt": "2026-12-12T01:20:18Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
       "product": "Cvpt",
-      "version": "v2.5.37",
+      "version": "v2.5.61",
       "files": [
         {
-          "name": "Ghvst_Capture_2.5.37_arm64-v8a.apk",
-          "bytes": 38508140,
-          "sha256": "66597af7970d1bc735e9adf89e429128f30bed1e920335867d586e69d81f408b",
+          "name": "Ghvst_Capture_2.5.61_arm64-v8a.apk",
+          "bytes": 101299961,
+          "sha256": "7f4c0622fc77cd1804a73e99bed25e8a006111267cbe7fb4382ea9f77a13daca",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.37_armeabi-v7a.apk",
-          "bytes": 28858480,
-          "sha256": "362d4d6d80b983daa5e6471303e937697232a9431f257ba38f1caef4bd34eabd",
+          "name": "Ghvst_Capture_2.5.61_armeabi-v7a.apk",
+          "bytes": 91650301,
+          "sha256": "565c847d8adc4b87f08a00528a8eb5407ea489b4284a51c689ef69dce8fa12ba",
           "abi": "armeabi-v7a",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.37_x86_64.apk",
-          "bytes": 42722264,
-          "sha256": "58ff6ddc08ca0c801a3e9120406dece0af36e191d6992d1364cb8d7c8a3a2a28",
+          "name": "Ghvst_Capture_2.5.61_x86_64.apk",
+          "bytes": 105514085,
+          "sha256": "4914026c9463aa31d13e96979db15a333f70881f56e596afceaf7359acfe77f2",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
