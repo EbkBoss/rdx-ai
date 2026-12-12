@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:15:37Z",
+  "generatedAt": "2026-12-12T12:21:56Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -34,12 +34,12 @@
     },
     {
       "product": "Dvkt",
-      "version": "v2.4.77",
+      "version": "v2.7.2",
       "files": [
         {
-          "name": "Ghvst_DevKit_2.4.77.apk",
-          "bytes": 179932255,
-          "sha256": "dd991d60ad16966a6f7db38774bcb4998ed55487e7c709990c2f66826da36edb",
+          "name": "Ghvst_DevKit_2.7.2.apk",
+          "bytes": 280869082,
+          "sha256": "4839d1f9049123e177f8d260a6483a316119d356f092c944267d683f0880ccf7",
           "abi": "universal",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
