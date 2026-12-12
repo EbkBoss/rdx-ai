@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-12T01:20:18Z",
+  "generatedAt": "2026-12-12T02:26:39Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
       "product": "Cvpt",
-      "version": "v2.5.61",
+      "version": "v2.5.63",
       "files": [
         {
-          "name": "Ghvst_Capture_2.5.61_arm64-v8a.apk",
+          "name": "Ghvst_Capture_2.5.63_arm64-v8a.apk",
           "bytes": 101299961,
-          "sha256": "7f4c0622fc77cd1804a73e99bed25e8a006111267cbe7fb4382ea9f77a13daca",
+          "sha256": "cd9eb5b15de242717355dbb2ea5b788f0818767d45163e722256c933453340f3",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.61_armeabi-v7a.apk",
+          "name": "Ghvst_Capture_2.5.63_armeabi-v7a.apk",
           "bytes": 91650301,
-          "sha256": "565c847d8adc4b87f08a00528a8eb5407ea489b4284a51c689ef69dce8fa12ba",
+          "sha256": "2a55b63ef99fc5d3312128b5cea200906dd8e6e1a93d75521bb05132628464eb",
           "abi": "armeabi-v7a",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.61_x86_64.apk",
+          "name": "Ghvst_Capture_2.5.63_x86_64.apk",
           "bytes": 105514085,
-          "sha256": "4914026c9463aa31d13e96979db15a333f70881f56e596afceaf7359acfe77f2",
+          "sha256": "c9abce9b00d3a3a594d7574df32edc1b2655eae758ab604efdf3de41fb9a00d4",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
@@ -140,28 +140,28 @@
     },
     {
       "product": "Vybzer for Android",
-      "version": "v1.4.58",
+      "version": "v1.4.59",
       "files": [
         {
-          "name": "Ghvst_Browser_Android_1.4.58_arm64-v8a.apk",
-          "bytes": 201542535,
-          "sha256": "a90f102a41b26e40fcff4c3fa03fe72dea64e26099233aa96223ca972e90d914",
+          "name": "Ghvst_Browser_Android_1.4.59_arm64-v8a.apk",
+          "bytes": 201542521,
+          "sha256": "e6205b3f73ea31fd408ad65a0968122c114d8cc9caa5ad31779cdc0754995920",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Browser_Android_1.4.58_armeabi-v7a.apk",
-          "bytes": 191892871,
-          "sha256": "0a6358738ab4fb58fe2d245a1668cff776a0f807680ed95d97a3121e572aefbc",
+          "name": "Ghvst_Browser_Android_1.4.59_armeabi-v7a.apk",
+          "bytes": 191892869,
+          "sha256": "6f006e8a437cfb49a1bbed52e436706a3de4cabdb897f874584de6ffaed732ee",
           "abi": "armeabi-v7a",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Browser_Android_1.4.58_x86_64.apk",
-          "bytes": 205756644,
-          "sha256": "bdaaa481cafbc8295015e1943998cb67d52cae526186321faf15a9062f29c3a8",
+          "name": "Ghvst_Browser_Android_1.4.59_x86_64.apk",
+          "bytes": 205756641,
+          "sha256": "8039498394c98befde2f6cea1cf6262c95b2caff5aafcaccf92c056ccdec22a0",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
