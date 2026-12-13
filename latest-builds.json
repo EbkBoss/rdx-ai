@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-12T14:31:33Z",
+  "generatedAt": "2026-12-13T06:55:08Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
       "product": "Cvpt",
-      "version": "v2.5.63",
+      "version": "v2.5.82",
       "files": [
         {
-          "name": "Ghvst_Capture_2.5.63_arm64-v8a.apk",
-          "bytes": 101299961,
-          "sha256": "cd9eb5b15de242717355dbb2ea5b788f0818767d45163e722256c933453340f3",
+          "name": "Ghvst_Capture_2.5.82_arm64-v8a.apk",
+          "bytes": 101351891,
+          "sha256": "b83fecd43594d46c89dfaaab1224511698466ac6637c93002aed99ceffe6c640",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.63_armeabi-v7a.apk",
-          "bytes": 91650301,
-          "sha256": "2a55b63ef99fc5d3312128b5cea200906dd8e6e1a93d75521bb05132628464eb",
+          "name": "Ghvst_Capture_2.5.82_armeabi-v7a.apk",
+          "bytes": 91702231,
+          "sha256": "8d69e48057f680818a095c5c59fdad3c05d3bd87608ba0068382ac669b2c6021",
           "abi": "armeabi-v7a",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "Ghvst_Capture_2.5.63_x86_64.apk",
-          "bytes": 105514085,
-          "sha256": "c9abce9b00d3a3a594d7574df32edc1b2655eae758ab604efdf3de41fb9a00d4",
+          "name": "Ghvst_Capture_2.5.82_x86_64.apk",
+          "bytes": 105566015,
+          "sha256": "416160ef2043f45699979adc9958faffb7296d286fd30a78b34801215f9fab01",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
@@ -34,12 +34,12 @@
     },
     {
       "product": "Dvkt",
-      "version": "v2.7.2",
+      "version": "v2.7.15",
       "files": [
         {
-          "name": "Ghvst_DevKit_2.7.2.apk",
-          "bytes": 280869082,
-          "sha256": "4839d1f9049123e177f8d260a6483a316119d356f092c944267d683f0880ccf7",
+          "name": "Ghvst_DevKit_2.7.15.apk",
+          "bytes": 282690334,
+          "sha256": "8ee4066d792360e02c818ad1cedd3e209e44a2afebd78a839013071ac5b9416c",
           "abi": "universal",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
