@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:09:15Z",
+  "generatedAt": "2026-12-14T13:25:07Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -48,20 +48,20 @@
     },
     {
       "product": "GHVST",
-      "version": "v0.9.81",
+      "version": "v0.10.6",
       "files": [
         {
-          "name": "GhvstTerminal-0.9.81-retail-arm64-v8a.apk",
-          "bytes": 1904750275,
-          "sha256": "55f168d0e5c16366b28e0e10ff3c13af11eb24fd7954785ed0ae3126f45cde8a",
+          "name": "GhvstTerminal-0.10.6-retail-arm64-v8a.apk",
+          "bytes": 1906343705,
+          "sha256": "ac8bdeee6bc8703681a93488d23dbf12634167bfefe46f7c58a385ca6b0e10a3",
           "abi": "arm64-v8a",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
         },
         {
-          "name": "GhvstTerminal-0.9.81-retail-x86_64.apk",
-          "bytes": 1906297187,
-          "sha256": "ec46fe1eaa7cb25654a1d928595f597a51cc6f98cf6603046092ecddc797a847",
+          "name": "GhvstTerminal-0.10.6-retail-x86_64.apk",
+          "bytes": 1907890639,
+          "sha256": "9b46cab77b61140ab9792852a17aabf92eaf747eccedf3d02e0f93a8a45d9f52",
           "abi": "x86_64",
           "recommended": false,
           "delivery": "licensed-issuer-ticket"
