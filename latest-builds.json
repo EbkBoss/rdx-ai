@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:13:20Z",
+  "generatedAt": "2026-12-19T02:35:05Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -126,12 +126,12 @@
     },
     {
       "product": "Vybzer PC",
-      "version": "v1.4.38",
+      "version": "v1.4.41",
       "files": [
         {
-          "name": "Ghvst_Browser_PC_1.4.38_win-x64.zip",
-          "bytes": 116436024,
-          "sha256": "f722c61b3b7cdd09c711b9f93732dfab4e81808cac4962be16df2d2a3e633715",
+          "name": "Ghvst_Browser_PC_1.4.41_win-x64.zip",
+          "bytes": 113781935,
+          "sha256": "43ce455f06d6e080d4897d9c27fc540e5733624f44f0be43e9e87b42980e03b2",
           "abi": "Windows x64",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
