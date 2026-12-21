@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHVST provider keys - get a key for every provider, straight from here</title>
+<meta name="description" content="Every AI provider GHVST supports, one tap to the provider's own key page. Sign in, create the key, paste it into GHVST Settings > Provider Hub. No builder handoff.">
+<link rel="icon" href="assets/ghvst-logo-64.png">
+<script src="siteguard.js"></script>
+<style>
+  :root{--bg:#08050f;--panel:#120d1d;--panel2:#181122;--line:#2a1f3d;--text:#f4efff;
+        --muted:#a394c4;--gold:#f6c76a;--violet:#c4b5fd;--green:#6ee7b7;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 50% -10%,rgba(122,86,190,.20),transparent 60%),var(--bg);
+       color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;min-height:100vh}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+  .kicker{color:var(--muted);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.02em}
+  h1 .em{color:var(--gold)}
+  h3{margin:0 0 4px;font-size:21px}
+  .sub,.note{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+        border-radius:18px;padding:26px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .prov{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+        border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .prov .name{font-weight:800;font-size:18px;letter-spacing:-.01em}
+  .prov .why{color:var(--muted);font-size:13px;flex:1}
+  .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:700;
+       font-size:14px;background:var(--gold);color:#1a1206;border:1px solid transparent;cursor:pointer;text-align:center}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+  .step{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+  .step b{color:var(--violet)}
+  .pill{display:inline-block;font:700 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--green);border:1px solid rgba(110,231,183,.4);
+        border-radius:6px;padding:4px 7px}
+  a.back{color:var(--muted);text-decoration:none;font-size:13px}
+  footer{margin-top:40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; GHVST</a>
+  <div class="kicker">Provider keys</div>
+  <h1>Every provider. <span class="em">One tap to the key.</span></h1>
+  <p class="sub">GHVST talks to the model provider you choose, using your own key. There is no middleman
+     and no builder handoff. Pick a provider below, create a key on its own page, paste it into
+     <b>GHVST &rarr; Settings &rarr; Provider Hub &rarr; SAVE &rarr; TEST</b>. Every model that provider
+     serves then appears in the chat model picker.</p>
+
+  <div class="card">
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="step"><span class="pill">Step 1</span><br><b>Tap GET KEY</b><br>Opens the provider's own key console. Sign in or create a free account on their site.</div>
+      <div class="step"><span class="pill">Step 2</span><br><b>Copy the key</b><br>Create the key on the provider's page and copy it. Your key never touches this website.</div>
+      <div class="step"><span class="pill">Step 3</span><br><b>Paste and TEST</b><br>GHVST &rarr; Settings &rarr; Provider Hub. SAVE then TEST makes a real request and shows the real result.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="prov">
+      <div class="name">NVIDIA NIM</div>
+      <div class="why">The foundation surface: Qwen4, Kimi K3.1 Pro, MiniMax M3.1 Flash, Nemotron, Laguna and the rest of the NIM catalogue. One key covers every NIM model.</div>
+      <a class="btn" href="https://build.nvidia.com/models" target="_blank" rel="noopener">GET NVIDIA NIM KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">aihubmix</div>
+      <div class="why">Kimi K3.1 Pro, MiniMax M3.1 Flash, GLM-5.4 and more through one key.</div>
+      <a class="btn" href="https://console.aihubmix.com/apikey" target="_blank" rel="noopener">GET AIHUBMIX KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">OpenRouter</div>
+      <div class="why">Hundreds of models including free routes. Key console: openrouter.ai/keys.</div>
+      <a class="btn" href="https://openrouter.ai/keys" target="_blank" rel="noopener">GET OPENROUTER KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">BeatAPI</div>
+      <div class="why">DeepSeek V4.1 Flash free lane. Key console: beatapi.io/dashboard.</div>
+      <a class="btn" href="https://beatapi.io/dashboard" target="_blank" rel="noopener">GET BEATAPI KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">TokenHarbor</div>
+      <div class="why">DeepSeek V4.1 Flash free lane. Key console: tokenharbor.ai/dashboard/api-keys.</div>
+      <a class="btn" href="https://tokenharbor.ai/dashboard/api-keys" target="_blank" rel="noopener">GET TOKENHARBOR KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Orca Router</div>
+      <div class="why">DeepSeek V4.1 Flash lane. Console: orcarouter.com/login.</div>
+      <a class="btn" href="https://orcarouter.com/login" target="_blank" rel="noopener">GET ORCAROUTER KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">AI/ML API</div>
+      <div class="why">The widest catalogue: uncensored chat, image, video, music and TTS models.</div>
+      <a class="btn" href="https://aimlapi.com/app/keys" target="_blank" rel="noopener">GET AI/ML API KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">NanoGPT</div>
+      <div class="why">Hundreds of chat models. Key console: nano-gpt.com/api.</div>
+      <a class="btn" href="https://nano-gpt.com/api" target="_blank" rel="noopener">GET NANOGPT KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Chutes</div>
+      <div class="why">Open-weight models. Key console: chutes.ai/app/api.</div>
+      <a class="btn" href="https://chutes.ai/app/api" target="_blank" rel="noopener">GET CHUTES KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">DeepInfra</div>
+      <div class="why">DeepSeek V4.1 and open-weight models. Key console: deepinfra.com/dash/api_keys.</div>
+      <a class="btn" href="https://deepinfra.com/dash/api_keys" target="_blank" rel="noopener">GET DEEPINFRA KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Venice API</div>
+      <div class="why">Venice uncensored and e2ee-abliterated models. Key: venice.ai/settings/api.</div>
+      <a class="btn" href="https://venice.ai/settings/api" target="_blank" rel="noopener">GET VENICE API KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Groq</div>
+      <div class="why">Fast inference on open models. Key console: console.groq.com/keys.</div>
+      <a class="btn" href="https://console.groq.com/keys" target="_blank" rel="noopener">GET GROQ KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Mistral</div>
+      <div class="why">Mistral first-party models. Key console: console.mistral.ai/api-keys.</div>
+      <a class="btn" href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">GET MISTRAL KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">DeepSeek</div>
+      <div class="why">DeepSeek first-party API. Key console: platform.deepseek.com/api_keys.</div>
+      <a class="btn" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">GET DEEPSEEK KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Cerebras</div>
+      <div class="why">Wafer-scale inference. Console: cloud.cerebras.ai.</div>
+      <a class="btn" href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">GET CEREBRAS KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">Together AI</div>
+      <div class="why">Open-weight models. Key console: api.together.xyz/settings/api-keys.</div>
+      <a class="btn" href="https://api.together.xyz/settings/api-keys" target="_blank" rel="noopener">GET TOGETHER KEY</a>
+    </div>
+    <div class="prov">
+      <div class="name">DeepAPI</div>
+      <div class="why">Opt-in research provider used by the research tools. Key console: deepapi.co.</div>
+      <a class="btn" href="https://deepapi.co" target="_blank" rel="noopener">GET DEEPAPI KEY</a>
+    </div>
+  </div>
+
+  <footer>
+    <a class="back" href="store.html">Store</a> &middot; <a class="back" href="products/ghvst-terminal.html">GHVST terminal</a> &middot;
+    <a class="back" href="policy.html">Policy</a> &middot; <a class="back" href="privacy.html">Privacy</a>
+    <p>Keys are stored encrypted on the phone in the Android Keystore vault. They are never sent to this
+       site, never embedded in a customer app and never logged.</p>
+  </footer>
+</div>
+</body>
+</html>
