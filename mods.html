@@ -65,8 +65,8 @@ body.curtain-unlocked .seal{display:none}
 <div class="kicker">The mod store</div>
 <h1>Modded Android games. <span class="em">Rented, never sold.</span></h1>
 <p class="sub">Real mods for real games, each one a paid monthly subscription with a device-bound key.
-Pay on PayPal, paste the transaction ID on the claim page, and the signed key and download arrive
-automatically. No free tier, no lifetime sale, no public APK links.</p>
+Pay on PayPal with your device code; the receipt page claims the approved order, captures the payment
+and delivers the signed key and download automatically. No free tier, no lifetime sale, no public APK links.</p>
     <div class="grid">
       <article class="mod" id="mod-ghvst-mod-we">
         <div class="shot">
@@ -245,17 +245,29 @@ Support is on WhatsApp; delivery is automatic. <a href="store.html">The app stor
   input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();verify.click();}});
   // THE RENT BUTTON: it creates a REAL PayPal order at the catalogue price on
   // the live issuer and sends the buyer to PayPal's own approval page. The
-  // mod is only delivered after the issuer captures that payment and signs a
-  // device-bound licence with a real expiry.
+  // device code rides along in the PayPal return_url and PayPal appends the
+  // order id as token=..., so receipt.html claims, captures and delivers with
+  // no manual transaction-id paste. A buyer without the code yet can leave it
+  // blank and enter it on the receipt page after paying.
   document.querySelectorAll('[data-order-product]').forEach(function(button){
     button.addEventListener('click',function(){
       var product=button.getAttribute('data-order-product');
       var plan=button.getAttribute('data-order-plan');
+      var amount=button.getAttribute('data-amount')||'';
       if(!window.GHVST_GUARD||!window.GHVST_GUARD.findIssuer){window.alert('The secure issuer route could not start. Try again shortly.');return;}
+      var card=button.closest?button.closest('.mod'):null;
+      var heading=card&&card.querySelector('h3')?card.querySelector('h3').textContent.trim():product;
+      var storageKey='ghvst_device_code:'+product;
+      var saved='';
+      try { saved=window.localStorage.getItem(storageKey)||''; } catch(e) {}
+      var answer=window.prompt("Device code for "+heading+" ($"+amount+" "+plan+"). Paste the code from the app's activation screen. Leave it blank if you do not have it yet and enter it on the receipt page after paying.", saved);
+      if(answer===null) return;
+      var device=(answer||'').trim();
+      try { if(device) window.localStorage.setItem(storageKey,device); } catch(e) {}
       button.disabled=true;
       window.GHVST_GUARD.findIssuer().then(function(base){
         if(!base) throw new Error('The payment route is unavailable. Try again shortly.');
-        return fetch(base+'/paypal/order?product='+encodeURIComponent(product)+'&plan='+encodeURIComponent(plan)+'&format=json',{method:'GET',mode:'cors'});
+        return fetch(base+'/paypal/order?product='+encodeURIComponent(product)+'&plan='+encodeURIComponent(plan)+(device?'&device='+encodeURIComponent(device):'')+'&format=json',{method:'GET',mode:'cors'});
       }).then(function(response){
         return response.json().catch(function(){return {ok:false};}).then(function(payload){
           if(!response.ok||!payload||payload.ok!==true) throw new Error((payload&&payload.reason)||'The payment could not be started.');
