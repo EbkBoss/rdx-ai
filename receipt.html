@@ -213,11 +213,16 @@ Every product, build and byte here is the owner's work. Automated access is refu
 
   function get(k) { return (params.get(k) || '').trim(); }
 
-  var tx = get('tx') || get('txn_id') || get('transaction_id') || '';
+  // PayPal appends token=<order id>&PayerID=<payer id> to the return_url it was
+  // given, so an approved order arrives here already carrying its order id.
+  var tx = get('tx') || get('token') || get('order_id') || get('orderID') ||
+           get('txn_id') || get('transaction_id') || '';
   var product = get('product') || '';
   var amount = get('amount') || '';
   var plan = get('plan') || '';
   var tier = get('tier') || '';
+  var deviceCode = get('device') || '';
+  var cancelled = get('cancel') === '1';
   // need=link means the page could not open a checkout for this option. Nobody has
   // been charged, so this page must not talk about a payment that did not happen.
   var needLink = get('need') === 'link';
@@ -248,7 +253,25 @@ Every product, build and byte here is the owner's work. Automated access is refu
     'GhvstDevKit': 'GHVST DevKit',
     'SovereignMessenger': 'Sovereign Messenger',
     'RoxVault': 'RoxVault',
-    'MVRKStudio': 'MVRK Studio'
+    'MVRKStudio': 'MVRK Studio',
+    // THE MOD STORE arrives by its lowercase id/slug:
+    // receipt.html?product=<mod id>&plan=monthly&amount=<price>
+    'wrestling-empire': 'Wrestling Empire — GHVST Mod Menu',
+    'ghvst-mod-we': 'Wrestling Empire — GHVST Mod Menu',
+    'GhvstModWrestlingEmpire': 'Wrestling Empire — GHVST Mod Menu',
+    'mobile-legends': 'Mobile Legends: Bang Bang — GHVST Mod Menu',
+    'ghvst-mod-mlbb': 'Mobile Legends: Bang Bang — GHVST Mod Menu',
+    'GhvstModMobileLegends': 'Mobile Legends: Bang Bang — GHVST Mod Menu',
+    'heroes-evolved': 'Heroes Evolved — GHVST Mod Menu',
+    'ghvst-mod-he': 'Heroes Evolved — GHVST Mod Menu',
+    'GhvstModHeroesEvolved': 'Heroes Evolved — GHVST Mod Menu',
+    'madout2': 'MadOut2 — GHVST Mod Menu (Beta)',
+    'ghvst-mod-madout2': 'MadOut2 — GHVST Mod Menu (Beta)',
+    'GhvstModMadOut2': 'MadOut2 — GHVST Mod Menu (Beta)',
+    'bvrner': 'Bvrner — Android Container',
+    'GhvstBvrner': 'Bvrner — Android Container',
+    'nvsty-mod': 'Nvsty Mod — On-the-fly Mod Store',
+    'GhvstModNvsty': 'Nvsty Mod — On-the-fly Mod Store'
   };
 
   // The plan tells the seller WHICH licence term to issue. Current sales are monthly
@@ -303,6 +326,12 @@ Every product, build and byte here is the owner's work. Automated access is refu
         ' from that page. Nothing has been charged. Tell us what you want and we send the exact link and, ' +
         'the moment it is paid, your key and your build — one message, no waiting.';
     }
+  } else if (cancelled) {
+    elTx.textContent = 'Checkout cancelled';
+    document.getElementById('tx-card').style.display = 'none';
+    elStatus.textContent = 'Checkout cancelled - nothing was charged';
+    document.getElementById('receipt-title').innerHTML = 'Checkout <span class="em">cancelled</span>.';
+    document.getElementById('receipt-sub').textContent = 'Nothing was charged. Pick a plan on the store when you are ready to pay.';
   } else if (tx) {
     elTx.textContent = tx;
     elStatus.textContent = 'Transaction ID received - verifying with the issuer';
@@ -658,17 +687,32 @@ Every product, build and byte here is the owner's work. Automated access is refu
   document.getElementById('claim-tx').addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter') { ev.preventDefault(); claim(this.value); }
   });
+  var deviceField = document.getElementById('claim-device');
+  if (deviceField) deviceField.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); claim(document.getElementById('claim-tx').value); }
+  });
 
-  // A buyer arriving from PayPal already has the id in the link, so the page
-  // does the claim for them instead of asking them to copy it by hand.
-  prepareDevices();
+  // A buyer arriving from PayPal already has the order id in the link (PayPal
+  // appends token=<order id>&PayerID=<payer id> to our return_url), plus the
+  // product, plan and any device code the store forwarded. Claim it for them
+  // instead of asking them to copy the transaction id by hand.
   var input = document.getElementById('claim-tx');
-  if (tx) {
-    input.value = tx;
-    claim(tx);
-  } else {
-    say('Your transaction ID is at the top of the PayPal receipt email.', false);
-  }
+  if (tx) input.value = tx;
+  var deviceInput = document.getElementById('claim-device');
+  if (deviceInput && deviceCode) deviceInput.value = deviceCode;
+  prepareDevices().then(function () {
+    if (needLink || cancelled) return;
+    if (!tx) {
+      say('Your transaction ID is at the top of the PayPal receipt email.', false);
+      return;
+    }
+    if (bundleInfo || (deviceInput && deviceInput.value.trim())) {
+      claim(tx);
+    } else {
+      elStatus.textContent = 'Payment approved - enter your device code';
+      say("Your payment is approved. Enter the device code from the app's activation screen and press Get my files.", false);
+    }
+  });
 })();
 </script>
 <p style="margin:24px auto 40px;max-width:760px;text-align:center;font-size:12px;opacity:.65">
