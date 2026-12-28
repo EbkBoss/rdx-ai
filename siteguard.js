@@ -322,6 +322,257 @@
     return issuerPromise;
   }
 
+  /* --------------------------------------------------- subscription gate */
+  /* Every product surface carries data-sub-gate on <html>. Until a valid
+     GHVST subscription licence is verified with the live issuer, the
+     product content ([data-sub-gate-content]) stays hidden and a lock
+     panel is shown instead. A verified licence is remembered on this
+     browser (localStorage key 'ghvst.subscription.v1') and re-checked
+     with the issuer when reachable. The buyer routes (receipt.html,
+     update.html, keys.html) are never gated. The store page accepts
+     ?subscribe=1 as the public subscription plan view so a new buyer
+     can still reach checkout. */
+  var SUB_KEY = 'ghvst.subscription.v1';
+  var SUB_SCRIPT_SRC = '';
+  try { SUB_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || ''; } catch (e) {}
+
+  function subUrl(name) {
+    try {
+      if (SUB_SCRIPT_SRC) return new URL(name, SUB_SCRIPT_SRC).href;
+    } catch (e) {}
+    return name;
+  }
+  function subRead() {
+    try {
+      var raw = window.localStorage.getItem(SUB_KEY);
+      if (!raw) return null;
+      var rec = JSON.parse(raw);
+      if (!rec || typeof rec.key !== 'string' || !/^GVST[13]\./.test(rec.key)) return null;
+      var exp = Number(rec.expiresAt || 0);
+      if (exp > 0 && exp * 1000 <= Date.now()) return null;
+      return rec;
+    } catch (e) { return null; }
+  }
+  function subWrite(rec) {
+    try { window.localStorage.setItem(SUB_KEY, JSON.stringify(rec)); } catch (e) {}
+  }
+  function subClear() {
+    try { window.localStorage.removeItem(SUB_KEY); } catch (e) {}
+  }
+  function subCss() {
+    return 'html.sub-gate-locked [data-sub-gate-content]{display:none!important}' +
+      '#sub-gate{position:fixed;inset:0;z-index:2147483000;overflow:auto;display:grid;place-items:center;padding:24px;' +
+      'background:radial-gradient(900px 520px at 50% -10%,rgba(124,58,237,.26),transparent 62%),#08050f;color:#f4efff;' +
+      'font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}' +
+      '#sub-gate .sg-card{width:min(560px,100%);border:1px solid #2a1f3d;border-radius:22px;padding:26px;' +
+      'background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 30px 90px rgba(0,0,0,.55)}' +
+      '#sub-gate .sg-kicker{color:#67e8f9;font:700 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}' +
+      '#sub-gate h2{margin:10px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em}' +
+      '#sub-gate p{margin:0 0 12px;color:#c9bde0;font-size:14.5px}' +
+      '#sub-gate .sg-row{display:flex;gap:8px;margin:14px 0 6px}' +
+      '#sub-gate input{flex:1;min-width:0;background:#0b0713;border:1px solid #2a1f3d;border-radius:11px;color:#f4efff;padding:12px;font:13px ui-monospace,Consolas,monospace}' +
+      '#sub-gate button.go{border:0;border-radius:11px;padding:12px 16px;font:700 13px "Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#f8d07c,#e8b84f);color:#201603;cursor:pointer}' +
+      '#sub-gate button.go[disabled]{opacity:.6;cursor:progress}' +
+      '#sub-gate .sg-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}' +
+      '#sub-gate .sg-links a,#sub-gate .sg-links button{font-size:13px;color:#c4b5fd;text-decoration:none;border:1px solid #2a1f3d;border-radius:999px;padding:8px 12px;background:rgba(255,255,255,.03)}' +
+      '#sub-gate .sg-links button{cursor:pointer;font-family:inherit}' +
+      '#sub-gate .sg-status{min-height:20px;font-size:13px;margin:4px 0 0}' +
+      '#sub-gate .sg-foot{margin-top:14px;font-size:12px;color:#8f82ad}' +
+      'html.sub-gate-unlocked .curtain{opacity:0!important;transform:translateX(0)!important;transition:opacity .5s ease;pointer-events:none!important}' +
+      'html.sub-gate-unlocked #sovereign-showroom .app-icon img,html.sub-gate-unlocked .shot img{filter:none!important;transform:none!important}' +
+      'html.sub-gate-unlocked .reveal-seal,html.sub-gate-unlocked .seal{display:none!important}';
+  }
+  function subStyle() {
+    if (document.getElementById('sub-gate-style')) return;
+    var st = document.createElement('style');
+    st.id = 'sub-gate-style';
+    st.textContent = subCss();
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function subSetStatus(node, text, bad) {
+    if (!node) return;
+    node.textContent = text;
+    node.style.color = bad ? '#ff9c9c' : '#6ee7b7';
+  }
+  function subApplyUnlock() {
+    var html = document.documentElement;
+    html.classList.remove('sub-gate-locked');
+    html.classList.add('sub-gate-unlocked');
+    var panel = document.getElementById('sub-gate');
+    if (panel && panel.parentNode) panel.parentNode.removeChild(panel);
+  }
+  function subLock() {
+    var html = document.documentElement;
+    html.classList.remove('sub-gate-unlocked');
+    html.classList.add('sub-gate-locked');
+    subOverlay();
+  }
+  function subOverlay() {
+    if (document.getElementById('sub-gate')) return;
+    var page = document.documentElement.getAttribute('data-sub-gate') || '';
+    var panel = document.createElement('div');
+    panel.id = 'sub-gate';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'sub-gate-title');
+    var card = document.createElement('div');
+    card.className = 'sg-card';
+    var kicker = document.createElement('div');
+    kicker.className = 'sg-kicker';
+    kicker.textContent = 'GHVST \u00b7 SUBSCRIBERS ONLY';
+    var title = document.createElement('h2');
+    title.id = 'sub-gate-title';
+    title.textContent = 'Hidden behind your subscription.';
+    var copy = document.createElement('p');
+    copy.textContent = 'Every GHVST product is a paid monthly or annual subscription. Enter the licence key from your subscription to unlock the product collection on this browser.';
+    var row = document.createElement('div');
+    row.className = 'sg-row';
+    var input = document.createElement('input');
+    input.id = 'sub-gate-key';
+    input.type = 'password';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'GVST3...';
+    input.setAttribute('aria-label', 'GHVST subscription licence key');
+    var button = document.createElement('button');
+    button.className = 'go';
+    button.type = 'button';
+    button.id = 'sub-gate-verify';
+    button.textContent = 'Unlock';
+    row.appendChild(input);
+    row.appendChild(button);
+    var status = document.createElement('p');
+    status.className = 'sg-status';
+    status.id = 'sub-gate-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    var links = document.createElement('div');
+    links.className = 'sg-links';
+    var plans = document.createElement('a');
+    plans.id = 'sub-gate-plans';
+    plans.href = subUrl('store.html') + '?subscribe=1';
+    plans.textContent = page === 'store' ? 'View subscription plans & checkout' : 'See plans & subscribe';
+    var claim = document.createElement('a');
+    claim.href = subUrl('receipt.html');
+    claim.textContent = 'Already paid? Claim your key';
+    var home = document.createElement('a');
+    home.href = subUrl('index.html');
+    home.textContent = 'Home';
+    links.appendChild(plans);
+    links.appendChild(claim);
+    links.appendChild(home);
+    var foot = document.createElement('p');
+    foot.className = 'sg-foot';
+    foot.textContent = 'Your key is checked with the live issuer and remembered on this browser until the subscription term ends. It is never sent anywhere else.';
+    card.appendChild(kicker);
+    card.appendChild(title);
+    card.appendChild(copy);
+    card.appendChild(row);
+    card.appendChild(status);
+    card.appendChild(links);
+    card.appendChild(foot);
+    panel.appendChild(card);
+    (document.body || document.documentElement).appendChild(panel);
+
+    function submit() {
+      var key = String(input.value || '').trim();
+      if (key.indexOf('GVST3.') !== 0 && key.indexOf('GVST1.') !== 0) {
+        subSetStatus(status, 'Paste the complete GVST3 or GVST1 subscription key.', true);
+        return;
+      }
+      button.disabled = true;
+      subSetStatus(status, 'Checking the key with the live issuer...', false);
+      findIssuer().then(function (base) {
+        if (!base) throw new Error('The licence issuer is unavailable. Try again shortly.');
+        return fetch(base + '/update', {
+          method: 'POST', mode: 'cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ license: key })
+        });
+      }).then(function (response) {
+        return response.json().catch(function () {
+          return { ok: false, reason: 'The issuer returned an unreadable answer.' };
+        }).then(function (payload) {
+          if (!response.ok || !payload || payload.ok !== true) {
+            throw new Error((payload && payload.reason) || 'That key was not accepted.');
+          }
+          var rec = {
+            key: key,
+            product: payload.product || '',
+            productName: payload.productName || '',
+            licenseId: payload.licenseId || '',
+            expiresAt: Number(payload.expiresAt || 0),
+            verifiedAt: Math.floor(Date.now() / 1000)
+          };
+          subWrite(rec);
+          subApplyUnlock();
+        });
+      }).catch(function (error) {
+        subSetStatus(status, (error && error.message) ? error.message : 'Verification failed. Try again.', true);
+      }).then(function () { button.disabled = false; });
+    }
+    button.addEventListener('click', submit);
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); submit(); }
+    });
+    try { input.focus(); } catch (e) {}
+  }
+  function subRevalidate(rec) {
+    findIssuer().then(function (base) {
+      if (!base) return null;
+      return fetch(base + '/update', {
+        method: 'POST', mode: 'cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ license: rec.key })
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (p) {
+          return { status: r.status, ok: r.ok, payload: p };
+        });
+      });
+    }).then(function (res) {
+      if (!res) return;
+      var p = res.payload;
+      if (res.ok && p && p.ok === true) {
+        subWrite({
+          key: rec.key,
+          product: p.product || rec.product || '',
+          productName: p.productName || rec.productName || '',
+          licenseId: p.licenseId || rec.licenseId || '',
+          expiresAt: Number(p.expiresAt || rec.expiresAt || 0),
+          verifiedAt: Math.floor(Date.now() / 1000)
+        });
+        return;
+      }
+      if (p && p.ok === false && (res.status === 400 || res.status === 401 || res.status === 403 ||
+          res.status === 404 || res.status === 409)) {
+        subClear();
+        if (document.body) subLock();
+      }
+    }).catch(function () {});
+  }
+  function subInit() {
+    var html = document.documentElement;
+    var page = html.getAttribute('data-sub-gate');
+    if (!page) return;
+    subStyle();
+    var rec = subRead();
+    var preview = page === 'store' && /(?:^|[?&])subscribe=1(?:&|$)/.test(window.location.search || '');
+    if (rec) {
+      html.classList.add('sub-gate-unlocked');
+    } else if (!preview) {
+      html.classList.add('sub-gate-locked');
+    }
+    function ready() {
+      if (!rec && !preview) subOverlay();
+      if (rec) subRevalidate(rec);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', ready);
+    } else {
+      ready();
+    }
+  }
+
   /* ------------------------------------------------------------ visit log */
   /* Silent. A visitor never sees it, a crawler never blocks on it, and a
      failure here never breaks the page. */
@@ -362,6 +613,7 @@
   if (isAgent(uaString())) {
     wall();
   } else {
+    subInit();
     track(document.documentElement.getAttribute('data-page') ||
           (window.location.pathname || '').replace(/\/+$/, '') || '/');
   }
