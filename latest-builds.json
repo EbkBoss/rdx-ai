@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:15:27Z",
+  "generatedAt": "2026-12-30T06:33:21Z",
   "source": "release_assets.json + catalog.json (release_truth.py)",
   "products": [
     {
@@ -88,8 +88,8 @@
       "files": [
         {
           "name": "MVRK_Studio_1.1.0_win-x64.zip",
-          "bytes": 2329902,
-          "sha256": "89be725fa631b2cbd185a70fad22b23dadd15707560b0bdfc7bc74d752f4ae3b",
+          "bytes": 4765778,
+          "sha256": "cf713f5ac469bdff570c07c9193e433b60990bb37170e553ff4ed76ca007e9d5",
           "abi": "Windows x64",
           "recommended": true,
           "delivery": "licensed-issuer-ticket"
