@@ -16,6 +16,7 @@ color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;-webkit-user-sel
 .wrap{max-width:1160px;margin:0 auto;padding:40px 20px 70px}
 .ban{border:1px solid #4a1d2c;background:rgba(158,22,53,.10);color:#ffb4c0;border-radius:12px;padding:12px 16px;font-size:12px;margin-bottom:26px}
 .kicker{color:var(--muted);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.lede{color:var(--muted);font-size:14px;margin:0 0 14px}
 h1{font-size:clamp(28px,5vw,40px);margin:10px 0 6px;letter-spacing:-.02em}
 .nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px;font-size:13px}.nav a{color:var(--vio);text-decoration:none}
 .sect{margin-top:26px}.sect-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
@@ -52,10 +53,10 @@ body.curtain-unlocked .seal{display:none}
 <body>
 <div class="wrap">
 <div class="ban">NO REVERSE ENGINEERING &middot; NO SCRAPING &middot; NO AGENT TRAFFIC.</div>
-<nav class="nav"><a href="index.html">GHVST</a><a href="store.html">Store</a><a href="update.html">Buyer downloads</a><a href="receipt.html">Claim after paying</a></nav>
+<nav class="nav"><a href="index.html">GHVST</a><a href="store.html">Store</a><a href="apk-store.html">APK Store</a><a href="mods.html">Mods</a><a href="update.html">Buyer downloads</a><a href="receipt.html">Claim after paying</a></nav>
 <div class="kicker">GHVST Mods</div>
 <h1>Rent. Never owned.</h1>
-    <section class="sect"><h2 class="sect-h">Exclusive mods</h2><div class="grid" data-sub-gate-content>
+    <section class="sect" id="apk-store"><h2 class="sect-h">APK Store &middot; Exclusive mods &middot; $5 monthly</h2><p class="lede">Separate APK store. Exclusive mods only. $5 a month each.</p><div class="grid" data-sub-gate-content>
       <article class="mod" id="mod-ghvst-mod-he">
         <div class="shot">
           <img src="assets/mods/ghvst-mod-he.png" alt="" loading="lazy" decoding="async">
@@ -65,8 +66,8 @@ body.curtain-unlocked .seal{display:none}
         <div class="body">
           <div class="game">Heroes Evolved &middot; MAPHACK + NO-CD</div>
           <h3>Heroes Evolved - GHVST Edition</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="30">$30 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="annual" data-amount="299">$299 Annual</button></div>
-          <a class="claim" href="receipt.html?product=heroes-evolved&plan=monthly&amount=30">Claim after paying</a>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=heroes-evolved&plan=monthly&amount=5">Claim after paying</a>
         </div>
       </article>
       <article class="mod" id="mod-bvrner">
@@ -78,8 +79,8 @@ body.curtain-unlocked .seal{display:none}
         <div class="body">
           <div class="game">Android Container &middot; PAID</div>
           <h3>Bvrner — Android Container</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="bvrner" data-order-plan="monthly" data-amount="20">$20 Monthly</button><button class="sub" type="button" data-order-product="bvrner" data-order-plan="annual" data-amount="199">$199 Annual</button></div>
-          <a class="claim" href="receipt.html?product=bvrner&plan=monthly&amount=20">Claim after paying</a>
+          <div class="buy"><button class="sub" type="button" data-order-product="bvrner" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=bvrner&plan=monthly&amount=5">Claim after paying</a>
         </div>
       </article>
       <article class="mod" id="mod-nvsty-mod">
@@ -91,8 +92,49 @@ body.curtain-unlocked .seal{display:none}
         <div class="body">
           <div class="game">Android Store &middot; PAID</div>
           <h3>Nvsty Mod — On-the-fly Mod Store</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="nvsty-mod" data-order-plan="monthly" data-amount="20">$20 Monthly</button><button class="sub" type="button" data-order-product="nvsty-mod" data-order-plan="annual" data-amount="199">$199 Annual</button></div>
-          <a class="claim" href="receipt.html?product=nvsty-mod&plan=monthly&amount=20">Claim after paying</a>
+          <div class="buy"><button class="sub" type="button" data-order-product="nvsty-mod" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=nvsty-mod&plan=monthly&amount=5">Claim after paying</a>
+        </div>
+      </article>
+</div></section>
+<section class="sect"><h2 class="sect-h">Game mods</h2><div class="grid" data-sub-gate-content>
+      <article class="mod" id="mod-ghvst-mod-we">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-we.png" alt="" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">Wrestling Empire &middot; FULL MOD</div>
+          <h3>Wrestling Empire - GHVST Mod Menu</h3>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=wrestling-empire&plan=monthly&amount=5">Claim after paying</a>
+        </div>
+      </article>
+      <article class="mod" id="mod-ghvst-mod-mlbb">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-mlbb.png" alt="" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">Mobile Legends: Bang Bang &middot; CAMERA + FPS</div>
+          <h3>Mobile Legends: Bang Bang - GHVST Mod Menu</h3>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=mobile-legends&plan=monthly&amount=5">Claim after paying</a>
+        </div>
+      </article>
+      <article class="mod" id="mod-ghvst-mod-madout2">
+        <div class="shot">
+          <img src="assets/mods/ghvst-mod-madout2.png" alt="" loading="lazy" decoding="async">
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
+        </div>
+        <div class="body">
+          <div class="game">MadOut2 &middot; BETA - CAMERA + FPS</div>
+          <h3>MadOut2 - GHVST Mod Menu (Beta)</h3>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
+          <a class="claim" href="receipt.html?product=madout2&plan=monthly&amount=5">Claim after paying</a>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-vpn-pc">
@@ -119,47 +161,6 @@ body.curtain-unlocked .seal{display:none}
           <h3>GHVST VPN - Android</h3>
           <div class="buy"><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="monthly" data-amount="20">$20 Monthly</button><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="annual" data-amount="199">$199 Annual</button></div>
           <a class="claim" href="receipt.html?product=ghvst-vpn-android&plan=monthly&amount=20">Claim after paying</a>
-        </div>
-      </article>
-</div></section>
-<section class="sect"><h2 class="sect-h">Game mods</h2><div class="grid" data-sub-gate-content>
-      <article class="mod" id="mod-ghvst-mod-we">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-we.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
-        <div class="body">
-          <div class="game">Wrestling Empire &middot; FULL MOD</div>
-          <h3>Wrestling Empire - GHVST Mod Menu</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="25">$25 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="annual" data-amount="249">$249 Annual</button></div>
-          <a class="claim" href="receipt.html?product=wrestling-empire&plan=monthly&amount=25">Claim after paying</a>
-        </div>
-      </article>
-      <article class="mod" id="mod-ghvst-mod-mlbb">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-mlbb.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
-        <div class="body">
-          <div class="game">Mobile Legends: Bang Bang &middot; CAMERA + FPS</div>
-          <h3>Mobile Legends: Bang Bang - GHVST Mod Menu</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="20">$20 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="annual" data-amount="199">$199 Annual</button></div>
-          <a class="claim" href="receipt.html?product=mobile-legends&plan=monthly&amount=20">Claim after paying</a>
-        </div>
-      </article>
-      <article class="mod" id="mod-ghvst-mod-madout2">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-madout2.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
-        <div class="body">
-          <div class="game">MadOut2 &middot; BETA - CAMERA + FPS</div>
-          <h3>MadOut2 - GHVST Mod Menu (Beta)</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="15">$15 Monthly</button><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="annual" data-amount="149">$149 Annual</button></div>
-          <a class="claim" href="receipt.html?product=madout2&plan=monthly&amount=15">Claim after paying</a>
         </div>
       </article>
 </div></section>

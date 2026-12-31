@@ -37,6 +37,9 @@
   .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:700;
        font-size:14px;background:var(--gold);color:#1a1206;border:1px solid transparent;cursor:pointer}
   .btn:hover{filter:brightness(1.08)}
+  button.btn{border:0;font-family:inherit;font-size:14px;line-height:inherit}
+  .btn.alt{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line);font-size:12.5px;padding:7px 12px;vertical-align:middle;margin-left:8px}
+  .sect-h{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px;font-weight:800}
   .tiers{margin-top:14px}
   .tier{margin-bottom:12px}
   .tier-h{font-weight:700;color:var(--violet)}
@@ -50,11 +53,6 @@
   <div class="kicker">STORE</div>
   <h1>Plans and <span class="em">prices.</span></h1>
   <p class="note" style="max-width:720px">Rent only. No free tier. No lifetime.</p>
-
-  <div class="prod" id="p-Mods">
-  <h3>Mods</h3>
-  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Mods</div><div class="sub">Monthly or annual</div></div><div class="plan-acts"><a class="btn" href="mods.html">Mods store</a></div></li></ul>
-</div>
 
   <div class="grid">
 <article class="prod" id="p-GhvstBrowserAndroid">
@@ -128,7 +126,90 @@
 </article>
   </div>
 
-  <div class="foot"><a href="policy.html">Policy</a> &middot; <a href="receipt.html">Activate</a></div>
+  <h2 class="sect-h" id="apk-store">APK Store &middot; Exclusive mods &middot; $5 monthly <a class="btn alt" href="apk-store.html">Open APK Store</a></h2>
+<div class="grid mods">
+<article class="prod mod" id="mod-ghvst-mod-he">
+  <h3>Heroes Evolved - GHVST Edition</h3>
+  <p class="sub">Heroes Evolved</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=heroes-evolved&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-bvrner">
+  <h3>Bvrner — Android Container</h3>
+  <p class="sub">Android Container</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="bvrner" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=bvrner&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-nvsty-mod">
+  <h3>Nvsty Mod — On-the-fly Mod Store</h3>
+  <p class="sub">Android Store</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="nvsty-mod" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=nvsty-mod&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
 </div>
+<h2 class="sect-h">More mods</h2>
+<div class="grid mods">
+<article class="prod mod" id="mod-ghvst-mod-we">
+  <h3>Wrestling Empire - GHVST Mod Menu</h3>
+  <p class="sub">Wrestling Empire</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=wrestling-empire&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-ghvst-mod-mlbb">
+  <h3>Mobile Legends: Bang Bang - GHVST Mod Menu</h3>
+  <p class="sub">Mobile Legends: Bang Bang</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=mobile-legends&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-ghvst-mod-madout2">
+  <h3>MadOut2 - GHVST Mod Menu (Beta)</h3>
+  <p class="sub">MadOut2</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$5</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="5">Pay $5</button><a class="btn alt" href="receipt.html?product=madout2&plan=monthly&amount=5">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-ghvst-vpn-pc">
+  <h3>GHVST VPN - PC</h3>
+  <p class="sub">GHVST VPN</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$25</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="monthly" data-amount="25">Pay $25</button><a class="btn alt" href="receipt.html?product=ghvst-vpn-pc&plan=monthly&amount=25">Claim</a></div></li><li class="plan"><div class="plan-main"><div class="plan-name">Annual</div><div class="sub">365 days</div></div><div class="plan-price">$249</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="annual" data-amount="249">Pay $249</button><a class="btn alt" href="receipt.html?product=ghvst-vpn-pc&plan=annual&amount=249">Claim</a></div></li></ul>
+</article>
+<article class="prod mod" id="mod-ghvst-vpn-android">
+  <h3>GHVST VPN - Android</h3>
+  <p class="sub">GHVST VPN</p>
+  <ul class="plans"><li class="plan"><div class="plan-main"><div class="plan-name">Monthly</div><div class="sub">30 days</div></div><div class="plan-price">$20</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-vpn-android" data-order-plan="monthly" data-amount="20">Pay $20</button><a class="btn alt" href="receipt.html?product=ghvst-vpn-android&plan=monthly&amount=20">Claim</a></div></li><li class="plan"><div class="plan-main"><div class="plan-name">Annual</div><div class="sub">365 days</div></div><div class="plan-price">$199</div><div class="plan-acts"><button class="btn" type="button" data-order-product="ghvst-vpn-android" data-order-plan="annual" data-amount="199">Pay $199</button><a class="btn alt" href="receipt.html?product=ghvst-vpn-android&plan=annual&amount=199">Claim</a></div></li></ul>
+</article>
+</div>
+
+  <div class="foot"><a href="index.html">Home</a> &middot; <a href="apk-store.html">APK Store</a> &middot; <a href="mods.html">Mods</a> &middot; <a href="policy.html">Policy</a> &middot; <a href="receipt.html">Activate</a></div>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-order-product]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var product=button.getAttribute('data-order-product');
+      var plan=button.getAttribute('data-order-plan');
+      var amount=button.getAttribute('data-amount')||'';
+      if(!window.GHVST_GUARD||!window.GHVST_GUARD.findIssuer){window.alert('The secure issuer route could not start. Try again shortly.');return;}
+      var storageKey='ghvst_device_code:'+product;
+      var saved='';
+      try { saved=window.localStorage.getItem(storageKey)||''; } catch(e) {}
+      var answer=window.prompt("Device code for "+product+" ($"+amount+" "+plan+"). Paste the code from the app's activation screen. Leave it blank if you do not have it yet and enter it on the receipt page after paying.", saved);
+      if(answer===null) return;
+      var device=(answer||'').trim();
+      try { if(device) window.localStorage.setItem(storageKey,device); } catch(e) {}
+      button.disabled=true;
+      window.GHVST_GUARD.findIssuer().then(function(base){
+        if(!base) throw new Error('The payment route is unavailable. Try again shortly.');
+        return fetch(base+'/paypal/order?product='+encodeURIComponent(product)+'&plan='+encodeURIComponent(plan)+(device?'&device='+encodeURIComponent(device):'')+'&format=json',{method:'GET',mode:'cors'});
+      }).then(function(response){
+        return response.json().catch(function(){return {ok:false};}).then(function(payload){
+          if(!response.ok||!payload||payload.ok!==true) throw new Error((payload&&payload.reason)||'The payment could not be started.');
+          if(payload.approve_url){window.location.href=payload.approve_url;return;}
+          throw new Error('PayPal returned no approval page.');
+        });
+      }).catch(function(error){
+        button.disabled=false;
+        window.alert((error&&error.message?error.message:'The payment could not be started.')+
+          ' Nothing is charged until you approve the amount on PayPal.');
+      });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
