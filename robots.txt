@@ -1,170 +1,45 @@
-# GHVST storefront - https://ebkboss.github.io/rdx-ai/
-#
-# People AND AI answer engines are welcome on the public pages: this is a shop,
-# and buyers ask AI assistants "is there an AI for Android?" before they arrive.
-# What an AI may read here is exactly what a person may read: product names,
-# what each product does, and the price. There are no builds, keys, source files
-# or internal details anywhere in this tree to take.
-#
-# This file is a crawler POLICY, not a security control. Licences, downloads and
-# the issuer are gated server-side, not by this file.
+# GHVST - no automated access.
+User-agent: *
+Disallow: /
 
-Sitemap: https://ebkboss.github.io/rdx-ai/sitemap.xml
-
-# ---- AI answer engines and assistants: WELCOME on the public pages --------------
 User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
+Disallow: /
 
 User-agent: ChatGPT-User
-Allow: /
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: Claude-Web
-Allow: /
+Disallow: /
 
 User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: meta-externalagent
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: FacebookBot
-Allow: /
-
-User-agent: ImagesiftBot
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Diffbot
-Allow: /
+User-agent: PerplexityBot
+Disallow: /
 
 User-agent: CCBot
-Allow: /
-
-# ---- Ordinary search indexing stays open ----------------------------------------
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-User-agent: Bravebot
-Allow: /
-
-# ---- Reverse-engineering and traffic-capture tooling: NEVER ----------------------
-User-agent: rea-agents
 Disallow: /
 
-User-agent: rea
+User-agent: Bytespider
 Disallow: /
 
-User-agent: rea.tools
+User-agent: Amazonbot
 Disallow: /
 
-User-agent: ArchiveExplorer
+User-agent: Applebot-Extended
 Disallow: /
 
-User-agent: morluto
+User-agent: meta-externalagent
 Disallow: /
 
-User-agent: mitmproxy
+User-agent: cohere-ai
 Disallow: /
-
-User-agent: mitmweb
-Disallow: /
-
-User-agent: mitmdump
-Disallow: /
-
-User-agent: Charles
-Disallow: /
-
-User-agent: Fiddler
-Disallow: /
-
-User-agent: zaproxy
-Disallow: /
-
-User-agent: BurpSuite
-Disallow: /
-
-User-agent: httpcanary
-Disallow: /
-
-User-agent: pcapdroid
-Disallow: /
-
-User-agent: frida
-Disallow: /
-
-User-agent: jadx
-Disallow: /
-
-User-agent: apktool
-Disallow: /
-
-# ---- Unattended scrapers / SEO harvesters ---------------------------------------
-User-agent: Scrapy
-Disallow: /
-
-User-agent: SemrushBot
-Disallow: /
-
-User-agent: AhrefsBot
-Disallow: /
-
-User-agent: MJ12bot
-Disallow: /
-
-User-agent: DotBot
-Disallow: /
-
-User-agent: BLEXBot
-Disallow: /
-
-User-agent: DataForSeoBot
-Disallow: /
-
-User-agent: SeznamBot
-Disallow: /
-
-User-agent: ia_archiver
-Disallow: /
-
-# ---- Everything else: allowed, politely ------------------------------------------
-User-agent: *
-Crawl-delay: 10
