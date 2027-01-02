@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:05:17+00:00",
+  "generated_at": "2027-01-02T04:10:12+00:00",
   "issuer": "https://license.ghvst.dev",
   "issuer_live": "",
   "paypal_handle": "",
@@ -8,30 +8,30 @@
       "id": "GhvstTerminalAndroid",
       "slug": "ghvst-terminal",
       "name": "GHVST - the AI operator for your phone",
-      "note": "The complete GHVST product: every current capability, every feature released during the paid term, offline signed licence. One product, two subscription terms. No tiers.",
+      "note": "The complete GHVST product: every current capability, every feature released during the paid term, offline signed licence. Two subscription terms. Dvkt is available as a $7/mo add-on.",
       "app": "GHVST_TERMINAL",
       "plans": [
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 49.0,
+          "price": 12.0,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-32L636HAUVJF",
-          "monthly_equivalent": 49.0,
-          "default": false
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-WJGR44DE8GKH",
+          "monthly_equivalent": 12.0,
+          "default": true
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 449.0,
+          "price": 99.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-YV26U8NG4WPL",
-          "monthly_equivalent": 36.9041095890411,
-          "default": true
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-V3N9MQZYXCZA",
+          "monthly_equivalent": 8.136986301369863,
+          "default": false
         }
       ],
       "tiers": [],
@@ -47,23 +47,23 @@
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 29.0,
+          "price": 6.0,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-G9UQ3TKCZ7ZN",
-          "monthly_equivalent": 29.0,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-Y4YBLV8ESNS9",
+          "monthly_equivalent": 6.0,
           "default": true
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 249.0,
+          "price": 49.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-AR8RC9ADALCG",
-          "monthly_equivalent": 20.465753424657535,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-Q7M2PQ2YZC6E",
+          "monthly_equivalent": 4.027397260273973,
           "default": false
         }
       ],
@@ -80,23 +80,23 @@
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 39.0,
+          "price": 5.0,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-P47PTNUZCNCG",
-          "monthly_equivalent": 39.0,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-T4KYFA22NWQP",
+          "monthly_equivalent": 5.0,
           "default": true
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 349.0,
+          "price": 39.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-Y8KKW4NJ528V",
-          "monthly_equivalent": 28.684931506849317,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-G743LAS7J9TF",
+          "monthly_equivalent": 3.205479452054795,
           "default": false
         }
       ],
@@ -113,23 +113,23 @@
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 39.0,
+          "price": 4.99,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-D3BDDG2MHET2",
-          "monthly_equivalent": 39.0,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-29KALV4ZT8G7",
+          "monthly_equivalent": 4.99,
           "default": true
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 349.0,
+          "price": 19.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-HDULZRFYSNGM",
-          "monthly_equivalent": 28.684931506849317,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-YMNUVSCSRQKS",
+          "monthly_equivalent": 1.5616438356164384,
           "default": false
         }
       ],
@@ -146,23 +146,23 @@
         {
           "name": "monthly",
           "label": "Monthly",
-          "price": 29.0,
+          "price": 7.0,
           "days": 30,
           "term": "1 month",
           "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-TYCXBPKCQU4B",
-          "monthly_equivalent": 29.0,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-9V6TH8HL7XVW",
+          "monthly_equivalent": 7.0,
           "default": true
         },
         {
           "name": "annual",
           "label": "Annual",
-          "price": 249.0,
+          "price": 59.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-JXUBA5PJ98HX",
-          "monthly_equivalent": 20.465753424657535,
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-9QN73XSKNQAR",
+          "monthly_equivalent": 4.8493150684931505,
           "default": false
         }
       ],
@@ -172,31 +172,20 @@
     {
       "id": "GhvstDevKit",
       "slug": "devkit",
-      "name": "Dvkt - the on-device development workstation",
-      "note": "A REAL TERMINAL ON THE PHONE. App-private rootfs, toybox applet suite, installable packs, files + editor + terminal + package manager + agent bridge, survives reboot and alarms. It runs the whole developer workflow on a cheap Android phone with no laptop.",
+      "name": "Dvkt - the GHVST Terminal $7 add-on",
+      "note": "Dvkt is folded into GHVST Terminal as a $7/mo add-on: a real terminal on the phone, app-private rootfs, files + editor + package manager + agent bridge. Sold only as a monthly add-on.",
       "app": "GHVST_DEVKIT",
       "plans": [
         {
           "name": "monthly",
-          "label": "Monthly",
-          "price": 49.0,
+          "label": "Add-on monthly",
+          "price": 7.0,
           "days": 30,
           "term": "1 month",
-          "note": "30-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-4NY3LALKHUYE",
-          "monthly_equivalent": 49.0,
+          "note": "Dvkt add-on for GHVST Terminal - $7/mo, 30-day licence, renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-ZBA93VBLRL3F",
+          "monthly_equivalent": 7.0,
           "default": true
-        },
-        {
-          "name": "annual",
-          "label": "Annual",
-          "price": 449.0,
-          "days": 365,
-          "term": "12 months",
-          "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-AZ9JRLKY4UEG",
-          "monthly_equivalent": 36.9041095890411,
-          "default": false
         }
       ],
       "tiers": [],
@@ -206,93 +195,20 @@
       "id": "rdx-workspace",
       "slug": "rdx-workspace",
       "name": "GHVST Workspace - the AI engineering cockpit for Windows",
-      "note": "The Windows engineering cockpit: an OS-sandboxed agent, local model support, a local semantic index, and an OFFLINE licence with no account, no server and no phone-home. Four subscription tiers. Standard is one machine. MYTHIC is the highest individual tier and includes every release during the paid subscription term. Pro is three machines with priority support. Enterprise is a site licence on your own infrastructure.",
+      "note": "The Windows engineering cockpit: an OS-sandboxed agent, local model support, a local semantic index, and an OFFLINE licence with no account, no server and no phone-home. One product, two subscription terms plus a 7-day $1 starter.",
       "app": "RDX_DESKTOP",
-      "plans": [],
-      "tiers": [
-        {
-          "id": "standard",
-          "label": "GHVST Workspace Standard",
-          "capabilities": "the full desktop cockpit on 1 machine",
-          "plans": [
-            {
-              "name": "monthly",
-              "label": "Monthly",
-              "price": 49.0,
-              "days": 30,
-              "term": "1 month",
-              "note": "30 days - the low-cost way in - 30-day licence, renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/PLB-5EARZMMNV8NK"
-            },
-            {
-              "name": "annual",
-              "label": "Annual",
-              "price": 399.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "one payment, one year of every release - 365-day licence, renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/PLB-3K3GAJ6YABEG"
-            }
-          ]
-        },
-        {
-          "id": "mythic",
-          "label": "GHVST Workspace MYTHIC",
-          "capabilities": "everything in Standard for the paid subscription term, plus every release included during that term",
-          "plans": [
-            {
-              "name": "annual",
-              "label": "Annual",
-              "price": 1499.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "365-day licence - renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/PLB-JDSAXVQTDQDD"
-            }
-          ]
-        },
-        {
-          "id": "pro",
-          "label": "GHVST Workspace Pro",
-          "capabilities": "Standard plus 3 machines, priority support and every new release for the term",
-          "plans": [
-            {
-              "name": "annual",
-              "label": "Pro annual",
-              "price": 2499.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "3 machines, priority support, every release for a year - 365-day licence, renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/PLB-3FC3MQDMMG4Z"
-            }
-          ]
-        },
-        {
-          "id": "enterprise",
-          "label": "GHVST Workspace Enterprise",
-          "capabilities": "site licence on the customer's own infrastructure, named support, source escrow on request",
-          "plans": [
-            {
-              "name": "annual",
-              "label": "Enterprise annual",
-              "price": 20000.0,
-              "days": 365,
-              "term": "12 months",
-              "note": "site licence on the customer's own infrastructure - priced by scope from $9,000 to $25,000, invoiced - 365-day licence, renew any time",
-              "paypal": "https://www.paypal.com/ncp/payment/PLB-6GNCMRVQBK6E"
-            }
-          ]
-        }
-      ],
-      "seats": {}
-    },
-    {
-      "id": "GhvstBrowserPC",
-      "slug": "ghvst-pc",
-      "name": "Vybzer for PC",
-      "note": "The Windows build of Ghvst Browser: the WebView2 engine, extension loading, the Accounts control centre and RoxVault inside it. One payment, one year, renews when you want it.",
-      "app": "GHVST_BROWSER_PC",
       "plans": [
+        {
+          "name": "monthly",
+          "label": "Monthly",
+          "price": 19.0,
+          "days": 30,
+          "term": "1 month",
+          "note": "30-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-8KP97DCBXFN9",
+          "monthly_equivalent": 19.0,
+          "default": true
+        },
         {
           "name": "annual",
           "label": "Annual",
@@ -300,9 +216,53 @@
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-MTGDU42UFW5P",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-NHWY3PZ6YTB2",
           "monthly_equivalent": 12.246575342465754,
+          "default": false
+        },
+        {
+          "name": "starter",
+          "label": "7-day starter",
+          "price": 1.0,
+          "days": 7,
+          "term": "7 days",
+          "note": "Try GHVST Workspace for 7 days for $1. One starter term, then renew at the normal price",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-SVL63WANE8AL",
+          "monthly_equivalent": 4.285714285714286,
+          "default": false
+        }
+      ],
+      "tiers": [],
+      "seats": {}
+    },
+    {
+      "id": "GhvstBrowserPC",
+      "slug": "ghvst-pc",
+      "name": "Vybzer for PC",
+      "note": "The Windows build of Ghvst Browser: the WebView2 engine, extension loading, the Accounts control centre and RoxVault inside it. $9/mo, or bundled.",
+      "app": "GHVST_BROWSER_PC",
+      "plans": [
+        {
+          "name": "monthly",
+          "label": "Monthly",
+          "price": 9.0,
+          "days": 30,
+          "term": "1 month",
+          "note": "30-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-5ZSU9CPDBQN8",
+          "monthly_equivalent": 9.0,
           "default": true
+        },
+        {
+          "name": "annual",
+          "label": "Annual",
+          "price": 49.0,
+          "days": 365,
+          "term": "12 months",
+          "note": "365-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-S2KXV9Q67WD2",
+          "monthly_equivalent": 4.027397260273973,
+          "default": false
         }
       ],
       "tiers": [],
@@ -312,19 +272,30 @@
       "id": "MVRKStudio",
       "slug": "mvrk",
       "name": "MVRK Studio",
-      "note": "The creation suite: the motion, audio and assembly pipeline behind the animations. One payment, one year, renews when you want it.",
+      "note": "The creation suite: the motion, audio and assembly pipeline behind the animations. Monthly or annual subscription.",
       "app": "MVRK",
       "plans": [
         {
+          "name": "monthly",
+          "label": "Monthly",
+          "price": 8.0,
+          "days": 30,
+          "term": "1 month",
+          "note": "30-day licence - renew any time",
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-VQ6N9EYSPRGH",
+          "monthly_equivalent": 8.0,
+          "default": true
+        },
+        {
           "name": "annual",
           "label": "Annual",
-          "price": 99.0,
+          "price": 79.0,
           "days": 365,
           "term": "12 months",
           "note": "365-day licence - renew any time",
-          "paypal": "https://www.paypal.com/ncp/payment/PLB-AWCZB9CQ3DJU",
-          "monthly_equivalent": 8.136986301369863,
-          "default": true
+          "paypal": "https://www.paypal.com/ncp/payment/PLB-EVPZKQ9ZYTNY",
+          "monthly_equivalent": 6.493150684931507,
+          "default": false
         }
       ],
       "tiers": [],

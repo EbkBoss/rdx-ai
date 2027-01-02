@@ -238,11 +238,6 @@ Every product, build and byte here is the owner's work. Automated access is refu
     'capture': 'GHVST Capture',
     'devkit': 'GHVST DevKit',
     'rdx-workspace': 'GHVST Workspace — the AI engineering cockpit for Windows',
-    'workspace-pro': 'GHVST Workspace — PRO',
-    'workspace-vip': 'GHVST Workspace — VIP',
-    'workspace-titan': 'GHVST Workspace — TITAN',
-    'workspace-phantom': 'GHVST — PHANTOM',
-    'workspace-mythic': 'GHVST — MYTHIC',
     // THE CATALOGUE IDS TOO. The delivery cards link here with the catalogue id
     // (that is the id the licence engine keys on), so a buyer who arrives from
     // one of those cards must still see a human name - never "GhvstDevKit".
@@ -286,17 +281,10 @@ Every product, build and byte here is the owner's work. Automated access is refu
     '30days': '30 days'
   };
 
-  // The TIER is the capability set, and it goes into the signed licence. Two tiers can
-  // cost the same, so the amount alone never says which one was bought - the order
-  // message has to say it or the seller has to guess.
+  // Tiers were dropped from the catalogue: every product is one flat edition.
+  // The tier label is kept only for legacy licences that still carry "standard".
   var TIER_NAMES = {
-    'pro': 'PRO',
-    'vip': 'VIP',
-    'titan': 'TITAN',
-    'phantom': 'PHANTOM',
-    'mythic': 'MYTHIC',
-    'standard': 'Standard',
-    'enterprise': 'Enterprise'
+    'standard': 'Standard'
   };
 
   var elProduct = document.getElementById('r-product');
