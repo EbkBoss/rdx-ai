@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="index,follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk register - GHVST store</title>
+<meta name="description" content="Risk register for every GHVST product and mod: takedown, account ban, chargeback and payment-processor exposure, with the payment rail each SKU uses.">
+<link rel="icon" href="assets/ghvst-logo-64.png">
+<style>
+  :root{--bg:#08050f;--panel:#120d1d;--line:#2a1f3d;--text:#f4efff;--muted:#a394c4;
+        --gold:#f6c76a;--violet:#c4b5fd;--green:#6ee7b7;--red:#ff8a8a}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.7}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 22px 80px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:19px;margin:34px 0 10px;color:var(--violet)}
+  p,li{color:var(--muted)}
+  li b{color:var(--text)}
+  .card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .callout{border:1px solid var(--line);background:var(--panel);border-left:3px solid var(--gold);padding:16px 20px;border-radius:10px;margin:18px 0}
+  a{color:var(--green)}
+  .foot{color:var(--muted);font-size:13px;margin-top:42px;border-top:1px solid var(--line);padding-top:18px}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+  .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+  .tbl th{color:var(--violet);font-weight:600}
+  .tbl td:first-child{color:var(--text)}
+  .low{color:var(--green);font-weight:600}
+  .med{color:var(--gold);font-weight:600}
+  .high{color:var(--red);font-weight:600}
+  .crit{color:var(--red);font-weight:700}
+  .tblwrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">GHVST store</div>
+  <h1>Risk register</h1>
+  <p>Every product and mod in the store is graded on four risks. The grades below are the same ones we use internally to decide how each SKU is sold and which payment rail carries it.</p>
+
+  <div class="callout">
+    <b>Four axes.</b> <b>Takedown</b> - platform or IP complaint against the listing. <b>Ban</b> - risk to your game account or platform integrity. <b>Chargeback</b> - refund or dispute exposure. <b>Processor</b> - payment-processor exposure (acceptable-use rules). Grades: <span class="low">LOW</span> / <span class="med">MED</span> / <span class="high">HIGH</span> / <span class="crit">CRITICAL</span>.
+  </div>
+
+  <h2>Payment rails</h2>
+  <ul>
+    <li><b>Clean utilities</b> (Terminal, Vybzer, Workspace, Cvpt, Dvkt and the rest of the low-risk SKUs) are sold through PayPal.</li>
+    <li><b>Mods, executors and other high-risk SKUs</b> (Heroes Evolved, ULTIMATE MAX, Mobile Legends, Wrestling Empire, MadOut2, Bvrner, Nvsty, ModsPass, MVRK Studio) are routed to a separate merchant-of-record rail so one acceptable-use report cannot take down the clean products.</li>
+    <li><b>Current status:</b> the merchant-of-record rail is not live yet. Until it is enabled, the high-risk SKUs stay on PayPal with the disclosure on this page and on each product card.</li>
+    <li><b>RoxVault</b> stays on PayPal with an explicit account-switching and terms disclosure on its page.</li>
+  </ul>
+
+  <h2>Grades by SKU</h2>
+  <div class="tblwrap">
+  <table class="tbl">
+    <thead>
+      <tr><th>SKU</th><th>Takedown</th><th>Ban</th><th>Chargeback</th><th>Processor</th><th>Rail</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GHVST Terminal (Android)</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Own code, no third-party IP. Dvkt is a $7 add-on to Terminal.</td></tr>
+      <tr><td>Vybzer (Android)</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Browser with local AI. Own code.</td></tr>
+      <tr><td>Vybzer PC</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Browser with local AI. Own code.</td></tr>
+      <tr><td>GHVST Workspace</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Developer cockpit. Own code.</td></tr>
+      <tr><td>Cvpt (Capture)</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>On-device capture and production engine. Own code.</td></tr>
+      <tr><td>Dvkt ($7 add-on)</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Dev workstation add-on; folded into Terminal at $7.</td></tr>
+      <tr><td>RoxVault</td><td class="med">MED</td><td class="med">MED</td><td class="low">LOW</td><td class="med">MED</td><td>PayPal with disclosure</td><td>Account manager with account switching. Read the terms and ban disclosure on its page.</td></tr>
+      <tr><td>Sovereign Messenger</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Clean messenger. Not on the front page; its page stays live.</td></tr>
+      <tr><td>GHVST VPN - PC</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Commodity VPN. Not on the front page; its page stays live.</td></tr>
+      <tr><td>GHVST VPN - Android</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td class="low">LOW</td><td>PayPal</td><td>Commodity VPN. Not on the front page; its page stays live.</td></tr>
+      <tr><td>MVRK Studio</td><td class="med">MED</td><td class="high">HIGH</td><td class="med">MED</td><td class="high">HIGH</td><td>Merchant of record</td><td>Game executor. Platform terms and anti-cheat exposure; routed to the merchant-of-record rail.</td></tr>
+      <tr><td>Wrestling Empire - GHVST Mod Menu</td><td class="med">MED</td><td class="low">LOW</td><td class="low">LOW</td><td class="med">MED</td><td>Merchant of record</td><td>Offline game mod menu. Re-signed package carries base-game redistribution risk.</td></tr>
+      <tr><td>Mobile Legends: Bang Bang - GHVST Mod Menu</td><td class="high">HIGH</td><td class="high">HIGH</td><td class="med">MED</td><td class="high">HIGH</td><td>Merchant of record</td><td>Online competitive game. Camera/FPS helper only, as stated on its card. Publisher enforcement risk.</td></tr>
+      <tr><td>Heroes Evolved - GHVST Edition ($5/mo)</td><td class="high">HIGH</td><td class="high">HIGH</td><td class="med">MED</td><td class="crit">CRITICAL</td><td>Merchant of record</td><td>Delivery includes a full re-signed game package plus in-game helpers. Guest account only. Pinned game build; paused when the game updates.</td></tr>
+      <tr><td>Heroes Evolved - ULTIMATE MAX ($7/mo)</td><td class="high">HIGH</td><td class="high">HIGH</td><td class="med">MED</td><td class="crit">CRITICAL</td><td>Merchant of record</td><td>Same regime as the $5 edition: full re-signed game package, in-game controls, guest account only, pinned game build.</td></tr>
+      <tr><td>MadOut2 - GHVST Mod Menu (Beta)</td><td class="med">MED</td><td class="low">LOW</td><td class="low">LOW</td><td class="med">MED</td><td>Merchant of record</td><td>Beta, partial feature set, labelled Beta on its card.</td></tr>
+      <tr><td>Bvrner Container</td><td class="high">HIGH</td><td class="med">MED</td><td class="med">MED</td><td class="high">HIGH</td><td>Merchant of record</td><td>Repackaged container with third-party guest image. Not on the front page; its page stays live.</td></tr>
+      <tr><td>Nvsty Mod Store</td><td class="med">MED</td><td class="med">MED</td><td class="med">MED</td><td class="med">MED</td><td>Merchant of record</td><td>On-device mod store. Moderation and marketplace exposure.</td></tr>
+      <tr><td>ModsPass ($9/mo)</td><td class="med">MED</td><td class="high">HIGH</td><td class="med">MED</td><td class="med">MED</td><td>Merchant of record</td><td>All-mods subscription. Inherits the highest-risk mod in the bundle (Heroes Evolved).</td></tr>
+      <tr><td>$1 starter (7-day)</td><td class="low">LOW</td><td class="low">LOW</td><td class="med">MED</td><td class="low">LOW</td><td>PayPal</td><td>One starter per device and licence. Converts only when the buyer chooses the full term.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>What this means when you buy</h2>
+  <ul>
+    <li><b>Online mods can get an account banned.</b> Use a guest account, never a main. No mod is undetected, and every mod page states the tested game build it is pinned to.</li>
+    <li><b>A game update pauses that mod.</b> When the game moves past the pinned build, the SKU stops selling until it is rebuilt. You are never sold a build that cannot attach.</li>
+    <li><b>Refunds follow one rule:</b> 7 days if the build will not install or attach to the pinned version. Full terms on the <a href="refund.html">refund page</a>.</li>
+    <li><b>Disputes:</b> every payment has a matching licence record and download log. Open a PayPal case on the payment or reach us through <a href="support.html">support</a> first; we answer with the record.</li>
+  </ul>
+
+  <div class="foot"><a href="index.html">Home</a> &middot; <a href="store.html">Store</a> &middot; <a href="mods.html">Mods</a> &middot; <a href="refund.html">Refunds</a> &middot; <a href="support.html">Support</a> &middot; <a href="status.html">Status</a></div>
+</div>
+</body>
+</html>
