@@ -306,11 +306,146 @@ Every product, build and byte here is the owner's work. Automated access is refu
   var elStatus = document.getElementById('r-status');
 
   var tierLabel = tier ? (TIER_NAMES[tier] || tier) : '';
+  // THE PRICE IS NEVER READ FROM THE LINK. A URL can say anything; only the
+  // canonical catalogue/manifest sets the product, price and plan shown here
+  // or sent to the issuer. Until that lookup finishes the amount is withheld.
   elProduct.textContent = product ? (PRODUCT_NAMES[product] || product) : 'See the order in your PayPal activity';
-  elAmount.textContent = amount ? ('$' + amount) : '—';
+  elAmount.textContent = '…';
   elPlan.textContent = plan ? (PLAN_NAMES[plan] || plan) : '—';
   if (tierLabel && elPlan) {
     elPlan.textContent = elPlan.textContent + ' · ' + tierLabel + ' tier';
+  }
+
+  // ---- CANONICAL PRICE LOOKUP -------------------------------------------
+  // A $5 buyer editing &amount=25 (or &product=) to a $25 SKU gets refused:
+  // product/plan/tier/amount are checked against the shipped manifest and
+  // the public mod price list, and the claim is sent with catalogue values.
+  var catalogue = null;
+  var catalogueError = null; // 'unknown' | 'mismatch' | 'unreachable'
+  var cataloguePromise = null;
+  var PRODUCT_ALIASES = {
+    'ghvst-android': 'GhvstBrowserAndroid',
+    'ghvst-pc': 'GhvstBrowserPC',
+    'roxvault': 'RoxVault',
+    'mvrk': 'MVRKStudio',
+    'rdx-mobile': 'GhvstTerminalAndroid',
+    'ghvst-terminal': 'GhvstTerminalAndroid',
+    'sovereign': 'SovereignMessenger',
+    'capture': 'GhvstCapture',
+    'devkit': 'GhvstDevKit',
+    'rdx-workspace': 'rdx-workspace'
+  };
+
+  function moneyFmt(n) { return '$' + (Math.round(n * 100) / 100); }
+
+  function canonicalPrice() {
+    if (cataloguePromise) return cataloguePromise;
+    cataloguePromise = Promise.all([
+      fetch('paypal-links/payment-items.manifest.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); }),
+      fetch('mods.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : { mods: [] }; })
+        .catch(function () { return { mods: [] }; })
+    ]).then(function (parts) {
+      var items = (parts[0] && parts[0].items) || [];
+      var mods = (parts[1] && parts[1].mods) || [];
+      var key = (product || '').toLowerCase();
+      var canonicalId = PRODUCT_ALIASES[key] || product;
+      var rows = [];
+      items.forEach(function (item) {
+        if (String(item.product_id || '').toLowerCase() !== String(canonicalId).toLowerCase()) return;
+        rows.push({ productId: item.product_id, name: item.name || item.product_id,
+                    plan: String(item.plan || '').toLowerCase(), tier: String(item.tier || ''),
+                    price: Number(item.price) });
+      });
+      mods.forEach(function (mod) {
+        var names = [mod.id, mod.slug, mod.product_id].filter(Boolean).map(function (v) { return String(v).toLowerCase(); });
+        if (names.indexOf(key) === -1) return;
+        ['monthly', 'annual'].forEach(function (p) {
+          if (mod[p] === null || mod[p] === undefined) return;
+          rows.push({ productId: mod.product_id || mod.id, name: mod.title || mod.id,
+                      plan: p, tier: '', price: Number(mod[p]) });
+        });
+      });
+      if (!rows.length || !product) { catalogueError = 'unknown'; return null; }
+      var wantedPlan = (plan || '').toLowerCase();
+      var wantedTier = (tier || '').toLowerCase();
+      var pool = rows.filter(function (row) {
+        if (wantedPlan && row.plan !== wantedPlan) return false;
+        if (wantedTier) {
+          var rt = row.tier.toLowerCase();
+          if (rt !== wantedTier && !(wantedTier === 'standard' && rt === '')) return false;
+        }
+        return true;
+      });
+      if (!pool.length) { catalogueError = 'unknown'; return null; }
+      // A row whose plan/tier exactly matches the link wins over a fallback.
+      var row = pool.filter(function (r) {
+        return r.plan === wantedPlan && (r.tier.toLowerCase() === wantedTier || (!wantedTier && !r.tier));
+      })[0] || pool[0];
+      if (!isFinite(row.price) || row.price <= 0) { catalogueError = 'unknown'; return null; }
+      catalogue = { productId: row.productId, name: row.name, plan: row.plan,
+                    tier: row.tier, price: row.price };
+      if (amount) {
+        var stated = Number(String(amount).replace(/[^0-9.]/g, ''));
+        if (isFinite(stated) && Math.abs(stated - row.price) > 0.004) {
+          catalogueError = 'mismatch';
+        }
+      }
+      return catalogue;
+    }).catch(function () {
+      catalogueError = 'unreachable';
+      catalogue = null;
+      return null;
+    });
+    return cataloguePromise;
+  }
+
+  function refuseClaim(text) {
+    var card = document.getElementById('claim-card');
+    if (card && !document.getElementById('price-refused')) {
+      var notice = document.createElement('div');
+      notice.className = 'card warn';
+      notice.id = 'price-refused';
+      notice.style.margin = '0 0 14px';
+      var h = document.createElement('h2');
+      h.textContent = 'This link does not match the catalogue';
+      var p = document.createElement('p');
+      p.style.margin = '0 0 10px';
+      p.style.color = 'var(--muted)';
+      p.style.fontSize = '14px';
+      p.textContent = text;
+      notice.appendChild(h);
+      notice.appendChild(p);
+      card.parentNode.insertBefore(notice, card);
+    }
+    var btn = document.getElementById('claim-go');
+    if (btn) { btn.disabled = true; btn.textContent = 'Claim blocked'; }
+    var txInput = document.getElementById('claim-tx');
+    if (txInput) txInput.disabled = true;
+    elStatus.textContent = 'Refused: this link does not match the catalogue';
+  }
+
+  function applyCatalogueState() {
+    if (catalogue) {
+      elProduct.textContent = catalogue.name;
+      elAmount.textContent = moneyFmt(catalogue.price);
+      elPlan.textContent = (PLAN_NAMES[catalogue.plan] || catalogue.plan) +
+        (catalogue.tier ? ' · ' + (TIER_NAMES[catalogue.tier] || catalogue.tier) + ' tier' : '');
+    }
+    if (catalogueError === 'mismatch') {
+      refuseClaim('This link asks for ' + (catalogue ? catalogue.name : (PRODUCT_NAMES[product] || product)) +
+        ' at $' + amount + ', but the catalogue price is ' + (catalogue ? moneyFmt(catalogue.price) : 'different') +
+        '. Editing the link does not change the price: a payment for a cheaper product never unlocks a more expensive one. Buy it from the store at the real price.');
+    } else if (catalogueError === 'unknown') {
+      elAmount.textContent = '—';
+      refuseClaim('The catalogue has no paid option matching this link, so nothing can be claimed from it. Open the product from the store instead.');
+    } else if (catalogueError === 'unreachable') {
+      elAmount.textContent = '…';
+      refuseClaim('The catalogue price list could not be loaded, so this page will not claim anything. Reload the page to try again.');
+    } else if (catalogue) {
+      updateWaMessage();
+    }
   }
 
   if (needLink) {
@@ -348,25 +483,35 @@ Every product, build and byte here is the owner's work. Automated access is refu
   }
 
   // The message carries the order. The builder never has to match a screenshot to a payment.
-  var label = product ? (PRODUCT_NAMES[product] || product) : 'a GHVST product';
-  var planLabel = plan ? (PLAN_NAMES[plan] || plan) : '';
-  var message = needLink
-    ? 'Hi — I want to buy ' + label +
-      (tierLabel ? ' — ' + tierLabel + ' tier' : '') +
-      (planLabel ? ' (' + planLabel + ' licence)' : '') +
-      (amount ? ' ($' + amount + ')' : '') +
-      '. Please send me the PayPal link for it.'
-    : 'Hi — I just paid for ' + label +
-      (tierLabel ? ' — ' + tierLabel + ' tier' : '') +
-      (planLabel ? ' (' + planLabel + ' licence)' : '') +
-      (amount ? ' ($' + amount + ')' : '') + '.' +
-      (tx ? '\nPayPal transaction ID: ' + tx : '') +
-      '\nPlease send the download link.';
-  var waHref = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(message);
-  document.getElementById('r-wa').href = waHref;
-  document.getElementById('r-wa2').href = waHref;
-  var wa3 = document.getElementById('r-wa3');
-  if (wa3) wa3.href = waHref;
+  // Label, plan and amount come from the catalogue lookup, never from the URL.
+  function updateWaMessage() {
+    var label = catalogue ? catalogue.name : (product ? (PRODUCT_NAMES[product] || product) : 'a GHVST product');
+    var shownPlan = catalogue ? catalogue.plan : plan;
+    var shownTier = catalogue ? catalogue.tier : tier;
+    var shownAmount = catalogue ? String(catalogue.price) : '';
+    var planLabel = shownPlan ? (PLAN_NAMES[shownPlan] || shownPlan) : '';
+    var tierText = shownTier ? (TIER_NAMES[shownTier] || shownTier) : '';
+    var message = needLink
+      ? 'Hi — I want to buy ' + label +
+        (tierText ? ' — ' + tierText + ' tier' : '') +
+        (planLabel ? ' (' + planLabel + ' licence)' : '') +
+        (shownAmount ? ' ($' + shownAmount + ')' : '') +
+        '. Please send me the PayPal link for it.'
+      : 'Hi — I just paid for ' + label +
+        (tierText ? ' — ' + tierText + ' tier' : '') +
+        (planLabel ? ' (' + planLabel + ' licence)' : '') +
+        (shownAmount ? ' ($' + shownAmount + ')' : '') + '.' +
+        (tx ? '\nPayPal transaction ID: ' + tx : '') +
+        '\nPlease send the download link.';
+    var waHref = 'https://wa.me/' + WA_DIGITS + '?text=' + encodeURIComponent(message);
+    document.getElementById('r-wa').href = waHref;
+    document.getElementById('r-wa2').href = waHref;
+    var wa3 = document.getElementById('r-wa3');
+    if (wa3) wa3.href = waHref;
+  }
+  // Shown immediately for the no-catalogue case (nothing charged, ask for the link);
+  // re-rendered with the canonical name and price the moment the lookup resolves.
+  updateWaMessage();
 
   var copyBtn = document.getElementById('copy-tx');
   var copied = document.getElementById('copied-tx');
@@ -593,11 +738,13 @@ Every product, build and byte here is the owner's work. Automated access is refu
   }
 
   function claimPayload() {
+    // The claim always carries the CATALOGUE identity (product id, plan, tier),
+    // never the URL's spelling of it.
     var payload = {
       txid: (document.getElementById('claim-tx').value || '').trim(),
-      product: product,
-      plan: plan,
-      tier: tier,
+      product: catalogue ? catalogue.productId : product,
+      plan: catalogue ? catalogue.plan : plan,
+      tier: catalogue ? catalogue.tier : tier,
       email: get('email') || get('payer_email') || ''
     };
     if (!bundleInfo) {
@@ -629,6 +776,10 @@ Every product, build and byte here is the owner's work. Automated access is refu
   function claim(txn) {
     txn = (txn || '').trim();
     if (!txn) { say('Paste the transaction ID from your PayPal receipt first.', true); return; }
+    if (!catalogue || catalogueError) {
+      say('This page could not confirm the catalogue price for this link, so it will not claim. Open the product from the store and try again.', true);
+      return;
+    }
     var btn = document.getElementById('claim-go');
     btn.disabled = true;
     say('Checking your payment…', false);
@@ -703,18 +854,24 @@ Every product, build and byte here is the owner's work. Automated access is refu
   if (tx) input.value = tx;
   var deviceInput = document.getElementById('claim-device');
   if (deviceInput && deviceCode) deviceInput.value = deviceCode;
-  prepareDevices().then(function () {
-    if (needLink || cancelled) return;
-    if (!tx) {
-      say('Your transaction ID is at the top of the PayPal receipt email.', false);
-      return;
-    }
-    if (bundleInfo || (deviceInput && deviceInput.value.trim())) {
-      claim(tx);
-    } else {
-      elStatus.textContent = 'Payment approved - enter your device code';
-      say("Your payment is approved. Enter the device code from the app's activation screen and press Get my files.", false);
-    }
+  // The catalogue check runs BEFORE anything is claimed. A mismatched or
+  // unknown link is refused here and no claim request is ever sent.
+  canonicalPrice().then(function () {
+    applyCatalogueState();
+    if (catalogueError) return;
+    return prepareDevices().then(function () {
+      if (needLink || cancelled) return;
+      if (!tx) {
+        say('Your transaction ID is at the top of the PayPal receipt email.', false);
+        return;
+      }
+      if (bundleInfo || (deviceInput && deviceInput.value.trim())) {
+        claim(tx);
+      } else {
+        elStatus.textContent = 'Payment approved - enter your device code';
+        say("Your payment is approved. Enter the device code from the app's activation screen and press Get my files.", false);
+      }
+    });
   });
 })();
 </script>

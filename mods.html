@@ -6,218 +6,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GHVST Mods</title>
-<meta name="description" content="Paid mods. Rent only.">
+<meta name="description" content="Paid game mods. Screenshots public, build and licence after payment. Pinned versions, ban risk stated.">
 <link rel="icon" href="assets/ghvst-logo-64.png">
 <script src="siteguard.js"></script>
 <style>
 :root{--bg:#07040d;--panel:#120d1d;--line:#2a1f3d;--text:#f4efff;--muted:#a394c4;--gold:#f6c76a;--vio:#c4b5fd}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,rgba(122,86,190,.18),transparent 60%),var(--bg);
-color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
 .wrap{max-width:1160px;margin:0 auto;padding:40px 20px 70px}
-.ban{border:1px solid #4a1d2c;background:rgba(158,22,53,.10);color:#ffb4c0;border-radius:12px;padding:12px 16px;font-size:12px;margin-bottom:26px}
+.ban{border:1px solid #4a1d2c;background:rgba(158,22,53,.10);color:#ffb4c0;border-radius:12px;padding:12px 16px;font-size:12.5px;margin-bottom:22px}
+.ban b{color:#ffd9df}.ban a{color:#ffd9df}
+.hebar{border:1px solid rgba(246,199,106,.4);background:rgba(246,199,106,.07);color:var(--text);border-radius:12px;padding:12px 16px;font-size:13.5px}
+.hebar a{color:var(--gold);font-weight:700}
 .kicker{color:var(--muted);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
-.lede{color:var(--muted);font-size:14px;margin:0 0 14px}
+.lede{color:var(--muted);font-size:14px;margin:0 0 14px}.lede b{color:var(--text)}
 h1{font-size:clamp(28px,5vw,40px);margin:10px 0 6px;letter-spacing:-.02em}
 .nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px;font-size:13px}.nav a{color:var(--vio);text-decoration:none}
 .sect{margin-top:26px}.sect-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.mod{background:linear-gradient(180deg,#181122,var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.shot{position:relative;height:150px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,rgba(124,58,237,.26),transparent 65%),#0b0714}
-.shot img{width:88px;height:88px;border-radius:22px;filter:blur(18px) saturate(1.2);transform:scale(1.06)}
-.curtain{position:absolute;top:0;bottom:0;width:52%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0,rgba(255,255,255,0) 12%,rgba(0,0,0,.15) 24%),linear-gradient(180deg,#9e1635,#650e28 60%,#370818)}
-.curtain.left{left:0}.curtain.right{right:0}
-.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:7px 10px;
-border:1px solid rgba(246,199,106,.48);border-radius:999px;background:rgba(12,5,14,.85);color:var(--gold);
-font:800 9px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;cursor:pointer}
-.body{padding:16px 18px 18px}.game{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.body h3{margin:6px 0 12px;font-size:18px}
-.buy{display:flex;flex-wrap:wrap;gap:8px}
-.sub{flex:1;text-align:center;text-decoration:none;border-radius:11px;padding:11px 12px;font:800 12.5px/1 inherit;
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.mod{background:linear-gradient(180deg,#181122,var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.shot{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,rgba(124,58,237,.26),transparent 65%),#0b0714;padding:18px}
+.shot img{width:132px;height:132px;border-radius:26px;display:block}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.game{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.body h3{margin:6px 0 4px;font-size:18px}
+.ver{margin:0 0 8px;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.02em}
+.sum{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.feat{margin:0 0 12px;padding-left:18px;color:var(--text);font-size:13px}
+.feat li{margin:0 0 2px}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.sub{flex:1;text-align:center;text-decoration:none;border-radius:11px;padding:12px 12px;font:800 13.5px/1 inherit;
 color:#1b1003;background:linear-gradient(180deg,#f8d07c,#e8b84f)}
-.claim{display:inline-block;margin-top:10px;color:var(--vio);font-size:12.5px}
-button.sub{font-family:inherit;cursor:pointer}
+button.sub{font-family:inherit;cursor:pointer;border:0}
 button.sub[disabled]{opacity:.6;cursor:progress}
-.buy .sub{min-width:120px}
+.fine{margin:10px 0 0;color:var(--muted);font-size:11.5px;line-height:1.55}.fine a{color:var(--vio)}.fine b{color:var(--text)}
 .empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
 .foot{margin-top:30px;color:var(--muted);font-size:13px}.foot a{color:var(--vio)}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:22px;max-width:440px}
-dialog::backdrop{background:rgba(3,1,8,.8)}
-.row{display:flex;gap:8px;margin-top:12px}input{flex:1;background:#0b0713;border:1px solid var(--line);border-radius:10px;
-color:var(--text);padding:11px;font:13px ui-monospace,Consolas,monospace}
-button.go{border:0;border-radius:10px;padding:11px 16px;font:700 13px inherit;background:linear-gradient(180deg,#f8d07c,#e8b84f);color:#201603;cursor:pointer}
-body.curtain-unlocked .shot img{filter:none;transform:none}
-body.curtain-unlocked .curtain{opacity:0;transition:opacity .6s ease;pointer-events:none}
-body.curtain-unlocked .seal{display:none}
+.vid{position:relative;padding-top:56.25%;margin:0 0 14px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cmd{background:#0b0713;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:12.5px ui-monospace,Consolas,monospace;color:var(--gold);overflow-x:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="ban">NO REVERSE ENGINEERING &middot; NO SCRAPING &middot; NO AGENT TRAFFIC.</div>
-<nav class="nav"><a href="index.html">GHVST</a><a href="store.html">Store</a><a href="apk-store.html">APK Store</a><a href="mods.html">Mods</a><a href="update.html">Buyer downloads</a><a href="receipt.html">Claim after paying</a></nav>
+<div class="ban"><b>Online games can ban accounts.</b> Guest account only, never a main. Every card states its pinned game version &mdash; a game update pauses that SKU until it is rebuilt. <b>Refund:</b> 7 days if a build will not install or attach (<a href="refund.html">refund terms</a>).</div>
+<nav class="nav"><a href="index.html">GHVST</a><a href="store.html">Store</a><a href="apk-store.html">APK Store</a><a href="mods.html">Mods</a><a href="heroes-evolved.html">Heroes Evolved</a><a href="update.html">Buyer downloads</a><a href="receipt.html">Already paid?</a></nav>
 <div class="kicker">GHVST Mods</div>
 <h1>Rent. Never owned.</h1>
-    <section class="sect" id="apk-store"><h2 class="sect-h">APK Store &middot; Exclusive mods &middot; $5 monthly</h2><p class="lede">Separate APK store. Exclusive mods only. $5 a month each.</p><div class="grid" data-sub-gate-content>
+    <section class="sect"><div class="hebar"><b>Heroes Evolved &mdash; two editions.</b> GHVST Edition <b>$5/mo</b> (V88 Diamond + 2X Skills) &middot; ULTIMATE MAX <b>$7/mo</b> (V103 full manual control). <a href="heroes-evolved.html">See the difference &rarr;</a></div></section>
+<section class="sect" id="apk-store"><h2 class="sect-h">Exclusive mods</h2><p class="lede">Paid monthly. Screenshots are public; the build and licence unlock after payment.</p><div class="grid" data-sub-gate-content>
       <article class="mod" id="mod-ghvst-mod-he">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-he.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-mod-he.png" alt="Heroes Evolved - GHVST Edition preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Heroes Evolved &middot; MAPHACK + NO-CD</div>
           <h3>Heroes Evolved - GHVST Edition</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=heroes-evolved&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v2.3.5.7 &middot; 2.3.5.7 (V88 Diamond + 2X Skills)</p>
+          <p class="sum">The current GHVST Heroes Evolved builds, V88 Diamond and 2X Skills, in one delivery. Subscription only.</p>
+          <ul class="feat"><li>V88 Diamond build: maphack, ward radar, manual zero-cooldown</li><li>2X Skills build: doubled skill lane on 2.3.5.7</li><li>Both builds sealed in one delivery archive</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he" data-order-plan="monthly" data-amount="5">Buy &mdash; $5/mo</button></div>
+          <p class="fine">V88 Diamond + 2X Skills on 2.3.5.7. Internal build notes stay in RESEARCH; delivery is the sealed archive only.</p>
+          <p class="fine"><b>Ban risk:</b> Online game - accounts can be banned; guest account only, never a main. Pinned 2.3.5.7 (V88 Diamond + 2X Skills). <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=heroes-evolved&plan=monthly">Already paid? Get your licence</a> &middot; <a href="heroes-evolved.html">Compare the two Heroes Evolved editions</a></p>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-mod-he-max">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-he.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-mod-he.png" alt="Heroes Evolved - GHVST Edition: ULTIMATE MAX preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Heroes Evolved &middot; ULTIMATE MAX + FULL CONTROL</div>
           <h3>Heroes Evolved - GHVST Edition: ULTIMATE MAX</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he-max" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=heroes-evolved-max&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v2.3.5.7 &middot; 2.3.5.7 (V103 ULTIMATE MAX - Full Manual Control)</p>
+          <p class="sum">The ultimate max GHVST Heroes Evolved build: V103 full manual control with maphack, ward radar and manual zero-cooldown on 2.3.5.7. Subscription only.</p>
+          <ul class="feat"><li>V103 ULTIMATE MAX: full manual control - every skill fires only on your tap</li><li>Maphack and ward radar on 2.3.5.7</li><li>Manual zero-cooldown taps for AddSpeed and Flash, real mana, guest account</li><li>Sealed APK with the V103 script bundle in one delivery archive</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-he-max" data-order-plan="monthly" data-amount="7">Buy &mdash; $7/mo</button></div>
+          <p class="fine">V103 ULTIMATE MAX on 2.3.5.7; ships alongside the V88 Diamond + 2X Skills build as its own product. Internal build notes stay in RESEARCH; delivery is the sealed archive only.</p>
+          <p class="fine"><b>Ban risk:</b> Online game - accounts can be banned; guest account only, never a main. Pinned 2.3.5.7 (V103 ULTIMATE MAX). <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=heroes-evolved-max&plan=monthly">Already paid? Get your licence</a> &middot; <a href="heroes-evolved.html">Compare the two Heroes Evolved editions</a></p>
         </div>
       </article>
       <article class="mod" id="mod-bvrner">
-        <div class="shot">
-          <img src="assets/mods/bvrner.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/bvrner.png" alt="Bvrner — Android Container preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Android Container &middot; PAID</div>
           <h3>Bvrner — Android Container</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="bvrner" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=bvrner&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v1.2.3.3 &middot; VMOS+ base 1.2.3.3 (versionCode 123311) · prepared guest A7</p>
+          <p class="sum">Ready-to-use Android container: VMOS+ 1.2.3.3 host app, a sanitized prepared guest backup with the root plugin, and bundled tools. Nothing to set up.</p>
+          <ul class="feat"><li>VMOS+ 1.2.3.3 host APK (versionCode 123311)</li><li>Sanitized prepared guest backup: A7 Virtual machine 1, 5,772 entries, auth token line removed</li><li>Bundled tools: GameGuardian 102.1, Kitsune Mask v30.7, Magisk v31.1, Termux 0.118.3 arm64</li><li>Exact INSTALL.txt and THIRD_PARTY.txt with licence and component notes</li><li>Paid device-bound licence: 30-day monthly or 365-day annual, expires with the term</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="bvrner" data-order-plan="monthly" data-amount="3">Buy &mdash; $3/mo</button></div>
+          <p class="fine">Guest runs Android 7.1.2; very new apps may refuse to install. Magisk modules need the Magisk core installed inside the guest. Some apps and anti-cheat games detect containers. Bvrner is an independent rebrand, not affiliated with VMOS.</p>
+          <p class="fine"><b>Ban risk:</b> Repackaged container. Pinned 1.2.3.3. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=bvrner&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
       <article class="mod" id="mod-nvsty-mod">
-        <div class="shot">
-          <img src="assets/mods/nvsty.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/nvsty.png" alt="Nvsty Mod — On-the-fly Mod Store preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Android Store &middot; PAID</div>
           <h3>Nvsty Mod — On-the-fly Mod Store</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="nvsty-mod" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=nvsty-mod&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v1.4.29 &middot; 1.4.29 (versionCode 43)</p>
+          <p class="sum">On-the-fly mod store for the phone: browse, install and manage mods, APKs and app clients in one place.</p>
+          <ul class="feat"><li>On-the-fly mod store built for the phone</li><li>Browse, install and manage mods, APKs and app clients in one place</li><li>Heroes Evolved V80 shelf entry: maphack, ward radar, manual zero-cooldown</li><li>Bundled clients: APKPure and F-Droid (HappyMod retired)</li><li>Signed arm64-v8a build 1.4.29 (versionCode 43), signature + zipalign verified</li><li>Paid device-bound licence: 30-day monthly or 365-day annual, expires with the term</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="nvsty-mod" data-order-plan="monthly" data-amount="7">Buy &mdash; $7/mo</button></div>
+          <p class="fine">Android 8.0+ (minSdk 26, targetSdk 34), arm64-v8a. The delivery archive carries the signed Nvsty Mod 1.4.29 APK and INSTALL.txt. Heroes Evolved shelf entry refreshed to the V80 build (maphack, ward radar, manual zero-CD; no hero/skin unlock). The licence is device-bound and expires with the paid term.</p>
+          <p class="fine"><b>Ban risk:</b> On-the-fly mod store. Pinned 1.4.29. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=nvsty-mod&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
 </div></section>
 <section class="sect"><h2 class="sect-h">Game mods</h2><div class="grid" data-sub-gate-content>
       <article class="mod" id="mod-ghvst-mod-we">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-we.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-mod-we.png" alt="Wrestling Empire - GHVST Mod Menu preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Wrestling Empire &middot; FULL MOD</div>
           <h3>Wrestling Empire - GHVST Mod Menu</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=wrestling-empire&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v1.8.1 &middot; 1.8.1 (versionCode 88)</p>
+          <p class="sum">Full offline mod menu for Wrestling Empire: god mode, max stats, auto reversal, bank 9,999,999 and every character unlocked.</p>
+          <ul class="feat"><li>God mode / infinite health</li><li>Max adrenaline and player stats</li><li>Auto reversal / counter</li><li>Bank 9,999,999 (offline, client-authoritative)</li><li>Unlock all characters</li><li>Draggable mod menu with hide/show</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-we" data-order-plan="monthly" data-amount="7">Buy &mdash; $7/mo</button></div>
+          <p class="fine">Offline game, so bank/stats/unlocks are real and persistent. Online play not tested.</p>
+          <p class="fine"><b>Ban risk:</b> Offline game - bank/stats/unlocks are local. Online play not tested. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=wrestling-empire&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-mod-mlbb">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-mlbb.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-mod-mlbb.png" alt="Mobile Legends: Bang Bang - GHVST Mod Menu preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">Mobile Legends: Bang Bang &middot; CAMERA + FPS</div>
           <h3>Mobile Legends: Bang Bang - GHVST Mod Menu</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=mobile-legends&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v2.2.23.12351 &middot; 2.2.23.12351 (versionCode 211812351)</p>
+          <p class="sum">Camera and performance mod menu for Mobile Legends: FOV override, 120 FPS unlock and a live camera/FPS readout.</p>
+          <ul class="feat"><li>FOV override</li><li>FPS unlock 120</li><li>Live camera/FPS readout</li><li>Draggable mod menu with hide/show</li><li>Camera and FPS only - no currency, skin or damage claims</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-mlbb" data-order-plan="monthly" data-amount="3">Buy &mdash; $3/mo</button></div>
+          <p class="fine">Online game: no currency, skin or damage claims. Account/ban risk is the user&#x27;s; never marketed as undetected.</p>
+          <p class="fine"><b>Ban risk:</b> Online game - camera and FPS only. Accounts can be banned; guest account only, never a main. Pinned 2.2.23.12351. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=mobile-legends&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-mod-madout2">
-        <div class="shot">
-          <img src="assets/mods/ghvst-mod-madout2.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-mod-madout2.png" alt="MadOut2 - GHVST Mod Menu (Beta) preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">MadOut2 &middot; BETA - CAMERA + FPS</div>
           <h3>MadOut2 - GHVST Mod Menu (Beta)</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="5">$5 Monthly</button></div>
-          <a class="claim" href="receipt.html?product=madout2&plan=monthly&amount=5">Claim after paying</a>
+          <p class="ver">Pinned build: v1.0.0-beta &middot; GHVST mod 1.0.0-beta (camera + FPS)</p>
+          <p class="sum">Beta camera and performance mod for MadOut2: FOV override and uncapped FPS. Nothing else is claimed.</p>
+          <ul class="feat"><li>FOV override</li><li>Uncapped FPS</li><li>Draggable mod menu with hide/show</li><li>Beta - camera and FPS only</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-mod-madout2" data-order-plan="monthly" data-amount="3">Buy &mdash; $3/mo</button></div>
+          <p class="fine">List ONLY the verified features on the store page. No currency/diamond/battle-pass claims; those are server-owned.</p>
+          <p class="fine"><b>Ban risk:</b> BETA - camera and FPS only. Pinned 1.0.0-beta. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=madout2&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-vpn-pc">
-        <div class="shot">
-          <img src="assets/mods/ghvst-vpn.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-vpn.png" alt="GHVST VPN - PC preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">GHVST VPN &middot; PC</div>
           <h3>GHVST VPN - PC</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="monthly" data-amount="25">$25 Monthly</button><button class="sub" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="annual" data-amount="249">$249 Annual</button></div>
-          <a class="claim" href="receipt.html?product=ghvst-vpn-pc&plan=monthly&amount=25">Claim after paying</a>
+          <p class="ver">Pinned build: v1.0.0 &middot; 1.0.0 (Windows x64)</p>
+          <p class="sum">Private tunnel client for Windows. Subscription only - delivered after PayPal checkout.</p>
+          <ul class="feat"><li>OpenVPN 2.7 engine bundled with an elevated helper</li><li>Server and country picker with relay failover</li><li>One-click connect and disconnect with kill switch + IPv6/DNS leak guard</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="monthly" data-amount="6">Buy &mdash; $6/mo</button><button class="sub" type="button" data-order-product="ghvst-vpn-pc" data-order-plan="annual" data-amount="49">Buy &mdash; $49/yr</button></div>
+          <p class="fine">Sealed from OUTPUT\code\ghvst-vpn\app build11 (2026-12-30; Ghvst.Vpn.Client.exe + bundled OpenVPN 2.7 engine + 34/34 hardening tests). Free VPN Gate relays; not Proton-grade.</p>
+          <p class="fine"><b>Ban risk:</b> Windows VPN client. Pinned 1.0.0. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=ghvst-vpn-pc&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
       <article class="mod" id="mod-ghvst-vpn-android">
-        <div class="shot">
-          <img src="assets/mods/ghvst-vpn.png" alt="" loading="lazy" decoding="async">
-          <div class="curtain left"></div><div class="curtain right"></div>
-          <button class="seal" type="button" data-curtain-unlock aria-label="Reveal with a buyer licence">BUYER REVEAL</button>
-        </div>
+        <div class="shot"><img src="assets/mods/ghvst-vpn.png" alt="GHVST VPN - Android preview" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="game">GHVST VPN &middot; ANDROID</div>
           <h3>GHVST VPN - Android</h3>
-          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="monthly" data-amount="20">$20 Monthly</button><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="annual" data-amount="199">$199 Annual</button></div>
-          <a class="claim" href="receipt.html?product=ghvst-vpn-android&plan=monthly&amount=20">Claim after paying</a>
+          <p class="ver">Pinned build: v1.0.0 &middot; 1.0.0 (build 1)</p>
+          <p class="sum">Tunnel client for Android. Subscription only - delivered after PayPal checkout.</p>
+          <ul class="feat"><li>OpenVPN 3 client with VpnService TUN</li><li>99 listed relays across 12 countries with failover</li><li>Notification Disconnect action, kill switch, IPv6 guard</li></ul>
+          <div class="buy"><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="monthly" data-amount="5">Buy &mdash; $5/mo</button><button class="sub" type="button" data-order-product="ghvst-vpn-android" data-order-plan="annual" data-amount="39">Buy &mdash; $39/yr</button></div>
+          <p class="fine">Sealed from app-debug.apk 2026-12-20 23:33 (sha 196BEB3B1114D651825DD27AACC44588AFACC3CB2CCE5F2167931001AC630E44). Real tunnel measured on R5GL4114B4K; free VPN Gate relays, not Proton-grade.</p>
+          <p class="fine"><b>Ban risk:</b> Android VPN client. Pinned 1.0.0. <b>Refund:</b> 7 days if it will not install or attach to the pinned version (<a href="refund.html">terms</a>). <a href="receipt.html?product=ghvst-vpn-android&plan=monthly">Already paid? Get your licence</a></p>
         </div>
       </article>
 </div></section>
-<dialog id="curtain-unlock">
-  <div class="kicker">BUYER ACCESS</div>
-  <h3>Reveal the icons.</h3>
-  <p class="sub">Paste a valid GHVST buyer licence. It is verified once with the live issuer and never stored.</p>
-  <div class="row"><input id="curtain-licence" type="password" autocomplete="off" spellcheck="false" placeholder="GVST3." aria-label="Buyer licence key">
-    <button class="go" type="button" id="curtain-verify">Verify</button></div>
-  <p id="curtain-unlock-status" role="status" aria-live="polite"></p>
-  <p class="sub"><button class="go" type="button" id="curtain-close">Close</button></p>
-</dialog>
-<div class="foot">Every mod is a paid subscription and stops when the paid term ends. <a href="store.html">Store</a> &middot; <a href="privacy.html">Privacy</a></div>
+<div class="foot">Every mod is a paid subscription and stops when the paid term ends. <a href="store.html">Store</a> &middot; <a href="refund.html">Refunds</a> &middot; <a href="support.html">Support</a> &middot; <a href="status.html">Status</a></div>
 </div>
 <script>
 (function(){
-  var dialog=document.getElementById('curtain-unlock');
-  var input=document.getElementById('curtain-licence');
-  var verify=document.getElementById('curtain-verify');
-  var status=document.getElementById('curtain-unlock-status');
-  function say(text,bad){status.textContent=text;status.style.color=bad?'#ff9c9c':'#6ee7b7';}
-  function open(){input.value='';say('Your key is checked with the live issuer; it is never stored.',false);
-    if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');}
-  function shut(){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}
-  document.querySelectorAll('[data-curtain-unlock]').forEach(function(b){b.addEventListener('click',open);});
-  document.getElementById('curtain-close').addEventListener('click',shut);
-  dialog.addEventListener('click',function(ev){if(ev.target===dialog)shut();});
-  verify.addEventListener('click',function(){
-    var key=(input.value||'').trim();
-    if(key.indexOf('GVST3.')!==0&&key.indexOf('GVST1.')!==0){say('Paste the complete GVST3 or GVST1 buyer key.',true);return;}
-    verify.disabled=true;say('Verifying with the live issuer…',false);
-    if(!window.GHVST_GUARD||!window.GHVST_GUARD.findIssuer){verify.disabled=false;say('The secure issuer route could not start.',true);return;}
-    window.GHVST_GUARD.findIssuer().then(function(base){
-      if(!base) throw new Error('The licence issuer is unavailable. Try again shortly.');
-      return fetch(base+'/update',{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({license:key})});
-    }).then(function(response){
-      return response.json().catch(function(){return {ok:false};}).then(function(payload){
-        if(!response.ok||!payload||payload.ok!==true) throw new Error((payload&&payload.reason)||'That key was not accepted.');
-        document.body.classList.add('curtain-unlocked');input.value='';shut();
-      });
-    }).catch(function(error){say(error&&error.message?error.message:'Verification failed.',true);})
-     .then(function(){verify.disabled=false;});
-  });
-  input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();verify.click();}});
   document.querySelectorAll('[data-order-product]').forEach(function(button){
     button.addEventListener('click',function(){
       var product=button.getAttribute('data-order-product');

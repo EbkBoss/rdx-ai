@@ -1,0 +1,105 @@
+{
+ "currency": "USD",
+ "mods": [
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "wrestling-empire",
+   "monthly": 7,
+   "monthly_days": 30,
+   "product_id": "GhvstModWrestlingEmpire",
+   "slug": "ghvst-mod-we",
+   "title": "Wrestling Empire - GHVST Mod Menu",
+   "version": "1.8.1"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "mobile-legends",
+   "monthly": 3,
+   "monthly_days": 30,
+   "product_id": "GhvstModMobileLegends",
+   "slug": "ghvst-mod-mlbb",
+   "title": "Mobile Legends: Bang Bang - GHVST Mod Menu",
+   "version": "2.2.23.12351"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "heroes-evolved",
+   "monthly": 5,
+   "monthly_days": 30,
+   "product_id": "GhvstModHeroesEvolved",
+   "slug": "ghvst-mod-he",
+   "title": "Heroes Evolved - GHVST Edition",
+   "version": "2.3.5.7"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "heroes-evolved-max",
+   "monthly": 7,
+   "monthly_days": 30,
+   "product_id": "GhvstModHeroesEvolvedMax",
+   "slug": "ghvst-mod-he-max",
+   "title": "Heroes Evolved - GHVST Edition: ULTIMATE MAX",
+   "version": "2.3.5.7"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "madout2",
+   "monthly": 3,
+   "monthly_days": 30,
+   "product_id": "GhvstModMadOut2",
+   "slug": "ghvst-mod-madout2",
+   "title": "MadOut2 - GHVST Mod Menu (Beta)",
+   "version": "1.0.0-beta"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "bvrner",
+   "monthly": 3,
+   "monthly_days": 30,
+   "product_id": "GhvstBvrner",
+   "slug": "bvrner",
+   "title": "Bvrner — Android Container",
+   "version": "1.2.3.3"
+  },
+  {
+   "annual": null,
+   "annual_days": 365,
+   "id": "nvsty-mod",
+   "monthly": 7,
+   "monthly_days": 30,
+   "product_id": "GhvstModNvsty",
+   "slug": "nvsty-mod",
+   "title": "Nvsty Mod — On-the-fly Mod Store",
+   "version": "1.4.29"
+  },
+  {
+   "annual": 49,
+   "annual_days": 365,
+   "id": "ghvst-vpn-pc",
+   "monthly": 6,
+   "monthly_days": 30,
+   "product_id": "GhvstVpnPc",
+   "slug": "ghvst-vpn-pc",
+   "title": "GHVST VPN - PC",
+   "version": "1.0.0"
+  },
+  {
+   "annual": 39,
+   "annual_days": 365,
+   "id": "ghvst-vpn-android",
+   "monthly": 5,
+   "monthly_days": 30,
+   "product_id": "GhvstVpnAndroid",
+   "slug": "ghvst-vpn-android",
+   "title": "GHVST VPN - Android",
+   "version": "1.0.0"
+  }
+ ],
+ "note": "Public mod price list. Canonical prices come from mods_catalog.json; receipt.html validates every claim against this file."
+}
