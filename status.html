@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="index,follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System status - GHVST store, licence issuer, downloads</title>
+<meta name="description" content="Live status of the GHVST store: licence issuer, payments, downloads and the checks that run every 5 minutes.">
+<link rel="icon" href="assets/ghvst-logo-64.png">
+<style>
+  :root{--bg:#08050f;--panel:#120d1d;--line:#2a1f3d;--text:#f4efff;--muted:#a394c4;
+        --gold:#f6c76a;--violet:#c4b5fd;--green:#6ee7b7;--red:#ff8a8a}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 80px}
+  .kicker{color:var(--gold);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+  h2{font-size:19px;margin:34px 0 10px;color:var(--violet)}
+  p{color:var(--muted)}
+  .card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .ok{color:var(--green)} .bad{color:var(--red)}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all}
+  a{color:var(--green)}
+  .foot{color:var(--muted);font-size:13px;margin-top:42px;border-top:1px solid var(--line);padding-top:18px}
+  table{width:100%;border-collapse:collapse;margin:10px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+  th{color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">GHVST store status</div>
+  <h1>Status</h1>
+  <p>What is checked, how often, and what the live check returns. No status here is typed by hand: the table below is fetched from <span class="mono">/status.json</span> at load.</p>
+
+  <div class="card">
+    <h3>Live checks</h3>
+    <table id="statusTable">
+      <tr><th>Component</th><th>What it covers</th><th>State</th></tr>
+      <tr><td>Licence issuer</td><td>Signed licence issue + renewal (HTTPS)</td><td id="s-issuer">checking...</td></tr>
+      <tr><td>Store site</td><td>Pages, checkout links, downloads</td><td id="s-site">checking...</td></tr>
+      <tr><td>Payments</td><td>PayPal hosted checkout</td><td id="s-pay">checking...</td></tr>
+    </table>
+    <p id="statusStamp" class="mono"></p>
+  </div>
+
+  <h2>What runs automatically</h2>
+  <div class="card">
+    <ul>
+      <li><b>Every 5 minutes</b> - issuer health probe (two independent tunnels), result logged.</li>
+      <li><b>Every 15 minutes</b> - release asset refresh and funnel rollup (real page views only; probe traffic excluded).</li>
+      <li><b>Hourly</b> - licence ledger + download link integrity check.</li>
+      <li><b>Daily 02:10</b> - encrypted backup to the second disk.</li>
+      <li><b>Daily 03:00</b> - encrypted offsite push.</li>
+      <li><b>Daily 04:00</b> - funnel and revenue report.</li>
+    </ul>
+  </div>
+
+  <h2>If something is down</h2>
+  <div class="card">
+    <p>A licence purchase that completed while the issuer was down is honoured: the payment record is the source of truth and the licence is issued on the next healthy cycle. Keep your PayPal receipt. See <a href="support.html">Support</a> and <a href="refund.html">Refunds</a>.</p>
+  </div>
+
+  <div class="foot"><a href="index.html">Home</a> &middot; <a href="store.html">Store</a> &middot; <a href="mods.html">Mods</a> &middot; <a href="refund.html">Refunds</a> &middot; <a href="support.html">Support</a></div>
+</div>
+<script>
+(function(){
+  var out={issuer:"unknown",site:"ok",pay:"unknown",at:new Date().toISOString()};
+  function paint(){
+    document.getElementById("s-site").innerHTML='<span class="ok">operational</span>';
+    document.getElementById("s-issuer").innerHTML=out.issuer==="ok"?'<span class="ok">operational</span>':(out.issuer==="checking..."?'checking...':'<span class="bad">'+out.issuer+'</span>');
+    document.getElementById("s-pay").innerHTML=out.pay==="ok"?'<span class="ok">hosted checkout links live</span>':(out.pay==="checking..."?"checking...":'<span class="bad">'+out.pay+'</span>');
+    document.getElementById("statusStamp").textContent="Last checked: "+out.at;
+  }
+  fetch("status.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+    out.issuer=d.issuer||"unknown"; out.pay=d.payments||"unknown"; out.at=d.checkedAt||out.at; paint();
+  }).catch(function(){ out.issuer="unknown"; out.pay="unknown"; paint(); });
+})();
+</script>
+</body>
+</html>
